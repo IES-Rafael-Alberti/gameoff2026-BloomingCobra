@@ -87,6 +87,14 @@ func is_fighting() -> bool:
 	return _state == State.FIGHTING or _state == State.WEAKPOINT_EXPOSED
 
 
+## Debug-only shortcut (F9 in the boss room): skip the phases but emit the very
+## same defeat signal, so the room runs its normal orb/cutscene/credits flow.
+func debug_defeat() -> void:
+	if _state == State.DEAD:
+		return
+	_die(0.0)
+
+
 ## The layout button uses this so re-entering vigilia with an exposed weakpoint
 ## returns to nightmare without re-triggering (and without getting stuck).
 func can_trigger_weakpoint() -> bool:
@@ -413,7 +421,7 @@ func _sync_button_mode(mode: int) -> void:
 			(child as CollisionShape2D).set_deferred("disabled", not in_vigilia)
 
 
-func _die() -> void:
+func _die(emit_delay: float = 0.75) -> void:
 	_state = State.DEAD
 	if _button != null and is_instance_valid(_button):
 		_button.queue_free()
@@ -425,7 +433,7 @@ func _die() -> void:
 			continue
 		var tween := create_tween()
 		tween.tween_property(part, "modulate:a", 0.0, 0.7)
-	if is_inside_tree() and get_tree() != null:
-		await get_tree().create_timer(0.75).timeout
+	if emit_delay > 0.0 and is_inside_tree() and get_tree() != null:
+		await get_tree().create_timer(emit_delay).timeout
 	defeated.emit()
 	queue_free()

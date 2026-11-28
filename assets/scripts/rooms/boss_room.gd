@@ -176,6 +176,20 @@ func _on_boss_defeated() -> void:
 	_spawn_light_orb()
 
 
+## F9 debug entry point. Defeat goes through the boss's own signal so the orb,
+## cutscene and credits are exactly the same as clearing every phase normally.
+func debug_defeat_boss() -> void:
+	if _boss_defeated or _ending_started:
+		return
+	if _boss == null or not is_instance_valid(_boss):
+		return
+	# Stop an intro that may still be running so it cannot restart the fight.
+	_intro_token += 1
+	_intro_running = false
+	_set_player_intro_locked(get_tree().get_first_node_in_group("player") as Node2D, false)
+	_boss.debug_defeat()
+
+
 func _play_camera_intro(arena: Rect2) -> void:
 	var cam := _player_camera()
 	if cam == null:

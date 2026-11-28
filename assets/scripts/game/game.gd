@@ -91,6 +91,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
+	if event.is_action_pressed("debug_defeat_boss") and not event.is_echo():
+		# Only while the boss arena is the active room: the room owns the ending.
+		var room: Room = room_manager.current_room if room_manager != null else null
+		if room != null and is_instance_valid(room) and room is BossRoom and room.is_active():
+			room.call("debug_defeat_boss")
+			print("[Debug] Final boss defeated")
+		get_viewport().set_input_as_handled()
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := event as InputEventKey
 		if key.keycode == KEY_F4:

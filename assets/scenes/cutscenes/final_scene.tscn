@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://b63u1w84rr5w2" path="res://assets/scenary/frames last scene/frame9.png" id="10_frame9"]
 [ext_resource type="Texture2D" uid="uid://c4sjyy6dse7jx" path="res://assets/scenary/frames last scene/frame10.png" id="11_frame10"]
 [ext_resource type="AudioStream" uid="uid://tdf81rulemeh" path="res://assets/audio/music/Track 3 (Loop).wav" id="12_nu65v"]
+[ext_resource type="AudioStream" uid="uid://d0hjqxw7id735" path="res://assets/audio/general/fletchpike-door-opening-353874.mp3" id="13_d38eo"]
 
 [node name="FinalScene" type="Control" unique_id=894210784]
 layout_mode = 3
@@ -39,3 +40,5 @@ stretch_mode = 6
 stream = ExtResource("12_nu65v")
 
 [node name="DoorPlayer" type="AudioStreamPlayer" parent="." unique_id=269488203]
+stream = ExtResource("13_d38eo")
+volume_db = -10.947
