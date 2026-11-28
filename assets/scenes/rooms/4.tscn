@@ -38,10 +38,10 @@ script = ExtResource("2_bmff8")
 [node name="Props_static" type="Node2D" parent="Switchable/Pesadilla" unique_id=477257422]
 
 [node name="periódico2" parent="Switchable/Pesadilla/Props_static" unique_id=1406632306 instance=ExtResource("3_01aaq")]
-position = Vector2(171, 91)
+position = Vector2(167, 101)
 
 [node name="periódico4" parent="Switchable/Pesadilla/Props_static" unique_id=97650569 instance=ExtResource("3_01aaq")]
-position = Vector2(-89, 129)
+position = Vector2(-94, 133)
 
 [node name="banco" parent="Switchable/Pesadilla/Props_static" unique_id=1833332566 instance=ExtResource("3_hbhi2")]
 position = Vector2(175, 80)
