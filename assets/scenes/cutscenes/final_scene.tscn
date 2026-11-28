@@ -22,6 +22,7 @@ grow_vertical = 2
 script = ExtResource("1_script")
 frames = Array[Texture2D]([ExtResource("2_frame1"), ExtResource("3_frame2"), ExtResource("4_frame3"), ExtResource("5_frame4"), ExtResource("6_frame5"), ExtResource("7_frame6"), ExtResource("8_frame7"), ExtResource("9_frame8"), ExtResource("10_frame9"), ExtResource("11_frame10")])
 opening_frame_seconds = 0.095
+last_hold_seconds = 5.0
 
 [node name="Frame" type="TextureRect" parent="." unique_id=1228396345]
 layout_mode = 1
