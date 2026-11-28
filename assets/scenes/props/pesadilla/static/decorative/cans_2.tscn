@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://djwpqmq2j3oes"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_ju3po"]
+[ext_resource type="Texture2D" uid="uid://blvmfxg2814y6" path="res://assets/sprittesheets/props/definitivo/props_pesadilla_Y.png" id="2_3mgn2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdcrt"]
+atlas = ExtResource("2_3mgn2")
+region = Rect2(144, 48, 36, 31)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvyf8"]
+radius = 11.0
+
+[node name="DecorativeProp" type="StaticBody2D" unique_id=1406632306]
+z_index = 1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ju3po")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1665819545]
+texture_filter = 1
+texture = SubResource("AtlasTexture_wdcrt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803056527]
+position = Vector2(-2, -2)
+shape = SubResource("CircleShape2D_rvyf8")
