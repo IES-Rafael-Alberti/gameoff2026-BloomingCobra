@@ -2,9 +2,10 @@ extends Control
 
 ## Final cutscene after the boss: the child sleeps while the bedroom door opens.
 ## Frame 1 and the last frame hold longer; the frames between play the opening.
+## The ending music is owned by the EndingMusic autoload so it is already playing
+## from the boss defeat and keeps going through this scene and into the credits.
 
 const FRAMES_DIR := "res://assets/scenary/frames last scene"
-const MUSIC_FADE_TARGET_DB := -60.0
 
 @export_group("Frames")
 ## The ten shots in order. Left empty, they are loaded from FRAMES_DIR.
@@ -16,35 +17,35 @@ const MUSIC_FADE_TARGET_DB := -60.0
 @export var last_hold_seconds: float = 4.0
 
 @export_group("Audio")
-## Background music. Left empty on purpose: assign it in the inspector.
-@export var ending_music: AudioStream
-@export var music_volume_db: float = 0.0
-@export var music_fade_seconds: float = 3.0
 ## Door opening sound. Left empty on purpose: assign it in the inspector.
 @export var door_sfx: AudioStream
 @export var door_sfx_volume_db: float = 0.0
 
 @export_group("Scene")
+## Used as soon as the credits scene exists; until then we fall back to the menu.
+@export var credits_scene: String = "res://assets/scenes/cutscenes/credits.tscn"
 @export var main_menu_scene: String = "res://assets/scenes/HUD/main_menu.tscn"
 
 @onready var _frame: TextureRect = $Frame
-@onready var _music: AudioStreamPlayer = $MusicPlayer
 @onready var _door: AudioStreamPlayer = $DoorPlayer
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# No local MusicPlayer: if the scene is opened on its own, make sure the
+	# persistent track is running. If the boss already started it, this is a no-op.
+	if EndingMusic != null and EndingMusic.has_method("play_ending"):
+		EndingMusic.call("play_ending")
 
 	if frames.is_empty():
 		frames = _load_frames_from_dir()
 	if frames.is_empty():
-		push_warning("FinalScene: no frames found, skipping to main menu")
-		_go_to_menu()
+		push_warning("FinalScene: no frames found, skipping to next scene")
+		_go_to_next()
 		return
 
 	_show_frame(0)
-	_start_music()
 	await _wait_for_scene_transition()
 	if not is_inside_tree():
 		return
@@ -64,22 +65,12 @@ func _ready() -> void:
 
 	_show_frame(frames.size() - 1)
 
-	var music_fade: Tween = null
-	if _music.playing and music_fade_seconds > 0.0:
-		music_fade = _fade_music(music_fade_seconds)
-
 	if last_hold_seconds > 0.0:
 		await get_tree().create_timer(last_hold_seconds).timeout
 	if not is_inside_tree():
 		return
 
-	if music_fade != null and music_fade.is_valid():
-		await music_fade.finished
-	if not is_inside_tree():
-		return
-
-	_music.stop()
-	_go_to_menu()
+	_go_to_next()
 
 
 func _wait_for_scene_transition() -> void:
@@ -97,14 +88,6 @@ func _show_frame(index: int) -> void:
 	_frame.texture = frames[index]
 
 
-func _start_music() -> void:
-	if _music == null or ending_music == null:
-		return
-	_music.stream = ending_music
-	_music.volume_db = music_volume_db
-	_music.play()
-
-
 func _play_door_sfx() -> void:
 	if _door == null or door_sfx == null:
 		return
@@ -113,20 +96,18 @@ func _play_door_sfx() -> void:
 	_door.play()
 
 
-func _fade_music(duration: float) -> Tween:
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(_music, "volume_db", MUSIC_FADE_TARGET_DB, duration)
-	return tween
-
-
-func _go_to_menu() -> void:
+## Credits take over when they exist; the menu still works as a fallback and
+## stops the ending music when it loads.
+func _go_to_next() -> void:
 	if not is_inside_tree():
 		return
+	var target := main_menu_scene
+	if not credits_scene.is_empty() and ResourceLoader.exists(credits_scene):
+		target = credits_scene
 	if SceneTransition != null and SceneTransition.has_method("change_to"):
-		SceneTransition.change_to(main_menu_scene, false)
+		SceneTransition.change_to(target, false)
 	else:
-		get_tree().change_scene_to_file(main_menu_scene)
+		get_tree().change_scene_to_file(target)
 
 
 func _load_frames_from_dir() -> Array[Texture2D]:

@@ -22,6 +22,7 @@ WorldMode="*res://assets/scripts/game/world_mode.gd"
 RunState="*res://assets/scripts/game/run_state.gd"
 GameSettings="*res://assets/scripts/game/game_settings.gd"
 SceneTransition="*res://assets/scripts/common/scene_transition.gd"
+EndingMusic="*res://assets/scripts/cutscenes/ending_music.gd"
 
 [display]
 

@@ -58,6 +58,9 @@ func _ready() -> void:
 	resized.connect(_on_resized)
 	_on_resized()
 
+	# The ending autoload survives scene changes; stop it before the menu beds.
+	if EndingMusic != null and EndingMusic.has_method("stop_ending"):
+		EndingMusic.call("stop_ending")
 	_start_night_ambience()
 
 	await _play_intro()

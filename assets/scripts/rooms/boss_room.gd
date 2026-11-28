@@ -172,7 +172,14 @@ func _on_boss_defeated() -> void:
 	mark_room_cleared()
 	cancel_pending_door_close()
 	set_all_doors_open(true)
+	# Silence the gameplay beds before clearing the boss override, otherwise the
+	# normal vigil/nightmare beds would come back under the ending track.
+	var sfx := _get_sfx_general()
+	if sfx != null and sfx.has_method("mute_music"):
+		sfx.call("mute_music", 0.35)
 	_stop_boss_music()
+	if EndingMusic != null and EndingMusic.has_method("play_ending"):
+		EndingMusic.call("play_ending")
 	_spawn_light_orb()
 
 
