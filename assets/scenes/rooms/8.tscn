@@ -100,9 +100,9 @@ process_mode = 3
 position = Vector2(-163, -18)
 disable_mode = 2
 collision_layer = 8
-door_id = &"17O"
+door_id = &"8O"
 target_room = "uid://bubx6cfyi03av"
-target_door_id = &"1E"
+target_door_id = &"7E"
 starts_open = true
 orientation = 3
 
