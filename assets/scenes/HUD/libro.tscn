@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://dlwpso74rwfdd"]
 
 [ext_resource type="Texture2D" uid="uid://2hhqujna2i17" path="res://assets/sprittesheets/libro/spritesheetred.png" id="1_c3x2t"]
-[ext_resource type="FontFile" uid="uid://brnbuey8wndyf" path="res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf" id="2_font"]
-[ext_resource type="Script" path="res://assets/scripts/hud/book_page.gd" id="3_page"]
+[ext_resource type="Script" uid="uid://bggne3gy1qidr" path="res://assets/scripts/hud/book_page.gd" id="3_page"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s6fcn"]
 atlas = ExtResource("1_c3x2t")
@@ -108,6 +107,8 @@ sprite_frames = SubResource("SpriteFrames_bhbtl")
 animation = &"open"
 
 [node name="BookText" type="Control" parent="." unique_id=506602685]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -130.0
 offset_top = -46.0
 offset_right = -30.0
@@ -118,6 +119,8 @@ font_size = 10
 default_text = "Some people say that dreams can come true; others say that there are infinite versions of you in equally infinite realities. If you believe these claims, you're already halfway through achieving your wishes. By SHIFTING, you can access these realities."
 
 [node name="BookTextRight" type="Control" parent="." unique_id=1444604264]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -10.0
 offset_top = -46.0
 offset_right = 100.0

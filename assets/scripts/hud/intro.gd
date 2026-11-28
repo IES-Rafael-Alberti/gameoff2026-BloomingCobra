@@ -6,6 +6,7 @@ extends Control
 const GAME_SCENE := "res://assets/scenes/game.tscn"
 const MAIN_MENU_SCENE := "res://assets/scenes/HUD/main_menu.tscn"
 const CONFIRM_SCRIPT := "res://assets/scripts/hud/confirm_overlay.gd"
+const SILENT_DB := -80.0
 
 ## Fallback lore, used only when the labels in libro.tscn are left empty.
 const INTRO_TEXT := "Some people say that dreams can come true; others say that there are infinite versions of you in equally infinite realities. If you believe these claims, you're already halfway through achieving your wishes. By SHIFTING, you can access these realities. Whenever you're in a deep slumber, you'll be able to reach into the depths of your mind, and if you're brave enough to conquer your fears, you'll be capable of shifting into the reality your heart desires. But be careful: if you stay too long in a light and beautiful dream, you'll eventually wake up."
@@ -33,9 +34,14 @@ const INTRO_TEXT := "Some people say that dreams can come true; others say that 
 @export var background_hold_seconds: float = 3.5
 
 @export_group("Audio")
-## Drop the future thunder/WAV here in the inspector. Null is safe.
+## Optional override. When null we play the stream already assigned to ThunderPlayer.
 @export var thunder_sfx: AudioStream
 @export var thunder_volume_db: float = 0.0
+## Rain bed assigned to RainPlayer in intro.tscn. Starts with the book and stops
+## when the Intro scene is left (both YES and NO).
+@export var rain_volume_db: float = -12.0
+@export var rain_fade_in_seconds: float = 0.8
+@export var rain_fade_out_seconds: float = 0.35
 
 @export_group("Book")
 @export var book_height_ratio: float = 0.78
@@ -50,7 +56,10 @@ const INTRO_TEXT := "Some people say that dreams can come true; others say that 
 @onready var _book_text_right: Control = $Book/BookTextRight
 @onready var _flash: ColorRect = $FlashLayer/Flash
 @onready var _thunder: AudioStreamPlayer = $ThunderPlayer
+@onready var _rain: AudioStreamPlayer = $RainPlayer
 
+var _rain_tween: Tween
+var _rain_stopping: bool = false
 var _confirm: Control
 var _book_center: Vector2 = Vector2.ZERO
 var _book_placed: bool = false
@@ -76,6 +85,10 @@ func _ready() -> void:
 	_setup_confirm()
 	_layout()
 	resized.connect(_on_resized)
+
+	if _rain != null and not _rain.finished.is_connected(_on_rain_finished):
+		_rain.finished.connect(_on_rain_finished)
+	_start_rain()
 
 	await _play_sequence()
 
@@ -398,15 +411,95 @@ func _play_next_page() -> void:
 
 
 func _flash_in() -> void:
-	if thunder_sfx != null:
-		_thunder.stream = thunder_sfx
-		_thunder.volume_db = thunder_volume_db
-		_thunder.play()
+	# ThunderPlayer already has the sound in intro.tscn; the export is only an
+	# override, so falling back to the player's stream is what makes it audible.
+	if _thunder != null:
+		var stream := thunder_sfx if thunder_sfx != null else _thunder.stream
+		if stream != null:
+			_thunder.stream = stream
+			_thunder.volume_db = thunder_volume_db
+			_thunder.play()
 
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tween.tween_property(_flash, "modulate:a", 1.0, flash_in_seconds)
 	await tween.finished
+
+
+func _start_rain() -> void:
+	if _rain == null or _rain.stream == null:
+		return
+	_kill_rain_tween()
+	_rain_stopping = false
+	_rain.stream = _as_looping_wav(_rain.stream)
+	var fade := maxf(rain_fade_in_seconds, 0.0)
+	_rain.volume_db = SILENT_DB if fade > 0.0 else rain_volume_db
+	_rain.play()
+	if fade <= 0.0:
+		return
+	_rain_tween = create_tween()
+	_rain_tween.tween_property(_rain, "volume_db", rain_volume_db, fade)
+
+
+func _stop_rain(fade_sec: float = -1.0) -> void:
+	if _rain == null or _rain_stopping or not _rain.playing:
+		return
+	var fade := rain_fade_out_seconds if fade_sec < 0.0 else maxf(fade_sec, 0.0)
+	_kill_rain_tween()
+	_rain_stopping = true
+	if fade <= 0.0:
+		_finish_rain_stop()
+		return
+	_rain_tween = create_tween()
+	_rain_tween.tween_property(_rain, "volume_db", SILENT_DB, fade)
+	_rain_tween.finished.connect(_on_rain_fade_out_finished)
+
+
+func _on_rain_fade_out_finished() -> void:
+	if _rain_stopping:
+		_finish_rain_stop()
+
+
+func _finish_rain_stop() -> void:
+	if _rain == null:
+		return
+	# _rain_stopping stays true so a finished signal from stop() cannot replay.
+	_rain.stop()
+	_rain.volume_db = SILENT_DB
+
+
+func _on_rain_finished() -> void:
+	# Only needed for IMA-ADPCM WAVs, which cannot loop internally.
+	if _rain_stopping or _rain == null or _rain.stream == null:
+		return
+	_rain.play()
+
+
+func _as_looping_wav(source: AudioStream) -> AudioStream:
+	var copy := source.duplicate()
+	if copy is AudioStreamWAV:
+		var wav := copy as AudioStreamWAV
+		if wav.format == AudioStreamWAV.FORMAT_IMA_ADPCM:
+			wav.loop_mode = AudioStreamWAV.LOOP_DISABLED
+		else:
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			var end_frame := wav.loop_end
+			if end_frame <= wav.loop_begin:
+				var rate := maxi(wav.mix_rate, 1)
+				end_frame = maxi(ceili(wav.get_length() * float(rate)) - 1, 1)
+			wav.loop_end = end_frame
+	elif copy is AudioStreamOggVorbis:
+		(copy as AudioStreamOggVorbis).loop = true
+	elif copy is AudioStreamMP3:
+		(copy as AudioStreamMP3).loop = true
+	return copy
+
+
+func _kill_rain_tween() -> void:
+	if _rain_tween != null and _rain_tween.is_valid():
+		_rain_tween.kill()
+	_rain_tween = null
 
 
 func _close_book_and_reveal_background() -> void:
@@ -511,6 +604,8 @@ func _on_sleep_declined() -> void:
 
 
 func _change_scene(scene_path: String, show_loading: bool) -> void:
+	# Rain belongs to this scene only: fade it out as the transition overlay in.
+	_stop_rain()
 	if SceneTransition != null and SceneTransition.has_method("change_to"):
 		# The loading overlay also does the threaded scene load.
 		SceneTransition.change_to(scene_path, show_loading)
@@ -520,3 +615,11 @@ func _change_scene(scene_path: String, show_loading: bool) -> void:
 
 func _on_resized() -> void:
 	_layout()
+
+
+func _exit_tree() -> void:
+	# Safety net if the scene is freed without going through _change_scene().
+	if _rain != null and is_instance_valid(_rain) and _rain.playing:
+		_rain_stopping = true
+		_kill_rain_tween()
+		_rain.stop()

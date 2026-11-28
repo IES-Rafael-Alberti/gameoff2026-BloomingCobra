@@ -4,7 +4,7 @@ extends Control
 ## own. Wrapping and measuring use the same code, so pagination and rendering
 ## can never disagree about how many lines a page holds.
 
-const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
+const FONT_PATH := "res://assets/fonts/Caveat-VariableFont_wght.ttf"
 
 @export var font_size: int = 13:
 	set(value):
@@ -14,7 +14,7 @@ const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
 		_relayout()
 		queue_redraw()
 @export var line_spacing: int = 3
-@export var text_color: Color = Color(0.44, 0.29, 0.17, 1.0)
+@export var text_color: Color = Color(0.273, 0.172, 0.092, 1.0)
 ## How many words are fading at once while the page reveals itself.
 @export var fade_words: float = 1.6
 
