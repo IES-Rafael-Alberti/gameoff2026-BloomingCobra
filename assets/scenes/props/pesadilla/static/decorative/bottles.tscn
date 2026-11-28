@@ -12,6 +12,7 @@ size = Vector2(30, 41)
 
 [node name="DecorativeProp" type="StaticBody2D" unique_id=704718027]
 z_index = 1
+scale = Vector2(0.2, 0.2)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_y3rwx")
