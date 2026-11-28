@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dwe6b0pl2bn6y"]
+
+[ext_resource type="Script" uid="uid://o7ls437166mi" path="res://assets/scripts/cutscenes/final_scene.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dafc2j372ewl8" path="res://assets/scenary/frames last scene/frame1.png" id="2_frame1"]
+[ext_resource type="Texture2D" uid="uid://bselbvr77tnc8" path="res://assets/scenary/frames last scene/frame2.png" id="3_frame2"]
+[ext_resource type="Texture2D" uid="uid://bk7e2ooqxqg7w" path="res://assets/scenary/frames last scene/frame3.png" id="4_frame3"]
+[ext_resource type="Texture2D" uid="uid://bplv3u111du1s" path="res://assets/scenary/frames last scene/frame4.png" id="5_frame4"]
+[ext_resource type="Texture2D" uid="uid://d0lqh6qw18u5i" path="res://assets/scenary/frames last scene/frame5.png" id="6_frame5"]
+[ext_resource type="Texture2D" uid="uid://bcb0ctwns618n" path="res://assets/scenary/frames last scene/frame6.png" id="7_frame6"]
+[ext_resource type="Texture2D" uid="uid://p6y4i7begs5a" path="res://assets/scenary/frames last scene/frame7.png" id="8_frame7"]
+[ext_resource type="Texture2D" uid="uid://hi2v4lupw5c0" path="res://assets/scenary/frames last scene/frame8.png" id="9_frame8"]
+[ext_resource type="Texture2D" uid="uid://b63u1w84rr5w2" path="res://assets/scenary/frames last scene/frame9.png" id="10_frame9"]
+[ext_resource type="Texture2D" uid="uid://c4sjyy6dse7jx" path="res://assets/scenary/frames last scene/frame10.png" id="11_frame10"]
+
+[node name="FinalScene" type="Control" unique_id=894210784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+frames = Array[Texture2D]([ExtResource("2_frame1"), ExtResource("3_frame2"), ExtResource("4_frame3"), ExtResource("5_frame4"), ExtResource("6_frame5"), ExtResource("7_frame6"), ExtResource("8_frame7"), ExtResource("9_frame8"), ExtResource("10_frame9"), ExtResource("11_frame10")])
+opening_frame_seconds = 0.095
+
+[node name="Frame" type="TextureRect" parent="." unique_id=1228396345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1896568124]
+
+[node name="DoorPlayer" type="AudioStreamPlayer" parent="." unique_id=269488203]

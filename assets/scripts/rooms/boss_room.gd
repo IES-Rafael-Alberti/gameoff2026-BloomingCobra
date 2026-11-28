@@ -46,6 +46,8 @@ extends Room
 
 @export_group("Ending")
 @export var light_orb_scene: PackedScene = preload("res://assets/scenes/boss/boss_light_orb.tscn")
+## Final cutscene played between the white bloom and the main menu.
+@export var final_scene: String = "res://assets/scenes/cutscenes/final_scene.tscn"
 @export var main_menu_scene: String = "res://assets/scenes/HUD/main_menu.tscn"
 
 var _boss: Boss = null
@@ -541,12 +543,15 @@ func _start_ending() -> void:
 	_ending_started = true
 	if RunState != null and RunState.has_method("reset"):
 		RunState.call("reset")
+	var next_scene := main_menu_scene
+	if not final_scene.is_empty() and ResourceLoader.exists(final_scene):
+		next_scene = final_scene
 	if SceneTransition != null and SceneTransition.has_method("change_to"):
-		# The orb already faded the screen to white: keep that white through the
-		# scene swap instead of fading in a black overlay.
-		SceneTransition.call("change_to", main_menu_scene, false, Color.WHITE)
+		# The orb already faded the screen to the soft white: keep that color
+		# through the scene swap so the cutscene emerges from the bloom.
+		SceneTransition.call("change_to", next_scene, false, BossLightOrb.FADE_COLOR)
 	else:
-		get_tree().change_scene_to_file(main_menu_scene)
+		get_tree().change_scene_to_file(next_scene)
 
 
 func _clear_layout() -> void:
