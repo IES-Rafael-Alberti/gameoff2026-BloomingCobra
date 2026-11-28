@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c48puy22334gp"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_gc0w7"]
+[ext_resource type="Texture2D" uid="uid://bsg04j7co0pxg" path="res://assets/scenary/decoracionestiles1.png" id="2_unnra"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbc3"]
+atlas = ExtResource("2_unnra")
+region = Rect2(522, 264, 227, 112)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rvyf8"]
+radius = 49.0
+height = 198.0
+
+[node name="DecorativeProp" type="StaticBody2D" unique_id=1527449161]
+script = ExtResource("1_gc0w7")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=992654439]
+texture = SubResource("AtlasTexture_ujbc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193994679]
+position = Vector2(0, 2)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_rvyf8")

@@ -5,10 +5,10 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhbtl"]
 atlas = ExtResource("2_qd5t6")
-region = Rect2(0, 0, 109, 69)
+region = Rect2(4, 1, 62, 66)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_decor"]
-size = Vector2(16, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_wcbn8"]
+radius = 27.0
 
 [node name="DecorativeProp" type="StaticBody2D" unique_id=145285363]
 z_index = 1
@@ -20,8 +20,7 @@ float_speed = 0.55
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=655021863]
 texture_filter = 1
-scale = Vector2(0.2, 0.2)
 texture = SubResource("AtlasTexture_bhbtl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=888800844]
-shape = SubResource("RectangleShape2D_decor")
+shape = SubResource("CircleShape2D_wcbn8")

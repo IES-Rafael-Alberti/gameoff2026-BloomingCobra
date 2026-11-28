@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bb8i8h8si87dh"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_wxf5v"]
+[ext_resource type="Texture2D" uid="uid://dkoxsii0qwbwu" path="res://assets/sprittesheets/props/definitivo/props_vigilia_Y.png" id="2_blu3f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbc3"]
+atlas = ExtResource("2_blu3f")
+region = Rect2(69, 0, 38, 41)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ujbc3"]
+radius = 3.0
+
+[node name="DecorativeProp" type="StaticBody2D" unique_id=275193140]
+script = ExtResource("1_wxf5v")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=440375062]
+scale = Vector2(0.2, 0.2)
+texture = SubResource("AtlasTexture_ujbc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978009957]
+shape = SubResource("CircleShape2D_ujbc3")
