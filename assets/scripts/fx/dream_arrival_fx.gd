@@ -1,19 +1,25 @@
 class_name DreamArrivalFX
 extends Node2D
 
-## First-arrival visual: a warm mote of light gathers and resolves into the
-## player, as if the player had just shifted into the dream world for the first
-## time. Added as a child of the player so it follows the spawn position.
+## First-arrival visual: a small mote of light descends from above onto the
+## player's spawn point, blooms gently, and resolves into the player sprite.
+## Added as a child of the player, so local (0, 0) is the normal spawn position.
 
 signal finished
 
-const GATHER_DURATION := 0.35
-const HOLD_DURATION := 0.22
-const FORM_DURATION := 0.6
-const GLOW_START_SCALE := 0.35
-const GLOW_FULL_SCALE := 1.0
-const GLOW_END_SCALE := 0.18
-const PLAYER_REVEAL_SCALE := 0.82
+const DESCENT_SCREEN_RATIO := 0.32
+const DESCENT_MIN_PX := 90.0
+const DESCENT_MAX_PX := 190.0
+const DESCENT_DURATION := 0.8
+const LAND_HOLD_DURATION := 0.1
+const EXPAND_DURATION := 0.35
+const FORM_DURATION := 0.45
+
+const START_SCALE := 0.24
+const LANDED_SCALE := 0.72
+const EXPANDED_SCALE := 1.15
+const FORM_END_SCALE := 1.3
+const REVEAL_SCALE := 0.9
 const REVEAL_TINT := Color(1.35, 1.25, 1.0, 1.0)
 
 @onready var _glow: PointLight2D = $Glow
@@ -44,38 +50,57 @@ func play(player: Node2D) -> void:
 	if _sprite != null:
 		_sprite.visible = false
 
-	position = Vector2.ZERO
-	scale = Vector2.ONE * GLOW_START_SCALE
+	var descent := clampf(
+		get_viewport_rect().size.y * DESCENT_SCREEN_RATIO,
+		DESCENT_MIN_PX,
+		DESCENT_MAX_PX
+	)
+	position = Vector2(0.0, -descent)
+	scale = Vector2.ONE * START_SCALE
 	modulate = Color(1.0, 1.0, 1.0, 0.0)
 	if _glow != null:
 		_glow.energy = 0.0
 	if _sparkles != null:
 		_sparkles.emitting = true
 
-	var appear := create_tween()
-	appear.set_parallel(true)
-	appear.tween_property(self, "modulate:a", 1.0, GATHER_DURATION)
-	appear.tween_property(self, "scale", Vector2.ONE * GLOW_FULL_SCALE, GATHER_DURATION * 1.4) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# Descend from above and settle exactly on the spawn point.
+	var descend := create_tween()
+	descend.set_parallel(true)
+	descend.tween_property(self, "modulate:a", 1.0, 0.22)
+	descend.tween_property(self, "position:y", 0.0, DESCENT_DURATION) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	descend.tween_property(self, "scale", Vector2.ONE * LANDED_SCALE, DESCENT_DURATION) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if _glow != null:
-		appear.tween_property(_glow, "energy", 2.4, GATHER_DURATION)
-	await appear.finished
+		descend.tween_property(_glow, "energy", 1.2, DESCENT_DURATION)
+	await descend.finished
 	if not is_inside_tree() or _finished:
 		return
 
-	if HOLD_DURATION > 0.0:
-		await get_tree().create_timer(HOLD_DURATION).timeout
+	if LAND_HOLD_DURATION > 0.0:
+		await get_tree().create_timer(LAND_HOLD_DURATION).timeout
+	if not is_inside_tree() or _finished:
+		return
+
+	# Small bloom before the light turns into the character.
+	var expand := create_tween()
+	expand.set_parallel(true)
+	expand.tween_property(self, "scale", Vector2.ONE * EXPANDED_SCALE, EXPAND_DURATION) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _glow != null:
+		expand.tween_property(_glow, "energy", 2.2, EXPAND_DURATION)
+	await expand.finished
 	if not is_inside_tree() or _finished:
 		return
 
 	if _sprite != null:
 		_sprite.visible = true
 		_sprite.modulate = Color(REVEAL_TINT.r, REVEAL_TINT.g, REVEAL_TINT.b, 0.0)
-		_sprite.scale = _original_scale * PLAYER_REVEAL_SCALE
+		_sprite.scale = _original_scale * REVEAL_SCALE
 
 	var form := create_tween()
 	form.set_parallel(true)
-	form.tween_property(self, "scale", Vector2.ONE * GLOW_END_SCALE, FORM_DURATION) \
+	form.tween_property(self, "scale", Vector2.ONE * FORM_END_SCALE, FORM_DURATION) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	form.tween_property(self, "modulate:a", 0.0, FORM_DURATION) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
