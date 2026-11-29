@@ -90,14 +90,15 @@ func _ready() -> void:
 	call_deferred("_setup_rooms")
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("toggle_map") or event.is_echo():
+func _process(_delta: float) -> void:
+	# L2/LT is an axis event: poll it like the world switch instead of relying
+	# on event.is_action_pressed, which is unreliable for joypad motion.
+	if not Input.is_action_just_pressed("toggle_map"):
 		return
 	# Don't open the map while the game is paused.
 	if get_tree().paused and not _open:
 		return
 	_set_open(not _open)
-	get_viewport().set_input_as_handled()
 
 
 func refresh() -> void:
