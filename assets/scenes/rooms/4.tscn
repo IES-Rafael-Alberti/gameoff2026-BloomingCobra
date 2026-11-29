@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://elew0f5fm5l1" path="res://assets/scenes/props/pesadilla/static/decorative/banco.tscn" id="3_hbhi2"]
 [ext_resource type="TileSet" uid="uid://bk7uacfb2knda" path="res://assets/resources/tilesets/tileset_vigilia_red.tres" id="4_1gwah"]
 [ext_resource type="PackedScene" uid="uid://b41468s5i5aea" path="res://assets/scenes/props/pesadilla/interactive/doorPesadilla.tscn" id="4_geaiu"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="4_nk7vo"]
 [ext_resource type="PackedScene" uid="uid://cy3nwj5nh10n6" path="res://assets/scenes/props/pesadilla/static/decorative/bottles.tscn" id="4_oh23r"]
 [ext_resource type="TileSet" uid="uid://ca112a4s4rpwe" path="res://assets/resources/tilesets/barreraPesadilla.tres" id="5_cd2y3"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="5_ighki"]
 [ext_resource type="PackedScene" uid="uid://cb5rvks5i5aea" path="res://assets/scenes/props/vigilia/interactive/doorVigilia.tscn" id="6_1gwah"]
 [ext_resource type="PackedScene" uid="uid://6y0erdtevyf" path="res://assets/scenes/props/pesadilla/static/decorative/cans.tscn" id="6_aplf5"]
 [ext_resource type="PackedScene" uid="uid://dhsch6rnimlsn" path="res://assets/scenes/props/pickups/pickup_shield.tscn" id="6_mpfgx"]
@@ -42,6 +44,12 @@ position = Vector2(167, 101)
 
 [node name="periódico4" parent="Switchable/Pesadilla/Props_static" unique_id=97650569 instance=ExtResource("3_01aaq")]
 position = Vector2(-94, 133)
+
+[node name="Streetlamp" parent="Switchable/Pesadilla/Props_static" unique_id=460515401 instance=ExtResource("4_nk7vo")]
+position = Vector2(-43, -128)
+
+[node name="Streetlamp2" parent="Switchable/Pesadilla/Props_static" unique_id=1209119606 instance=ExtResource("5_ighki")]
+position = Vector2(163, -54)
 
 [node name="banco" parent="Switchable/Pesadilla/Props_static" unique_id=1833332566 instance=ExtResource("3_hbhi2")]
 position = Vector2(175, 80)
