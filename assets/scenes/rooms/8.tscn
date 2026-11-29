@@ -97,66 +97,66 @@ position = Vector2(-141, -135)
 [node name="PickupHeal" parent="Switchable/Pesadilla" unique_id=1245818749 instance=ExtResource("6_8e145")]
 position = Vector2(-141, -141)
 
-[node name="Node2D" type="Node2D" parent="Switchable/Pesadilla" unique_id=327613035]
+[node name="Static props" type="Node2D" parent="Switchable/Pesadilla" unique_id=327613035]
 
-[node name="botellas2" parent="Switchable/Pesadilla/Node2D" unique_id=704718027 instance=ExtResource("8_xtut2")]
+[node name="botellas2" parent="Switchable/Pesadilla/Static props" unique_id=704718027 instance=ExtResource("8_xtut2")]
 position = Vector2(16.999996, -94)
 
-[node name="Banco" parent="Switchable/Pesadilla/Node2D" unique_id=560854110 instance=ExtResource("8_3jysq")]
+[node name="Banco" parent="Switchable/Pesadilla/Static props" unique_id=560854110 instance=ExtResource("8_3jysq")]
 position = Vector2(-10.000002, -86.99999)
 
-[node name="botellas" parent="Switchable/Pesadilla/Node2D" unique_id=1070395752 instance=ExtResource("8_xtut2")]
+[node name="botellas" parent="Switchable/Pesadilla/Static props" unique_id=1070395752 instance=ExtResource("8_xtut2")]
 position = Vector2(-32, -71.999985)
 
-[node name="Banco2" parent="Switchable/Pesadilla/Node2D" unique_id=2089956422 instance=ExtResource("8_3jysq")]
+[node name="Banco2" parent="Switchable/Pesadilla/Static props" unique_id=2089956422 instance=ExtResource("8_3jysq")]
 position = Vector2(189, 71)
 
-[node name="cono" parent="Switchable/Pesadilla/Node2D" unique_id=1863657888 instance=ExtResource("9_xtut2")]
+[node name="cono" parent="Switchable/Pesadilla/Static props" unique_id=1863657888 instance=ExtResource("9_xtut2")]
 position = Vector2(199, -48)
 
-[node name="periódico" parent="Switchable/Pesadilla/Node2D" unique_id=764931265 instance=ExtResource("6_xfla8")]
+[node name="periódico" parent="Switchable/Pesadilla/Static props" unique_id=764931265 instance=ExtResource("6_xfla8")]
 position = Vector2(178, 109)
 
-[node name="periódico2" parent="Switchable/Pesadilla/Node2D" unique_id=809580849 instance=ExtResource("6_xfla8")]
+[node name="periódico2" parent="Switchable/Pesadilla/Static props" unique_id=809580849 instance=ExtResource("6_xfla8")]
 position = Vector2(-34, 32)
 
-[node name="periódico3" parent="Switchable/Pesadilla/Node2D" unique_id=338559893 instance=ExtResource("6_xfla8")]
+[node name="periódico3" parent="Switchable/Pesadilla/Static props" unique_id=338559893 instance=ExtResource("6_xfla8")]
 position = Vector2(137, -78)
 
-[node name="lata verde" parent="Switchable/Pesadilla/Node2D" unique_id=2119046911 instance=ExtResource("10_1uc4h")]
+[node name="lata verde" parent="Switchable/Pesadilla/Static props" unique_id=2119046911 instance=ExtResource("10_1uc4h")]
 position = Vector2(-111, 54.999992)
 
-[node name="lata verde2" parent="Switchable/Pesadilla/Node2D" unique_id=649435319 instance=ExtResource("10_1uc4h")]
+[node name="lata verde2" parent="Switchable/Pesadilla/Static props" unique_id=649435319 instance=ExtResource("10_1uc4h")]
 position = Vector2(28.999985, 113)
 
-[node name="lata verde3" parent="Switchable/Pesadilla/Node2D" unique_id=125441785 instance=ExtResource("10_1uc4h")]
+[node name="lata verde3" parent="Switchable/Pesadilla/Static props" unique_id=125441785 instance=ExtResource("10_1uc4h")]
 position = Vector2(-47.999992, -84.999985)
 
-[node name="lata verde4" parent="Switchable/Pesadilla/Node2D" unique_id=891056155 instance=ExtResource("10_1uc4h")]
+[node name="lata verde4" parent="Switchable/Pesadilla/Static props" unique_id=891056155 instance=ExtResource("10_1uc4h")]
 position = Vector2(160, -147)
 
-[node name="lata amarilla" parent="Switchable/Pesadilla/Node2D" unique_id=499360167 instance=ExtResource("11_ox5gc")]
+[node name="lata amarilla" parent="Switchable/Pesadilla/Static props" unique_id=499360167 instance=ExtResource("11_ox5gc")]
 position = Vector2(-51.999996, -39.999996)
 
-[node name="lata amarilla2" parent="Switchable/Pesadilla/Node2D" unique_id=2093459768 instance=ExtResource("11_ox5gc")]
+[node name="lata amarilla2" parent="Switchable/Pesadilla/Static props" unique_id=2093459768 instance=ExtResource("11_ox5gc")]
 position = Vector2(155.99998, 77.999985)
 
-[node name="lata amarilla3" parent="Switchable/Pesadilla/Node2D" unique_id=1997042122 instance=ExtResource("11_ox5gc")]
+[node name="lata amarilla3" parent="Switchable/Pesadilla/Static props" unique_id=1997042122 instance=ExtResource("11_ox5gc")]
 position = Vector2(72.00002, -112.999985)
 
-[node name="latazul" parent="Switchable/Pesadilla/Node2D" unique_id=980859299 instance=ExtResource("12_6b2qy")]
+[node name="latazul" parent="Switchable/Pesadilla/Static props" unique_id=980859299 instance=ExtResource("12_6b2qy")]
 position = Vector2(-113.99999, -150.99998)
 
-[node name="latazul2" parent="Switchable/Pesadilla/Node2D" unique_id=1545515822 instance=ExtResource("12_6b2qy")]
+[node name="latazul2" parent="Switchable/Pesadilla/Static props" unique_id=1545515822 instance=ExtResource("12_6b2qy")]
 position = Vector2(97.99999, 33.99997)
 
-[node name="lata roja" parent="Switchable/Pesadilla/Node2D" unique_id=1781681382 instance=ExtResource("13_7jg8k")]
+[node name="lata roja" parent="Switchable/Pesadilla/Static props" unique_id=1781681382 instance=ExtResource("13_7jg8k")]
 position = Vector2(-139.99998, 120.99999)
 
-[node name="lata roja2" parent="Switchable/Pesadilla/Node2D" unique_id=1191165969 instance=ExtResource("13_7jg8k")]
+[node name="lata roja2" parent="Switchable/Pesadilla/Static props" unique_id=1191165969 instance=ExtResource("13_7jg8k")]
 position = Vector2(5.9999695, -151.99997)
 
-[node name="lata roja3" parent="Switchable/Pesadilla/Node2D" unique_id=1011040170 instance=ExtResource("13_7jg8k")]
+[node name="lata roja3" parent="Switchable/Pesadilla/Static props" unique_id=1011040170 instance=ExtResource("13_7jg8k")]
 position = Vector2(207.99998, 35.999985)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
