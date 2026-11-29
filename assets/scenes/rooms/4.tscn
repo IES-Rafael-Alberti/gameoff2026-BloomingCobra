@@ -20,6 +20,19 @@
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="9_0j0qr"]
 [ext_resource type="Script" uid="uid://cgr461snah57y" path="res://assets/scripts/rooms/enemy_spawn_point.gd" id="10_4j001"]
 [ext_resource type="PackedScene" uid="uid://qt0m0d8adih7" path="res://assets/scenes/props/pesadilla/static/decorative/cone.tscn" id="10_gxbk8"]
+[ext_resource type="PackedScene" uid="uid://coi0agnps2itj" path="res://assets/scenes/props/vigilia/static/decorative/bubbles.tscn" id="20_gxbk8"]
+[ext_resource type="PackedScene" uid="uid://bb8i8h8si87dh" path="res://assets/scenes/props/vigilia/static/decorative/bubble_small.tscn" id="21_5qw6d"]
+[ext_resource type="PackedScene" uid="uid://wxk221yr2hy8" path="res://assets/scenes/props/vigilia/static/decorative/cascada.tscn" id="22_aj7ai"]
+[ext_resource type="PackedScene" uid="uid://c48puy22334gp" path="res://assets/scenes/props/vigilia/static/decorative/flore.tscn" id="23_5qw6d"]
+[ext_resource type="PackedScene" uid="uid://sijb1eac7mmg" path="res://assets/scenes/props/vigilia/static/decorative/jarron.tscn" id="24_aj7ai"]
+[ext_resource type="PackedScene" uid="uid://lh63jbqxpb5l" path="res://assets/scenes/props/vigilia/static/decorative/nubes_1.tscn" id="25_chrt2"]
+[ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="26_n8abj"]
+[ext_resource type="PackedScene" uid="uid://ctxtxgr8t0c5k" path="res://assets/scenes/props/vigilia/static/decorative/parche_hierba.tscn" id="27_jbwwg"]
+[ext_resource type="PackedScene" uid="uid://wjjl17qr8ipw" path="res://assets/scenes/props/vigilia/static/decorative/piso.tscn" id="28_emnr7"]
+[ext_resource type="PackedScene" uid="uid://cqj1w0hug8op2" path="res://assets/scenes/props/vigilia/static/decorative/stars.tscn" id="29_671ql"]
+[ext_resource type="PackedScene" uid="uid://dsvc8rjqmcsql" path="res://assets/scenes/props/vigilia/static/decorative/stars_small_light.tscn" id="30_q16ey"]
+[ext_resource type="PackedScene" uid="uid://b8moca2dr43yy" path="res://assets/scenes/props/vigilia/static/decorative/star_big_dark.tscn" id="31_4kl4n"]
+[ext_resource type="PackedScene" uid="uid://mkujl1stxgt1" path="res://assets/scenes/props/vigilia/static/decorative/star_big_light.tscn" id="32_r7w26"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rihe3"]
 size = Vector2(208, 16)
@@ -36,6 +49,7 @@ map_cell = Vector2i(3, 0)
 script = ExtResource("2_bmff8")
 
 [node name="Pesadilla" type="Node2D" parent="Switchable" unique_id=966715375]
+visible = false
 
 [node name="Props_static" type="Node2D" parent="Switchable/Pesadilla" unique_id=477257422]
 
@@ -143,7 +157,6 @@ tile_map_data = PackedByteArray("AAD8//v/AAABAAEAAAD9//v/AAACAAEAAAD9//z/AAAAAAI
 tile_set = ExtResource("5_cd2y3")
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
-visible = false
 
 [node name="PickupShield" parent="Switchable/Sueño" unique_id=2141312564 instance=ExtResource("6_mpfgx")]
 position = Vector2(17.005, 8.475)
@@ -191,6 +204,47 @@ orientation = 2
 scale = Vector2(0.05, 0.05)
 tile_map_data = PackedByteArray("AAD/////AAAAAAEAAAABAP//AAACAAEAAAD//wAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAP//AAABAAEAAAA=")
 tile_set = ExtResource("8_mpfgx")
+
+[node name="PRUEBA deco tamaño" type="Node2D" parent="Switchable/Sueño" unique_id=1666360731]
+
+[node name="pompa" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=145285363 instance=ExtResource("20_gxbk8")]
+position = Vector2(-98, -95)
+
+[node name="pompita" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=275193140 instance=ExtResource("21_5qw6d")]
+position = Vector2(-64, -66)
+
+[node name="cascada" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=386451440 instance=ExtResource("22_aj7ai")]
+position = Vector2(-118, 124)
+
+[node name="flore" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=1527449161 instance=ExtResource("23_5qw6d")]
+position = Vector2(-106, 38.999996)
+
+[node name="jarrón" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=610145607 instance=ExtResource("24_aj7ai")]
+position = Vector2(13, -85)
+
+[node name="nube" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=620446245 instance=ExtResource("25_chrt2")]
+position = Vector2(-96, -137)
+
+[node name="nubes" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=2055202097 instance=ExtResource("26_n8abj")]
+position = Vector2(-134, -135)
+
+[node name="yerba" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=1144869587 instance=ExtResource("27_jbwwg")]
+position = Vector2(74, -40)
+
+[node name="piso" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=261379991 instance=ExtResource("28_emnr7")]
+position = Vector2(102, -9)
+
+[node name="estrella oscura" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=1650673207 instance=ExtResource("29_671ql")]
+position = Vector2(123, 44)
+
+[node name="estrella clara" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=1204686382 instance=ExtResource("30_q16ey")]
+position = Vector2(146, 40)
+
+[node name="ESTRELLA oscura" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=327905933 instance=ExtResource("31_4kl4n")]
+position = Vector2(161, 23)
+
+[node name="ESTRELLA clara" parent="Switchable/Sueño/PRUEBA deco tamaño" unique_id=1564871721 instance=ExtResource("32_r7w26")]
+position = Vector2(110, 23)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1872382948]
 

@@ -11,7 +11,8 @@ region = Rect2(93, 77, 98, 97)
 radius = 44.0
 height = 88.0
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=610145607]
+[node name="jarrón" type="StaticBody2D" unique_id=610145607]
+scale = Vector2(0.3, 0.3)
 script = ExtResource("1_bkykp")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 

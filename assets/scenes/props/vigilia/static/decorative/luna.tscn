@@ -11,7 +11,7 @@ region = Rect2(787, 400, 104, 234)
 radius = 51.0
 height = 226.0
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=957677518]
+[node name="luna" type="StaticBody2D" unique_id=957677518]
 script = ExtResource("1_cboiq")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 

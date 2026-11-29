@@ -11,7 +11,7 @@ region = Rect2(655, 400, 108, 227)
 radius = 48.0
 height = 214.0
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=765932091]
+[node name="2 estrellas" type="StaticBody2D" unique_id=765932091]
 script = ExtResource("1_iu246")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 

@@ -10,7 +10,8 @@ region = Rect2(8, 6, 69, 173)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wxf5v"]
 size = Vector2(8, 30)
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=261379991]
+[node name="piso" type="StaticBody2D" unique_id=261379991]
+scale = Vector2(2, 2)
 script = ExtResource("1_7cb6v")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 

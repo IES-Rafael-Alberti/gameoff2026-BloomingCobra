@@ -10,8 +10,9 @@ region = Rect2(4, 1, 62, 66)
 [sub_resource type="CircleShape2D" id="CircleShape2D_wcbn8"]
 radius = 27.0
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=145285363]
+[node name="pompa" type="StaticBody2D" unique_id=145285363]
 z_index = 1
+scale = Vector2(0.3, 0.3)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_fex50")

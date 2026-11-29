@@ -46,10 +46,11 @@ scale_curve = SubResource("CurveTexture_scale")
 color_ramp = SubResource("GradientTexture1D_sparkle")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_decor"]
-size = Vector2(12, 6)
+size = Vector2(53.333332, 26.666664)
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=145285363]
+[node name="estrella oscura" type="StaticBody2D" unique_id=145285363]
 z_index = 1
+scale = Vector2(0.3, 0.3)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_2eknn")
@@ -57,7 +58,6 @@ definition = SubResource("PropDecorativeDef_star")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=655021863]
 texture_filter = 1
-scale = Vector2(0.2, 0.2)
 texture = SubResource("AtlasTexture_star")
 
 [node name="Sparkles" type="GPUParticles2D" parent="." unique_id=1888001001]
@@ -74,5 +74,5 @@ visibility_rect = Rect2(-24, -28, 48, 48)
 process_material = SubResource("ParticleProcessMaterial_sparkle")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=888800844]
-position = Vector2(0, -2)
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_decor")

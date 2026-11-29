@@ -10,7 +10,8 @@ region = Rect2(233, 86, 68, 47)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h6e1n"]
 size = Vector2(56, 25)
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=1204686382]
+[node name="estrella clara" type="StaticBody2D" unique_id=1204686382]
+scale = Vector2(0.3, 0.3)
 script = ExtResource("1_tmrlg")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 
