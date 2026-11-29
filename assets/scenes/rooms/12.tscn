@@ -61,7 +61,6 @@ tile_set = ExtResource("3_hfbph")
 
 [node name="DoorEste" parent="Switchable/Pesadilla" unique_id=268869019 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_hfbph")]
 position = Vector2(198.415, -18)
-collision_layer = 8
 door_id = &"12E"
 target_room = "uid://ctawxi625peqa"
 target_door_id = &"13O1"
@@ -70,7 +69,6 @@ orientation = 1
 
 [node name="DoorNorte" parent="Switchable/Pesadilla" unique_id=1232370275 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_hfbph")]
 position = Vector2(21, -167.115)
-collision_layer = 8
 door_id = &"12N"
 target_room = "uid://bubx6cfyi03av"
 target_door_id = &"7S"
@@ -90,7 +88,6 @@ tile_set = ExtResource("6_dskna")
 position = Vector2(-136, 97)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
-visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Sueño" unique_id=1715976387]
 position = Vector2(35.6, 6)
@@ -102,7 +99,7 @@ tile_set = ExtResource("4_x71uq")
 process_mode = 3
 position = Vector2(199, -18)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"12E"
 target_room = "uid://ctawxi625peqa"
 target_door_id = &"13O1"
@@ -113,7 +110,7 @@ orientation = 1
 process_mode = 3
 position = Vector2(21, -167)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"12N"
 target_room = "uid://bubx6cfyi03av"
 target_door_id = &"7S"
@@ -121,7 +118,7 @@ unlock_buttons = [NodePath("../../Pesadilla/ButtonPesadilla")]
 
 [node name="BarreraVigila" type="TileMapLayer" parent="Switchable/Sueño" unique_id=471385310]
 scale = Vector2(0.05, 0.05)
-tile_map_data = PackedByteArray("AAD9//7/AAAAAAEAAAD///7/AAABAAEAAAD+//7/AAABAAEAAAAAAP7/AAABAAEAAAABAP7/AAACAAEAAAD9////AAAAAAIAAAD9/wAAAAAAAAIAAAD9/wEAAAAAAAIAAAD9/wIAAAAAAAIAAAD9/wMAAAAAAAMAAAD//wMAAAABAAEAAAAAAAMAAAABAAEAAAABAAMAAAACAAMAAAABAP//AAAAAAIAAAABAAAAAAAAAAIAAAABAAEAAAAAAAIAAAABAAIAAAAAAAIAAAADAPv/AAAAAAEAAAAEAPv/AAABAAEAAAAFAPv/AAACAAEAAAADAPz/AAAAAAIAAAAFAPz/AAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAD9//7/AAAAAAEAAAD///7/AAABAAEAAAD+//7/AAABAAEAAAAAAP7/AAABAAEAAAABAP7/AAACAAEAAAD9////AAAAAAIAAAD9/wAAAAAAAAIAAAD9/wEAAAAAAAIAAAD9/wIAAAAAAAIAAAD9/wMAAAAAAAMAAAD//wMAAAABAAEAAAAAAAMAAAABAAEAAAABAAMAAAACAAMAAAABAP//AAAAAAIAAAABAAAAAAAAAAIAAAABAAEAAAAAAAIAAAABAAIAAAAAAAIAAAADAPv/AAAAAAEAAAAEAPv/AAABAAEAAAAFAPv/AAACAAEAAAADAPz/AAAAAAIAAAAFAPz/AAAAAAIAAAD+/wMAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_w3ctd")
 
 [node name="SpikeVigilia" type="TileMapLayer" parent="Switchable/Sueño" unique_id=161030912]
