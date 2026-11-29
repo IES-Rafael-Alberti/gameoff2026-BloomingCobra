@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cb5rvks5i5aea" path="res://assets/scenes/props/vigilia/interactive/doorVigilia.tscn" id="6_7cmth"]
 [ext_resource type="PackedScene" uid="uid://biuk4fta6kx8k" path="res://assets/scenes/props/pickups/pickup_heal.tscn" id="6_8e145"]
 [ext_resource type="PackedScene" uid="uid://34fftfyxx83m" path="res://assets/scenes/props/pesadilla/static/decorative/periodico.tscn" id="6_xfla8"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="8_1uc4h"]
 [ext_resource type="PackedScene" uid="uid://elew0f5fm5l1" path="res://assets/scenes/props/pesadilla/static/decorative/banco.tscn" id="8_3jysq"]
 [ext_resource type="Texture2D" uid="uid://chy5pa84snsoq" path="res://assets/sprittesheets/props/definitivo/Vigil props.png" id="8_3xpf3"]
 [ext_resource type="Script" uid="uid://cgr461snah57y" path="res://assets/scripts/rooms/enemy_spawn_point.gd" id="8_6fnjy"]
@@ -98,6 +99,11 @@ position = Vector2(-141, -135)
 position = Vector2(-141, -141)
 
 [node name="Static props" type="Node2D" parent="Switchable/Pesadilla" unique_id=327613035]
+
+[node name="Streetlamp" parent="Switchable/Pesadilla/Static props" unique_id=460515401 instance=ExtResource("8_1uc4h")]
+position = Vector2(-37, -88)
+rotation = 3.1415927
+scale = Vector2(1, -1)
 
 [node name="botellas2" parent="Switchable/Pesadilla/Static props" unique_id=704718027 instance=ExtResource("8_xtut2")]
 position = Vector2(16.999996, -94)
