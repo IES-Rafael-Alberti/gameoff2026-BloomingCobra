@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://125g5aj0fh7k" path="res://assets/scripts/rooms/room.gd" id="1_vyr2i"]
 [ext_resource type="Script" uid="uid://bkoec71xnejuk" path="res://assets/scripts/common/switchable.gd" id="2_mjgsh"]
 [ext_resource type="TileSet" uid="uid://mo5sa42ii37l" path="res://assets/resources/tilesets/tileset_pesadilla_red.tres" id="3_hfbph"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="4_5gr7n"]
 [ext_resource type="PackedScene" uid="uid://b41468s5i5aea" path="res://assets/scenes/props/pesadilla/interactive/doorPesadilla.tscn" id="4_hfbph"]
 [ext_resource type="TileSet" uid="uid://bk7uacfb2knda" path="res://assets/resources/tilesets/tileset_vigilia_red.tres" id="4_x71uq"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="5_ibrsj"]
 [ext_resource type="TileSet" uid="uid://ca112a4s4rpwe" path="res://assets/resources/tilesets/barreraPesadilla.tres" id="5_ldia3"]
 [ext_resource type="TileSet" uid="uid://cod5hqlj1hrki" path="res://assets/resources/tilesets/tileset_spikes_pesadilla.tres" id="6_dskna"]
 [ext_resource type="PackedScene" uid="uid://cb5rvks5i5aea" path="res://assets/scenes/props/vigilia/interactive/doorVigilia.tscn" id="6_x71uq"]
@@ -66,6 +68,9 @@ script = ExtResource("2_mjgsh")
 scale = Vector2(0.3, 0.3)
 tile_map_data = PackedByteArray("AAD7//v/AAAAAAAAAAD8//v/AAABAAAAAAD9//v/AAABAAAAAAD+//v/AAABAAAAAAD///v/AAABAAAAAAAAAPv/AAABAAAAAAABAPv/AAABAAAAAAACAPv/AAABAAAAAAADAPv/AAABAAAAAAAEAPv/AAABAAAAAAAFAPv/AAACAAAAAAAFAPz/AAACAAEAAAAFAP3/AAACAAEAAAAFAP7/AAACAAEAAAAFAP//AAACAAEAAAAFAAAAAAACAAEAAAAFAAEAAAACAAEAAAAFAAIAAAACAAEAAAAFAAMAAAACAAIAAAD8/wMAAAABAAIAAAD9/wMAAAABAAIAAAD+/wMAAAABAAIAAAD//wMAAAABAAIAAAAAAAMAAAABAAIAAAABAAMAAAABAAIAAAACAAMAAAABAAIAAAADAAMAAAABAAIAAAAEAAMAAAABAAIAAAD7/wMAAAAAAAIAAAD7//z/AAAAAAEAAAD7//3/AAAAAAEAAAD7//7/AAAAAAEAAAD7////AAAAAAEAAAD7/wAAAAAAAAEAAAD7/wEAAAAAAAEAAAD7/wIAAAAAAAEAAAD9////AAABAAEAAAD9//7/AAABAAEAAAD9//3/AAABAAEAAAD9//z/AAABAAEAAAD8//z/AAABAAEAAAD8//3/AAABAAEAAAD8//7/AAABAAEAAAD8////AAABAAEAAAD8/wAAAAABAAEAAAD8/wEAAAABAAEAAAD8/wIAAAABAAEAAAD9/wIAAAABAAEAAAD9/wEAAAABAAEAAAD9/wAAAAABAAEAAAD+//7/AAABAAEAAAD+//3/AAABAAEAAAD+//z/AAABAAEAAAD///z/AAABAAEAAAD///3/AAABAAEAAAD///7/AAABAAEAAAAAAAIAAAAGAAIAAAAAAP//AAAGAAAAAAAAAP7/AAABAAEAAAAAAP3/AAABAAEAAAAAAPz/AAABAAEAAAABAPz/AAABAAEAAAABAP3/AAABAAEAAAABAP7/AAABAAEAAAABAP//AAABAAEAAAABAAEAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAABAAEAAAACAAEAAAABAAEAAAACAAAAAAABAAEAAAACAP//AAABAAEAAAACAP7/AAABAAEAAAACAP3/AAABAAEAAAACAPz/AAABAAEAAAADAPz/AAABAAEAAAADAP3/AAABAAEAAAADAP7/AAABAAEAAAADAP//AAABAAEAAAADAAAAAAABAAEAAAADAAEAAAABAAEAAAADAAIAAAABAAEAAAAEAAIAAAABAAEAAAAEAAEAAAABAAEAAAAEAAAAAAABAAEAAAAEAP//AAABAAEAAAAEAP7/AAABAAEAAAAEAP3/AAABAAEAAAAEAPz/AAABAAEAAAD+////AAAEAAAAAAD/////AAAFAAAAAAD+/wIAAAAEAAIAAAD//wIAAAAFAAIAAAD+/wAAAAAEAAEAAAD+/wEAAAAEAAEAAAAAAAEAAAAGAAEAAAAAAAAAAAAGAAEAAAABAAAAAAABAAEAAAA=")
 tile_set = ExtResource("3_hfbph")
+
+[node name="Streetlamp2" parent="Switchable/Pesadilla" unique_id=763255953 instance=ExtResource("5_ibrsj")]
+position = Vector2(-8, -171)
 
 [node name="DoorEste" parent="Switchable/Pesadilla" unique_id=268869019 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_hfbph")]
 position = Vector2(198.415, -18)
@@ -150,6 +155,9 @@ position = Vector2(59.999996, 128.99998)
 
 [node name="lataroja2" parent="Switchable/Pesadilla" unique_id=1132086894 instance=ExtResource("15_moifw")]
 position = Vector2(61.999996, -80.99997)
+
+[node name="Streetlamp" parent="Switchable/Pesadilla" unique_id=460515401 instance=ExtResource("4_5gr7n")]
+position = Vector2(198, 24)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
 visible = false
