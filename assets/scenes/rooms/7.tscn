@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="13_pk6ws"]
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="14_53u2w"]
 [ext_resource type="PackedScene" uid="uid://bv020hxmjok3d" path="res://assets/scenes/props/vigilia/static/breakable/box2.tscn" id="14_874d6"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="15_f52ck"]
 [ext_resource type="TileSet" uid="uid://rrdpge4ki82b" path="res://assets/resources/tilesets/barreraVigilia.tres" id="15_ua6v4"]
 [ext_resource type="PackedScene" uid="uid://qt0m0d8adih7" path="res://assets/scenes/props/pesadilla/static/decorative/cone.tscn" id="17_8j6vf"]
 [ext_resource type="PackedScene" uid="uid://cy3nwj5nh10n6" path="res://assets/scenes/props/pesadilla/static/decorative/bottles.tscn" id="18_ua6v4"]
@@ -135,6 +136,9 @@ position = Vector2(-110, 24)
 
 [node name="periodico3" parent="Switchable/Pesadilla/Props_static" unique_id=1080672656 instance=ExtResource("6_f52ck")]
 position = Vector2(143, -48)
+
+[node name="Streetlamp" parent="Switchable/Pesadilla/Props_static" unique_id=460515401 instance=ExtResource("15_f52ck")]
+position = Vector2(89, -5)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
 visible = false
