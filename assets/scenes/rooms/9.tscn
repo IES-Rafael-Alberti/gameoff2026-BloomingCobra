@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://chy5pa84snsoq" path="res://assets/sprittesheets/props/definitivo/Vigil props.png" id="12_2ieb1"]
 [ext_resource type="PackedScene" uid="uid://elew0f5fm5l1" path="res://assets/scenes/props/pesadilla/static/decorative/banco.tscn" id="12_r00bk"]
 [ext_resource type="PackedScene" uid="uid://34fftfyxx83m" path="res://assets/scenes/props/pesadilla/static/decorative/periodico.tscn" id="13_jvsgo"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="13_r00bk"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="14_jvsgo"]
 [ext_resource type="PackedScene" uid="uid://6y0erdtevyf" path="res://assets/scenes/props/pesadilla/static/decorative/cans.tscn" id="14_l7g8e"]
 [ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="15_6sfxs"]
 [ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="16_puth0"]
@@ -145,6 +147,22 @@ position = Vector2(337, -71)
 
 [node name="cono4" parent="Switchable/Pesadilla/Static props" unique_id=265688247 instance=ExtResource("10_hrton")]
 position = Vector2(340, 31)
+
+[node name="Streetlamp" parent="Switchable/Pesadilla/Static props" unique_id=460515401 instance=ExtResource("13_r00bk")]
+position = Vector2(354, 41)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="Streetlamp2" parent="Switchable/Pesadilla/Static props" unique_id=2020634697 instance=ExtResource("13_r00bk")]
+position = Vector2(354, -88)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="Streetlamp3" parent="Switchable/Pesadilla/Static props" unique_id=1855369187 instance=ExtResource("14_jvsgo")]
+position = Vector2(112, 38)
+
+[node name="Streetlamp4" parent="Switchable/Pesadilla/Static props" unique_id=1729458823 instance=ExtResource("14_jvsgo")]
+position = Vector2(112, -86)
 
 [node name="botellas" parent="Switchable/Pesadilla/Static props" unique_id=704718027 instance=ExtResource("11_j8i4b")]
 position = Vector2(-66.00001, -44.000004)
