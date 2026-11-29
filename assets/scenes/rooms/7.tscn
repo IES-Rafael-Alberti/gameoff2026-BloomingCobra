@@ -45,7 +45,6 @@ tile_set = ExtResource("3_g4ahy")
 
 [node name="DoorOeste" parent="Switchable/Pesadilla" unique_id=1194469230 instance=ExtResource("4_g4ahy")]
 position = Vector2(-162.745, -18)
-collision_layer = 8
 door_id = &"7O"
 target_room = "uid://mpsapmarxum7"
 target_door_id = &"1E"
@@ -102,7 +101,7 @@ tile_set = ExtResource("4_d871s")
 process_mode = 3
 position = Vector2(-163, -18)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"7O"
 target_room = "uid://mpsapmarxum7"
 target_door_id = &"1E"
