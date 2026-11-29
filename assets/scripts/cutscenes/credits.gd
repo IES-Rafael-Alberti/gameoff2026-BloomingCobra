@@ -72,7 +72,6 @@ func _ready() -> void:
 		return
 
 	_can_skip = true
-	_fade_skip_hint(1.0, 0.4)
 	await _scroll_credits()
 	if not is_inside_tree() or _exit_started:
 		return
@@ -238,11 +237,6 @@ func _fade_veil(target_alpha: float, duration: float) -> void:
 	await tween.finished
 
 
-func _fade_skip_hint(_target_alpha: float, _duration: float) -> void:
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-
-
 func _unhandled_input(event: InputEvent) -> void:
 	if not _can_skip or _exit_started:
 		return
@@ -271,7 +265,6 @@ func _begin_exit() -> void:
 	_can_skip = false
 	if _scroll_tween != null and _scroll_tween.is_valid():
 		_scroll_tween.kill()
-	_fade_skip_hint(0.0, 0.25)
 	if EndingMusic != null and EndingMusic.has_method("stop_ending"):
 		EndingMusic.call("stop_ending")
 
