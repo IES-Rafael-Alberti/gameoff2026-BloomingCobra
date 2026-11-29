@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c8k3waq2n7dxt"]
+
+[ext_resource type="Script" uid="uid://b2rln2kei60yu" path="res://assets/scripts/cutscenes/credits.gd" id="1_credits"]
+[ext_resource type="Texture2D" uid="uid://dphssg46mlyoh" path="res://assets/sprittesheets/HUD/definitivo/titulo_background.png" id="2_bg"]
+
+[node name="Credits" type="Control" unique_id=1954027138]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_credits")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1077352946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tint" type="ColorRect" parent="." unique_id=1384906257]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.03, 0.06, 0.78)
+
+[node name="Motes" type="Control" parent="." unique_id=1648205931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScrollArea" type="Control" parent="." unique_id=1830629475]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="ScrollArea" unique_id=1129478063]
+layout_mode = 1
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Veil" type="ColorRect" parent="." unique_id=1763058249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.05, 1)
