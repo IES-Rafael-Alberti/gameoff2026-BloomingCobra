@@ -11,9 +11,19 @@
 [ext_resource type="PackedScene" uid="uid://tvq6u6rrx621" path="res://assets/scenes/props/pesadilla/interactive/buttonPesadilla.tscn" id="7_0vxtu"]
 [ext_resource type="Script" uid="uid://cgr461snah57y" path="res://assets/scripts/rooms/enemy_spawn_point.gd" id="7_yl8s8"]
 [ext_resource type="Texture2D" uid="uid://chy5pa84snsoq" path="res://assets/sprittesheets/props/definitivo/Vigil props.png" id="8_1yjae"]
+[ext_resource type="PackedScene" uid="uid://6y0erdtevyf" path="res://assets/scenes/props/pesadilla/static/decorative/cans.tscn" id="8_ux30x"]
 [ext_resource type="PackedScene" uid="uid://d12fgvm4yareu" path="res://assets/scenes/props/pickups/pickup_projectile_boost.tscn" id="9_edfwl"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="10_ds4nj"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="11_uirbq"]
+[ext_resource type="PackedScene" uid="uid://elew0f5fm5l1" path="res://assets/scenes/props/pesadilla/static/decorative/banco.tscn" id="12_blnch"]
 [ext_resource type="PackedScene" uid="uid://biuk4fta6kx8k" path="res://assets/scenes/props/pickups/pickup_heal.tscn" id="12_kdhib"]
+[ext_resource type="PackedScene" uid="uid://cy3nwj5nh10n6" path="res://assets/scenes/props/pesadilla/static/decorative/bottles.tscn" id="13_yo14u"]
+[ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="14_dxc7n"]
 [ext_resource type="PackedScene" uid="uid://cm16eeyma7gae" path="res://assets/scenes/props/vigilia/interactive/buttonVigilia.tscn" id="14_x7mhv"]
+[ext_resource type="PackedScene" uid="uid://qt0m0d8adih7" path="res://assets/scenes/props/pesadilla/static/decorative/cone.tscn" id="15_3d1qc"]
+[ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="16_212xo"]
+[ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="17_k1xmb"]
+[ext_resource type="PackedScene" uid="uid://34fftfyxx83m" path="res://assets/scenes/props/pesadilla/static/decorative/periodico.tscn" id="18_t7kct"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jgn0e"]
 texture = ExtResource("8_1yjae")
@@ -65,7 +75,6 @@ orientation = 3
 
 [node name="DoorSur" parent="Switchable/Pesadilla" unique_id=1639127600 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_ed1n3")]
 position = Vector2(21, 136)
-collision_layer = 8
 door_id = &"20S"
 target_room = "uid://d1p801glf6dm4"
 target_door_id = &"25N"
@@ -84,8 +93,93 @@ tile_set = ExtResource("6_mr0nb")
 [node name="ButtonPesadilla" parent="Switchable/Pesadilla" unique_id=1335373054 instance=ExtResource("7_0vxtu")]
 position = Vector2(-97, -136)
 
+[node name="canverde2" parent="Switchable/Pesadilla" unique_id=1406632306 instance=ExtResource("8_ux30x")]
+position = Vector2(-62, -136.00002)
+
 [node name="PickupHeal" parent="Switchable/Pesadilla" unique_id=1245818749 instance=ExtResource("12_kdhib")]
 position = Vector2(-62, -137)
+
+[node name="static props" type="Node2D" parent="Switchable/Pesadilla" unique_id=1442948799]
+
+[node name="farola dre" parent="Switchable/Pesadilla/static props" unique_id=460515401 instance=ExtResource("10_ds4nj")]
+position = Vector2(-128, -142)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="farola izq" parent="Switchable/Pesadilla/static props" unique_id=2061689388 instance=ExtResource("11_uirbq")]
+position = Vector2(209, 96)
+
+[node name="banco" parent="Switchable/Pesadilla/static props" unique_id=1581017547 instance=ExtResource("12_blnch")]
+position = Vector2(85, -120)
+
+[node name="botellas" parent="Switchable/Pesadilla/static props" unique_id=704718027 instance=ExtResource("13_yo14u")]
+position = Vector2(62.999996, -108.00001)
+
+[node name="botellas2" parent="Switchable/Pesadilla/static props" unique_id=1336363325 instance=ExtResource("13_yo14u")]
+position = Vector2(-126, 35)
+
+[node name="botellas3" parent="Switchable/Pesadilla/static props" unique_id=409713377 instance=ExtResource("13_yo14u")]
+position = Vector2(-135, -133.99998)
+
+[node name="canverde" parent="Switchable/Pesadilla/static props" unique_id=2073127066 instance=ExtResource("8_ux30x")]
+position = Vector2(138.99998, 98)
+
+[node name="canroja" parent="Switchable/Pesadilla/static props" unique_id=1840058372 instance=ExtResource("14_dxc7n")]
+position = Vector2(-65.999985, 99)
+
+[node name="cono" parent="Switchable/Pesadilla/static props" unique_id=1863657888 instance=ExtResource("15_3d1qc")]
+position = Vector2(-79, -38)
+
+[node name="cono2" parent="Switchable/Pesadilla/static props" unique_id=1953335801 instance=ExtResource("15_3d1qc")]
+position = Vector2(8, -143)
+
+[node name="cono3" parent="Switchable/Pesadilla/static props" unique_id=1433997789 instance=ExtResource("15_3d1qc")]
+position = Vector2(-19, 39)
+
+[node name="cono4" parent="Switchable/Pesadilla/static props" unique_id=2054196526 instance=ExtResource("15_3d1qc")]
+position = Vector2(74, 75)
+
+[node name="cono5" parent="Switchable/Pesadilla/static props" unique_id=795802963 instance=ExtResource("15_3d1qc")]
+position = Vector2(123, -9)
+
+[node name="cono6" parent="Switchable/Pesadilla/static props" unique_id=2010488327 instance=ExtResource("15_3d1qc")]
+position = Vector2(124, 127)
+
+[node name="cono7" parent="Switchable/Pesadilla/static props" unique_id=633471032 instance=ExtResource("15_3d1qc")]
+position = Vector2(-142, -41)
+
+[node name="canamarilla" parent="Switchable/Pesadilla/static props" unique_id=2072162337 instance=ExtResource("16_212xo")]
+position = Vector2(91.99999, -74.99999)
+
+[node name="canamarilla2" parent="Switchable/Pesadilla/static props" unique_id=1917161357 instance=ExtResource("16_212xo")]
+position = Vector2(-104.99999, -3.0000153)
+
+[node name="canamarilla3" parent="Switchable/Pesadilla/static props" unique_id=1969297366 instance=ExtResource("16_212xo")]
+position = Vector2(14.999985, 75.99999)
+
+[node name="canamarilla4" parent="Switchable/Pesadilla/static props" unique_id=303608447 instance=ExtResource("16_212xo")]
+position = Vector2(14, -47.999985)
+
+[node name="canazul2" parent="Switchable/Pesadilla/static props" unique_id=694690871 instance=ExtResource("17_k1xmb")]
+position = Vector2(-33.000004, 54.000008)
+
+[node name="canazul3" parent="Switchable/Pesadilla/static props" unique_id=1388266400 instance=ExtResource("17_k1xmb")]
+position = Vector2(-153, -119.99999)
+
+[node name="canazul4" parent="Switchable/Pesadilla/static props" unique_id=1481508647 instance=ExtResource("17_k1xmb")]
+position = Vector2(50.999985, -36)
+
+[node name="periodico" parent="Switchable/Pesadilla/static props" unique_id=1162703257 instance=ExtResource("18_t7kct")]
+position = Vector2(54, -73)
+
+[node name="periodico2" parent="Switchable/Pesadilla/static props" unique_id=1727150826 instance=ExtResource("18_t7kct")]
+position = Vector2(-88, 75)
+
+[node name="periodico3" parent="Switchable/Pesadilla/static props" unique_id=867600171 instance=ExtResource("18_t7kct")]
+position = Vector2(42, 54)
+
+[node name="canazul" parent="Switchable/Pesadilla/static props" unique_id=1883792165 instance=ExtResource("17_k1xmb")]
+position = Vector2(50.999996, 52.999996)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
 visible = false
@@ -111,7 +205,7 @@ orientation = 3
 process_mode = 3
 position = Vector2(21, 136)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"20S"
 target_room = "uid://d1p801glf6dm4"
 target_door_id = &"25N"
