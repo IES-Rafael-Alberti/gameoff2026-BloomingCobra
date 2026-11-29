@@ -24,6 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="17_o3imr"]
 [ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="18_njwg4"]
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="19_cxxf7"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="20_nvi3s"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="20_ps2di"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_he7pc"]
 texture = ExtResource("13_lidx6")
@@ -187,6 +189,12 @@ position = Vector2(158.99998, -162.99998)
 
 [node name="lataroja3" parent="Switchable/Pesadilla/Static props" unique_id=1063616607 instance=ExtResource("19_cxxf7")]
 position = Vector2(-126.999954, -59.000008)
+
+[node name="Streetlamp" parent="Switchable/Pesadilla/Static props" unique_id=460515401 instance=ExtResource("20_ps2di")]
+position = Vector2(-49, 41)
+
+[node name="Streetlamp2" parent="Switchable/Pesadilla/Static props" unique_id=1253669769 instance=ExtResource("20_nvi3s")]
+position = Vector2(89, -59)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
 visible = false
