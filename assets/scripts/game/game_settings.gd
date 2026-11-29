@@ -7,7 +7,13 @@ const SECTION := "settings"
 const SECTION_INPUT := "input_bindings"
 ## Bump when project.godot defaults change incompatibly (arrows moved to attack).
 ## v3: attack no longer binds the left mouse button.
-const INPUT_BINDINGS_VERSION := 3
+## v4: attack is derived from the four aim_* directions, never remapped directly.
+## v5: the minimap moved from Back to L2/LT on gamepad.
+const INPUT_BINDINGS_VERSION := 5
+const ATTACK_ACTION := &"attack"
+const ATTACK_DIRECTION_ACTIONS: Array[StringName] = [
+	&"aim_left", &"aim_right", &"aim_up", &"aim_down",
+]
 const _ARROW_BINDINGS := [
 	"key:4194319", "key:4194321", "key:4194320", "key:4194322"
 ]
@@ -49,7 +55,10 @@ const REMAPPABLE_ACTIONS: Array[Dictionary] = [
 	{&"action": &"move_right", &"label": "Move Right"},
 	{&"action": &"move_up", &"label": "Move Up"},
 	{&"action": &"move_down", &"label": "Move Down"},
-	{&"action": &"attack", &"label": "Attack"},
+	{&"action": &"aim_left", &"label": "Attack Left"},
+	{&"action": &"aim_right", &"label": "Attack Right"},
+	{&"action": &"aim_up", &"label": "Attack Up"},
+	{&"action": &"aim_down", &"label": "Attack Down"},
 	{&"action": &"switch", &"label": "Switch"},
 	{&"action": &"toggle_pause", &"label": "Pause"},
 	{&"action": &"toggle_map", &"label": "Map"},
@@ -214,9 +223,6 @@ func is_keyboard_event(event: InputEvent) -> bool:
 func binding_label(action: StringName, gamepad: bool) -> String:
 	if not InputMap.has_action(action):
 		return "—"
-	# Attack on gamepad defaults to right-stick aim when no pad button is bound.
-	if gamepad and action == &"attack" and not _action_has_gamepad_event(action):
-		return "Right Stick"
 	var parts: PackedStringArray = []
 	for ev in InputMap.action_get_events(action):
 		if gamepad and is_gamepad_event(ev):
@@ -283,7 +289,11 @@ func reset_bindings_to_defaults() -> void:
 		var action: StringName = entry[&"action"]
 		if cfg.has_section_key(SECTION_INPUT, String(action)):
 			cfg.erase_section_key(SECTION_INPUT, String(action))
+	# Attack has no override of its own any more; it mirrors the aim directions.
+	if cfg.has_section_key(SECTION_INPUT, String(ATTACK_ACTION)):
+		cfg.erase_section_key(SECTION_INPUT, String(ATTACK_ACTION))
 	cfg.save(CONFIG_PATH)
+	_refresh_attack_action()
 
 
 func rebind_action(action: StringName, event: InputEvent, gamepad: bool) -> bool:
@@ -303,14 +313,30 @@ func rebind_action(action: StringName, event: InputEvent, gamepad: bool) -> bool
 	_clear_event_from_other_actions(action, event, gamepad)
 	InputMap.action_add_event(action, event)
 	save_settings()
+	_refresh_attack_action()
 	return true
 
 
-func _action_has_gamepad_event(action: StringName) -> bool:
-	for ev in InputMap.action_get_events(action):
-		if is_gamepad_event(ev):
-			return true
-	return false
+## `attack` is read by player_attack.gd but is no longer remapped on its own.
+## Rebuild it from the four direction binds so charge/slash keeps working after
+## any direction (or a conflicting movement key) changes.
+func _refresh_attack_action() -> void:
+	if not InputMap.has_action(ATTACK_ACTION):
+		InputMap.add_action(ATTACK_ACTION)
+	InputMap.action_erase_events(ATTACK_ACTION)
+	var unique_events: Array[InputEvent] = []
+	for direction in ATTACK_DIRECTION_ACTIONS:
+		if not InputMap.has_action(direction):
+			continue
+		for event in InputMap.action_get_events(direction):
+			var duplicate := false
+			for existing in unique_events:
+				if _events_match(existing, event):
+					duplicate = true
+					break
+			if not duplicate:
+				unique_events.append(event)
+				InputMap.action_add_event(ATTACK_ACTION, event)
 
 
 func _clear_event_from_other_actions(keep_action: StringName, event: InputEvent, gamepad: bool) -> void:
@@ -318,9 +344,8 @@ func _clear_event_from_other_actions(keep_action: StringName, event: InputEvent,
 		var other: StringName = entry[&"action"]
 		if other == keep_action or not InputMap.has_action(other):
 			continue
-		# Attack and aim_* share the arrow keys by design (arrows aim + charge).
-		# Stealing those keys here used to gut `attack` one direction at a time.
-		if _action_shares_directional_keys(other):
+		# Attack is rebuilt from aim_* below, so never steal its derived binds.
+		if other == ATTACK_ACTION:
 			continue
 		for existing in InputMap.action_get_events(other):
 			if not _events_match(existing, event):
@@ -329,10 +354,6 @@ func _clear_event_from_other_actions(keep_action: StringName, event: InputEvent,
 				InputMap.action_erase_event(other, existing)
 			elif not gamepad and is_keyboard_event(existing):
 				InputMap.action_erase_event(other, existing)
-
-
-func _action_shares_directional_keys(action: StringName) -> bool:
-	return action == &"attack" or String(action).begins_with("aim_")
 
 
 func _events_match(a: InputEvent, b: InputEvent) -> bool:
@@ -419,6 +440,7 @@ func _save_input_bindings(cfg: ConfigFile) -> void:
 
 ## Old saves bound the mouse to Attack and the arrows to movement. Strip just
 ## those events once, keeping any custom binds the player also configured.
+## From v4 on, Attack has no saved override: it mirrors the four aim_* actions.
 func _migrate_input_bindings(cfg: ConfigFile) -> void:
 	var version := int(cfg.get_value(SECTION, "input_bindings_version", 1))
 	if version >= INPUT_BINDINGS_VERSION:
@@ -449,8 +471,30 @@ func _migrate_input_bindings(cfg: ConfigFile) -> void:
 			cfg.erase_section_key(SECTION_INPUT, key)
 		else:
 			cfg.set_value(SECTION_INPUT, key, kept)
+	if cfg.has_section_key(SECTION_INPUT, String(ATTACK_ACTION)):
+		cfg.erase_section_key(SECTION_INPUT, String(ATTACK_ACTION))
+	if version < 5:
+		_migrate_map_trigger_binding(cfg)
 	cfg.set_value(SECTION, "input_bindings_version", INPUT_BINDINGS_VERSION)
 	cfg.save(CONFIG_PATH)
+
+
+## Replace the old Back default with L2/LT, keeping any custom map bind intact.
+func _migrate_map_trigger_binding(cfg: ConfigFile) -> void:
+	var key := String(&"toggle_map")
+	if not cfg.has_section_key(SECTION_INPUT, key):
+		return
+	var raw: Variant = cfg.get_value(SECTION_INPUT, key, PackedStringArray())
+	if typeof(raw) != TYPE_PACKED_STRING_ARRAY and typeof(raw) != TYPE_ARRAY:
+		return
+	var kept := PackedStringArray()
+	for item in raw:
+		var binding := String(item)
+		if binding == "joybtn:4": # JOY_BUTTON_BACK
+			binding = "joyaxis:4:1.0" # JOY_AXIS_TRIGGER_LEFT
+		if not kept.has(binding):
+			kept.append(binding)
+	cfg.set_value(SECTION_INPUT, key, kept)
 
 
 func _load_input_bindings(cfg: ConfigFile) -> void:
@@ -468,6 +512,7 @@ func _load_input_bindings(cfg: ConfigFile) -> void:
 			var ev := _decode_event(str(item))
 			if ev != null:
 				InputMap.action_add_event(action, ev)
+	_refresh_attack_action()
 
 
 func _encode_event(event: InputEvent) -> String:

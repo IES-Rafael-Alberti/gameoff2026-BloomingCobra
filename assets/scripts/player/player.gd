@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const SPEED := 75.0
+const GAME_SCENE := "res://assets/scenes/game.tscn"
 
 ## Scale used by walk / attack / hurt pixel sheets.
 const PIXEL_SPRITE_SCALE := 1.1
@@ -306,10 +307,29 @@ func _on_vitality_depleted() -> void:
 	for node in get_tree().get_nodes_in_group("sfx_general"):
 		if node.has_method("mute_music"):
 			node.call("mute_music", 0.25)
-	# Brief death beat, then restart the run.
+	# Brief death beat so the hurt pose is readable, then fade to black and
+	# reload through SceneTransition so the new run fades back in cleanly.
 	play_hurt_animation(facing)
-	await get_tree().create_timer(0.35).timeout
-	get_tree().reload_current_scene()
+	await get_tree().create_timer(0.25).timeout
+	if not is_inside_tree():
+		return
+	_reload_after_death()
+
+
+func _reload_after_death() -> void:
+	var tree := get_tree()
+	if tree == null:
+		return
+	var scene_path := GAME_SCENE
+	if tree.current_scene != null:
+		var current_path := tree.current_scene.scene_file_path
+		if not current_path.is_empty():
+			scene_path = current_path
+	if SceneTransition != null and SceneTransition.has_method("change_to") and not SceneTransition.is_busy():
+		SceneTransition.change_to(scene_path, false, Color(0.0, 0.0, 0.0, 1.0))
+	else:
+		# Fallback: still reload, even if the transition autoload is unavailable.
+		tree.reload_current_scene()
 
 
 func _sync_iframe_duration() -> void:

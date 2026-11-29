@@ -31,6 +31,9 @@ var _bound: bool = false
 var _fade_tween: Tween
 ## Death / ending silence: mode or room changes must not restart the beds.
 var _music_muted: bool = false
+## Startup silence: the global mode (nightmare) would otherwise be audible
+## before the first room gets a chance to set its own bed.
+var _startup_music_pending: bool = true
 
 
 func _ready() -> void:
@@ -55,6 +58,8 @@ func set_mode_music(mode_index: int) -> void:
 
 ## Override mode beds while inside a special room. Pass ROOM_NONE to restore.
 func set_room_music(kind: StringName) -> void:
+	# A room override means the first room is ready; release startup silence now.
+	_startup_music_pending = false
 	if _room_music == kind:
 		_refresh_music()
 		return
@@ -109,9 +114,30 @@ func _bind_mode_source() -> void:
 		return
 	if not WorldMode.mode_changed.is_connected(_on_mode_changed):
 		WorldMode.mode_changed.connect(_on_mode_changed)
+
+	var room_manager := get_tree().get_first_node_in_group("room_manager")
+	if room_manager != null and room_manager.has_signal("room_changed"):
+		if not room_manager.room_changed.is_connected(_on_first_room_ready):
+			room_manager.room_changed.connect(_on_first_room_ready)
+	else:
+		# No RoomManager (standalone test scene): don't stay silent forever.
+		release_startup_music()
+
 	_bound = true
 	_ensure_beds_playing()
-	_on_mode_changed(WorldMode.mode)
+	# Stays silent until _startup_music_pending is released.
+	_refresh_music()
+
+
+func release_startup_music() -> void:
+	if not _startup_music_pending:
+		return
+	_startup_music_pending = false
+	_refresh_music()
+
+
+func _on_first_room_ready(_previous: Room, _next: Room) -> void:
+	release_startup_music()
 
 
 func _on_mode_changed(index: int) -> void:
@@ -145,6 +171,10 @@ func _start_bed(voice: AudioStreamPlayer, stream: AudioStream) -> void:
 
 func _refresh_music() -> void:
 	if _music_muted:
+		return
+	if _startup_music_pending:
+		# Keep every bed quiet until the first room actually claims the music.
+		_silence_voices()
 		return
 	_ensure_beds_playing()
 

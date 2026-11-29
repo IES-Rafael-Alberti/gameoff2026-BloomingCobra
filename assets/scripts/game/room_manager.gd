@@ -16,6 +16,7 @@ var _fade_layer: CanvasLayer = null
 var _fade_rect: ColorRect = null
 
 const ENTER_GRACE_MSEC := 350
+const DREAM_ARRIVAL_FX := "res://assets/scenes/fx/dream_arrival_fx.tscn"
 
 
 func _ready() -> void:
@@ -72,9 +73,17 @@ func go_to(scene_path: String, entry_door_id: StringName = &"") -> void:
 	room.load_state(RunState)
 
 	_place_player(room, entry_door_id)
+	# First arrival in the starting safe room comes straight from the intro.
+	var first_dream_arrival := (
+		entry_door_id == &""
+		and room.room_id == &"14"
+		and not room.is_discovered()
+	)
 	current_room = room
 	if not room.is_active():
 		room.set_active(true, _player)
+	if first_dream_arrival:
+		_play_dream_arrival_fx()
 	# Previous room was queue_free'd — never pass a freed Object into typed Room args.
 	room_changed.emit(null, room)
 	_preload_neighbors(room)
@@ -128,6 +137,19 @@ func _place_player(room: Room, entry_door_id: StringName) -> void:
 	if _player is CharacterBody2D:
 		(_player as CharacterBody2D).velocity = Vector2.ZERO
 	_player.global_position = target
+
+
+func _play_dream_arrival_fx() -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	var packed := load(DREAM_ARRIVAL_FX) as PackedScene
+	if packed == null:
+		push_warning("RoomManager: missing %s" % DREAM_ARRIVAL_FX)
+		return
+	var fx := packed.instantiate()
+	_player.add_child(fx)
+	if fx.has_method("play"):
+		fx.call("play", _player)
 
 
 func _get_container() -> Node2D:

@@ -164,8 +164,8 @@ position = Vector2(137, -15)
 disable_mode = 2
 collision_layer = 8
 door_id = &"22E"
-target_room = "uid://bwkaa8ycbdfuy"
-target_door_id = &"21O"
+target_room = "uid://c2ee6wvop3dtf"
+target_door_id = &"23O"
 starts_open = true
 orientation = 1
 

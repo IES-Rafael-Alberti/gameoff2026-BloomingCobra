@@ -441,7 +441,9 @@ func _fit_menu_row() -> void:
 	var row_size := _menu_row.get_combined_minimum_size()
 	if row_size.x <= 1.0:
 		row_size = Vector2(size.x * 0.55, float(menu_font_size) + 12.0)
-	_menu_row.size = row_size
+	# MenuRow has left/right anchors at 0/1, so a direct size assignment gets
+	# overridden after _ready(). Defer it to keep the fitted width on resize.
+	_menu_row.set_deferred("size", row_size)
 	_menu_row.position = Vector2((size.x - row_size.x) * 0.5, size.y * 0.78)
 
 
