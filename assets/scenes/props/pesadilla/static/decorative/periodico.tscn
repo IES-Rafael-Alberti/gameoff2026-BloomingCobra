@@ -11,7 +11,7 @@ region = Rect2(224, 11, 73, 57)
 radius = 20.0
 height = 54.5827
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=1406632306]
+[node name="periodico" type="StaticBody2D" unique_id=1406632306]
 z_index = 1
 scale = Vector2(0.3, 0.3)
 collision_layer = 0
