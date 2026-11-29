@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://125g5aj0fh7k" path="res://assets/scripts/rooms/room.gd" id="1_khlpr"]
 [ext_resource type="Script" uid="uid://bkoec71xnejuk" path="res://assets/scripts/common/switchable.gd" id="2_54a5c"]
 [ext_resource type="TileSet" uid="uid://mo5sa42ii37l" path="res://assets/resources/tilesets/tileset_pesadilla_red.tres" id="3_ylfcf"]
+[ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="3_ytqtn"]
 [ext_resource type="TileSet" uid="uid://bk7uacfb2knda" path="res://assets/resources/tilesets/tileset_vigilia_red.tres" id="4_ng6g8"]
 [ext_resource type="PackedScene" uid="uid://b41468s5i5aea" path="res://assets/scenes/props/pesadilla/interactive/doorPesadilla.tscn" id="4_ylfcf"]
 [ext_resource type="TileSet" uid="uid://cod5hqlj1hrki" path="res://assets/resources/tilesets/tileset_spikes_pesadilla.tres" id="5_3jtyo"]
@@ -13,8 +14,16 @@
 [ext_resource type="PackedScene" uid="uid://cak7kwxdxkomd" path="res://assets/scenes/props/vigilia/static/breakable/box1.tscn" id="8_stoy8"]
 [ext_resource type="PackedScene" uid="uid://bv020hxmjok3d" path="res://assets/scenes/props/vigilia/static/breakable/box2.tscn" id="9_dqovt"]
 [ext_resource type="Script" uid="uid://cgr461snah57y" path="res://assets/scripts/rooms/enemy_spawn_point.gd" id="10_80qtr"]
+[ext_resource type="PackedScene" uid="uid://34fftfyxx83m" path="res://assets/scenes/props/pesadilla/static/decorative/periodico.tscn" id="10_s0wnf"]
+[ext_resource type="PackedScene" uid="uid://elew0f5fm5l1" path="res://assets/scenes/props/pesadilla/static/decorative/banco.tscn" id="11_nvtu2"]
 [ext_resource type="PackedScene" uid="uid://bv4cgmj36fw4k" path="res://assets/scenes/enemies/cat.tscn" id="11_pjrvl"]
+[ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="12_gxa3i"]
+[ext_resource type="PackedScene" uid="uid://qt0m0d8adih7" path="res://assets/scenes/props/pesadilla/static/decorative/cone.tscn" id="13_mwpr5"]
 [ext_resource type="PackedScene" uid="uid://cm16eeyma7gae" path="res://assets/scenes/props/vigilia/interactive/buttonVigilia.tscn" id="13_pjrvl"]
+[ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="14_psm3n"]
+[ext_resource type="PackedScene" uid="uid://6y0erdtevyf" path="res://assets/scenes/props/pesadilla/static/decorative/cans.tscn" id="15_pnvcy"]
+[ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="16_5ot1e"]
+[ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="17_xxkly"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rihe3"]
 size = Vector2(208, 16)
@@ -34,7 +43,6 @@ map_cell = Vector2i(6, 2)
 script = ExtResource("2_54a5c")
 
 [node name="Pesadilla" type="Node2D" parent="Switchable" unique_id=966715375]
-visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Pesadilla" unique_id=891083346]
 scale = Vector2(0.3, 0.3)
@@ -52,7 +60,6 @@ orientation = 3
 
 [node name="DoorNorte" parent="Switchable/Pesadilla" unique_id=703991051 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_ylfcf")]
 position = Vector2(21, -167.115)
-collision_layer = 8
 door_id = &"16N"
 target_room = "uid://bcqy01nkfeyn1"
 target_door_id = &"10S"
@@ -62,6 +69,9 @@ unlock_buttons = [NodePath("../../Sueño/ButtonVigilia")]
 scale = Vector2(0.3, 0.3)
 tile_map_data = PackedByteArray("AAD9//7/AAAAAAAAAAD8//z/AAAAAAAAAAAAAP3/AAAAAAAAAAACAP//AAAAAAAAAAD8/wIAAAAAAAAAAAACAPz/AAAAAAAAAAA=")
 tile_set = ExtResource("5_3jtyo")
+
+[node name="canazul" parent="Switchable/Pesadilla" unique_id=1829504940 instance=ExtResource("3_ytqtn")]
+position = Vector2(-40.000004, -73.00001)
 
 [node name="BreakableProp" parent="Switchable/Pesadilla" unique_id=904867938 instance=ExtResource("6_dqovt")]
 position = Vector2(-46, -68)
@@ -76,9 +86,77 @@ position = Vector2(-58, 117)
 position = Vector2(92, -67)
 
 [node name="PickupProjectileBoost" parent="Switchable/Pesadilla" unique_id=1175823970 instance=ExtResource("8_80qtr")]
-position = Vector2(186, -34)
+position = Vector2(174, -39)
+
+[node name="static props" type="Node2D" parent="Switchable/Pesadilla" unique_id=66421311]
+
+[node name="periodico" parent="Switchable/Pesadilla/static props" unique_id=464168269 instance=ExtResource("10_s0wnf")]
+position = Vector2(-74, -149)
+
+[node name="periodico2" parent="Switchable/Pesadilla/static props" unique_id=1781406448 instance=ExtResource("10_s0wnf")]
+position = Vector2(9, -62)
+
+[node name="periodico3" parent="Switchable/Pesadilla/static props" unique_id=727170807 instance=ExtResource("10_s0wnf")]
+position = Vector2(116, 95)
+
+[node name="banco" parent="Switchable/Pesadilla/static props" unique_id=748026131 instance=ExtResource("11_nvtu2")]
+position = Vector2(-76, -161)
+
+[node name="farola izq" parent="Switchable/Pesadilla/static props" unique_id=460515401 instance=ExtResource("12_gxa3i")]
+position = Vector2(-43, -161)
+
+[node name="farola izq2" parent="Switchable/Pesadilla/static props" unique_id=2024089117 instance=ExtResource("12_gxa3i")]
+position = Vector2(205, -42)
+
+[node name="cono" parent="Switchable/Pesadilla/static props" unique_id=1863657888 instance=ExtResource("13_mwpr5")]
+position = Vector2(-120, -17)
+
+[node name="cono2" parent="Switchable/Pesadilla/static props" unique_id=1156104791 instance=ExtResource("13_mwpr5")]
+position = Vector2(53, -45)
+
+[node name="cono3" parent="Switchable/Pesadilla/static props" unique_id=698502825 instance=ExtResource("13_mwpr5")]
+position = Vector2(-121, 112)
+
+[node name="cono4" parent="Switchable/Pesadilla/static props" unique_id=974379271 instance=ExtResource("13_mwpr5")]
+position = Vector2(69, -133)
+
+[node name="farola dre" parent="Switchable/Pesadilla/static props" unique_id=674955051 instance=ExtResource("14_psm3n")]
+position = Vector2(-90, 117)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="canverde" parent="Switchable/Pesadilla/static props" unique_id=420703000 instance=ExtResource("15_pnvcy")]
+position = Vector2(-51.999996, -130.99998)
+
+[node name="canverde2" parent="Switchable/Pesadilla/static props" unique_id=2046169240 instance=ExtResource("15_pnvcy")]
+position = Vector2(-156, 53.99997)
+
+[node name="canamarilla" parent="Switchable/Pesadilla/static props" unique_id=556413033 instance=ExtResource("16_5ot1e")]
+position = Vector2(84.99999, 60.999996)
+
+[node name="canamarilla2" parent="Switchable/Pesadilla/static props" unique_id=234755701 instance=ExtResource("16_5ot1e")]
+position = Vector2(127, -145.00002)
+
+[node name="canazul2" parent="Switchable/Pesadilla/static props" unique_id=1406632306 instance=ExtResource("3_ytqtn")]
+position = Vector2(23.999992, 121.99998)
+
+[node name="canazul3" parent="Switchable/Pesadilla/static props" unique_id=1323161516 instance=ExtResource("3_ytqtn")]
+position = Vector2(200, -31)
+
+[node name="canroja" parent="Switchable/Pesadilla/static props" unique_id=991208877 instance=ExtResource("17_xxkly")]
+position = Vector2(43.999996, -97.99999)
+
+[node name="canroja2" parent="Switchable/Pesadilla/static props" unique_id=1041647656 instance=ExtResource("17_xxkly")]
+position = Vector2(-113.999985, 5.9999924)
+
+[node name="canroja3" parent="Switchable/Pesadilla/static props" unique_id=677394964 instance=ExtResource("17_xxkly")]
+position = Vector2(-166, -98.99999)
+
+[node name="canroja4" parent="Switchable/Pesadilla/static props" unique_id=1531341956 instance=ExtResource("17_xxkly")]
+position = Vector2(154.99997, 5.9999924)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
+visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Sueño" unique_id=1715976387]
 position = Vector2(35.6, 6)
@@ -101,7 +179,7 @@ orientation = 3
 process_mode = 3
 position = Vector2(21, -167)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"16N"
 target_room = "uid://bcqy01nkfeyn1"
 target_door_id = &"10S"
