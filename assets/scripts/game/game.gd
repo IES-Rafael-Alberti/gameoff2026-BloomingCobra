@@ -17,12 +17,17 @@ const ROOMS_DIR := "res://assets/scenes/rooms/"
 const _BG_CLEAR_PESADILLA := Color(0.0, 0.04, 0.16)
 const _BG_CLEAR_SUENO := Color(0.02, 0.04, 0.45)
 
+## Las opciones de depuración están ocultas hasta Shift+F11. Se guarda como
+## estático para que sigan activas si se recarga la escena del juego.
+static var debug_unlocked: bool = false
+
 var _hitbox_debug: Node2D
 var _bg_pesadilla: Sprite2D
 var _bg_sueno: Sprite2D
 var _player: Node2D
 var _bg_anchor: Vector2 = Vector2.ZERO
 var _bg_anchor_ready: bool = false
+var _debug_ui_layer: CanvasLayer = null
 var _debug_room_panel: VBoxContainer = null
 var _debug_room_menu_open: bool = false
 var _debug_room_label: Label = null
@@ -37,6 +42,7 @@ func _ready() -> void:
 	_hitbox_debug.set_script(load("res://assets/scripts/game/hitbox_debug.gd"))
 	add_child(_hitbox_debug)
 	_setup_debug_room_ui()
+	_apply_debug_ui_state()
 	_setup_world_backgrounds()
 	_sync_shift_cooldown()
 	if room_manager != null and room_manager.has_signal("room_changed"):
@@ -63,9 +69,24 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Shift+F11 desbloquea (o vuelve a ocultar) las herramientas de depuración.
+	# Va antes del F11 de pantalla completa para que la combinación no active
+	# ambas acciones a la vez.
+	if _is_debug_unlock_shortcut(event):
+		debug_unlocked = not debug_unlocked
+		_apply_debug_ui_state()
+		print("[Debug] Opciones de depuración (Shift+F11): ",
+			"activadas" if debug_unlocked else "desactivadas")
+		get_viewport().set_input_as_handled()
+		return
+
 	if event.is_action_pressed("toggle_fullscreen") and not event.is_echo():
 		_toggle_fullscreen()
 		get_viewport().set_input_as_handled()
+		return
+
+	# Sin el desbloqueo, F1/F2/F3/F4/F5/F9 no hacen nada.
+	if not debug_unlocked:
 		return
 
 	if event.is_action_pressed("debug_hitboxes") and not event.is_echo():
@@ -112,6 +133,40 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 
+func _is_debug_unlock_shortcut(event: InputEvent) -> bool:
+	if not (event is InputEventKey):
+		return false
+	var key := event as InputEventKey
+	if not key.pressed or key.echo:
+		return false
+	if key.keycode != KEY_F11 and key.physical_keycode != KEY_F11:
+		return false
+	# Solo Shift+F11: sin Shift es pantalla completa y con otros modificadores
+	# no se cuenta como la combinación secreta.
+	return key.shift_pressed and not key.ctrl_pressed and not key.alt_pressed and not key.meta_pressed
+
+
+func _apply_debug_ui_state() -> void:
+	if _debug_ui_layer != null:
+		_debug_ui_layer.visible = debug_unlocked
+	if not debug_unlocked:
+		_debug_room_menu_open = false
+		if _debug_room_panel != null:
+			_debug_room_panel.visible = false
+		# Al volver a ocultar las opciones, se apagan los efectos ya activos.
+		if _hitbox_debug != null and _hitbox_debug.has_method("set_debug_enabled"):
+			_hitbox_debug.call("set_debug_enabled", false)
+		var player := get_tree().get_first_node_in_group("player")
+		if player != null:
+			var vit := player.get_node_or_null("Vitality")
+			if vit != null and vit.has_method("set_invulnerable") and vit.has_method("is_invulnerable"):
+				if bool(vit.call("is_invulnerable")):
+					vit.call("set_invulnerable", false)
+		var map := get_tree().get_first_node_in_group("map_overlay")
+		if map != null and map.has_method("set_debug_reveal_all") and bool(map.get("debug_reveal_all")):
+			map.call("set_debug_reveal_all", false)
+
+
 func _debug_toggle_reveal_map() -> void:
 	var map := get_tree().get_first_node_in_group("map_overlay")
 	if map == null:
@@ -134,6 +189,7 @@ func _setup_debug_room_ui() -> void:
 	layer.name = "DebugUI"
 	layer.layer = 100
 	add_child(layer)
+	_debug_ui_layer = layer
 
 	var boss_button := Button.new()
 	boss_button.name = "DebugBossTeleport"
@@ -185,6 +241,9 @@ func _setup_debug_room_ui() -> void:
 	_debug_room_label.add_theme_constant_override("outline_size", 6)
 	_debug_room_label.text = "Sala: -"
 	layer.add_child(_debug_room_label)
+
+	# La UI se muestra solo mientras las opciones estén desbloqueadas.
+	layer.visible = debug_unlocked
 
 
 func _toggle_debug_room_menu() -> void:
