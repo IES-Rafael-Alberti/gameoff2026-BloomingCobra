@@ -93,6 +93,7 @@ tile_map_data = PackedByteArray("AAD8/wsAAAAAAAAAAAD9/wsAAAAAAAAAAAD+/wsAAAAAAAA
 tile_set = ExtResource("6_n2l48")
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
+visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Sueño" unique_id=1121267889]
 texture_filter = 2
@@ -162,13 +163,18 @@ position = Vector2(-374, -30)
 script = ExtResource("10_61oly")
 enemy_scene = ExtResource("12_4i6ea")
 
+[node name="EnemySpawnpoint5" type="Marker2D" parent="." unique_id=395147113]
+position = Vector2(-35, -22)
+script = ExtResource("10_61oly")
+enemy_scene = ExtResource("12_4i6ea")
+
 [node name="EnemySpawnpoint3" type="Marker2D" parent="." unique_id=724035683]
-position = Vector2(-119, 407)
+position = Vector2(0, 315)
 script = ExtResource("10_61oly")
 enemy_scene = ExtResource("12_4i6ea")
 
 [node name="EnemySpawnpoint4" type="Marker2D" parent="." unique_id=1139765186]
-position = Vector2(-257, 149)
+position = Vector2(-180, 69)
 script = ExtResource("10_61oly")
 enemy_scene = ExtResource("12_4i6ea")
 

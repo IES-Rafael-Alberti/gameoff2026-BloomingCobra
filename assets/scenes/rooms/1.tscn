@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b41468s5i5aea" path="res://assets/scenes/props/pesadilla/interactive/doorPesadilla.tscn" id="4_qt1fj"]
 [ext_resource type="TileSet" uid="uid://bk7uacfb2knda" path="res://assets/resources/tilesets/tileset_vigilia_red.tres" id="4_wau77"]
 [ext_resource type="PackedScene" uid="uid://cb5rvks5i5aea" path="res://assets/scenes/props/vigilia/interactive/doorVigilia.tscn" id="6_wau77"]
-[ext_resource type="PackedScene" uid="uid://cxga68f10just" path="res://assets/scenes/props/vigilia/dynamic/pusher_prop.tscn" id="7_wau77"]
 [ext_resource type="PackedScene" uid="uid://belkw4urryhch" path="res://assets/scenes/props/pickups/pickup_max_health.tscn" id="8_xsx5g"]
 [ext_resource type="PackedScene" uid="uid://biuk4fta6kx8k" path="res://assets/scenes/props/pickups/pickup_heal.tscn" id="9_r1pe7"]
 
@@ -14,7 +13,6 @@
 script = ExtResource("1_ecge7")
 respawn_point = NodePath("Respawn")
 room_id = &"1"
-map_cell = Vector2i(0, 0)
 map_shape = 1
 
 [node name="Switchable" type="Node2D" parent="." unique_id=884800511]
@@ -115,11 +113,7 @@ polygon = PackedVector2Array(-30, 473, -27, 432, 3, 423, -2, 466, 36, 463, 34, 4
 polygon = PackedVector2Array(233, 223, 229, 277, 280, 275, 273, 234)
 
 [node name="Respawn" type="Marker2D" parent="." unique_id=1193166463]
-position = Vector2(13, 460)
-
-[node name="PusherProp" parent="." unique_id=1623427499 instance=ExtResource("7_wau77")]
-position = Vector2(112.00001, 349)
-scale = Vector2(1.25, 1.25)
+position = Vector2(16, 408)
 
 [node name="PickupMaxHealth" parent="." unique_id=464626054 instance=ExtResource("8_xsx5g")]
 position = Vector2(-62, -170)
@@ -128,4 +122,7 @@ position = Vector2(-62, -170)
 position = Vector2(-20, 176)
 
 [node name="PickupHeal2" parent="." unique_id=1766567702 instance=ExtResource("9_r1pe7")]
+position = Vector2(171, 255)
+
+[node name="PickupHeal3" parent="." unique_id=2048253629 instance=ExtResource("9_r1pe7")]
 position = Vector2(171, 255)
