@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://tvq6u6rrx621"]
 
 [ext_resource type="Script" uid="uid://bdnr7738cnbyo" path="res://assets/scripts/props/interactive/button.gd" id="1_btn"]
+[ext_resource type="AudioStream" uid="uid://dofei475ay4o1" path="res://assets/audio/general/dragon-studio-button-press-382713.mp3" id="2_puibp"]
 [ext_resource type="Texture2D" uid="uid://nadfbq72pvc1" path="res://assets/sprittesheets/props/definitivo/boton_pesadilla.png" id="2_sheet"]
+[ext_resource type="AudioStream" uid="uid://d0hjqxw7id735" path="res://assets/audio/general/fletchpike-door-opening-353874.mp3" id="3_6q8as"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pressed"]
 atlas = ExtResource("2_sheet")
@@ -38,6 +40,9 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_btn")
+press_sfx = ExtResource("2_puibp")
+door_open_sfx = ExtResource("3_6q8as")
+door_sfx_delay = 0.2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1455875612]
 scale = Vector2(0.4, 0.4)

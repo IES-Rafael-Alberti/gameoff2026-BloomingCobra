@@ -6,9 +6,10 @@
 [ext_resource type="AudioStream" uid="uid://5q6tuk2lcuab" path="res://assets/audio/music/VigilMusic.ogg" id="3_pnywb"]
 [ext_resource type="AudioStream" uid="uid://dviqet6e1useg" path="res://assets/audio/music/NightmareMusic.ogg" id="4_fx2rd"]
 [ext_resource type="AudioStream" uid="uid://bdcadx6n05irx" path="res://assets/audio/music/safe_zone.ogg" id="5_i358u"]
-[ext_resource type="AudioStream" uid="uid://u165ou7qwi64" path="res://assets/audio/music/14.Heartbeats.wav" id="6_s2rys"]
+[ext_resource type="AudioStream" uid="uid://hf5f1tea50hi" path="res://assets/audio/music/Memory_Ambient.ogg" id="6_s2rys"]
+[ext_resource type="AudioStream" uid="uid://nut44bhy45sf" path="res://assets/audio/music/Final_Boss.ogg" id="7_fc420"]
 [ext_resource type="PackedScene" path="res://assets/scenes/HUD/map_overlay.tscn" id="16_map"]
-[ext_resource type="PackedScene" path="res://assets/scenes/HUD/health_bar.tscn" id="17_hp"]
+[ext_resource type="PackedScene" uid="uid://cq8d34uxp0yaa" path="res://assets/scenes/HUD/health_bar.tscn" id="17_hp"]
 [ext_resource type="Script" uid="uid://cubeh2wh4qdcc" path="res://assets/scripts/sfx/general_sfx.gd" id="18_sfx"]
 [ext_resource type="AudioStream" uid="uid://crbieoj4wi1fq" path="res://assets/audio/general/Shift.wav" id="19_shift"]
 [ext_resource type="Script" uid="uid://c1h4s6dj62gua" path="res://assets/scripts/game/room_manager.gd" id="20_room_mgr"]
@@ -17,7 +18,8 @@
 
 [node name="Game" type="Node2D" unique_id=1003574173]
 script = ExtResource("1_game")
-shift_cooldown = 5.0
+shift_cooldown_to_vigilia = 1.0
+shift_cooldown_to_pesadilla = 2.5
 
 [node name="SfxGeneral" type="Node2D" parent="." unique_id=1190624796]
 script = ExtResource("18_sfx")
@@ -25,6 +27,7 @@ music_vigil = ExtResource("3_pnywb")
 music_nightmare = ExtResource("4_fx2rd")
 music_safe_zone = ExtResource("5_i358u")
 music_memories = ExtResource("6_s2rys")
+music_boss = ExtResource("7_fc420")
 switch_sfx = ExtResource("19_shift")
 
 [node name="RoomManager" type="Node" parent="." unique_id=633446856]
@@ -42,6 +45,7 @@ script = ExtResource("20_room_mgr")
 light_mask = 3
 visibility_layer = 3
 z_index = 2
+charge_move_speed_multiplier = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1973695649]
 zoom = Vector2(4, 4)

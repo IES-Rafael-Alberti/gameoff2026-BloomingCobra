@@ -16,8 +16,11 @@
 [ext_resource type="PackedScene" uid="uid://dw3rcxopoegnt" path="res://assets/scenes/props/pesadilla/static/breakable/box2.tscn" id="12_pxdiy"]
 [ext_resource type="PackedScene" uid="uid://cak7kwxdxkomd" path="res://assets/scenes/props/vigilia/static/breakable/box1.tscn" id="13_p8xls"]
 [ext_resource type="PackedScene" uid="uid://bv020hxmjok3d" path="res://assets/scenes/props/vigilia/static/breakable/box2.tscn" id="14_874d6"]
+[ext_resource type="TileSet" uid="uid://rrdpge4ki82b" path="res://assets/resources/tilesets/barreraVigilia.tres" id="15_ua6v4"]
 [ext_resource type="PackedScene" uid="uid://qt0m0d8adih7" path="res://assets/scenes/props/pesadilla/static/decorative/cone.tscn" id="17_8j6vf"]
 [ext_resource type="PackedScene" uid="uid://cy3nwj5nh10n6" path="res://assets/scenes/props/pesadilla/static/decorative/bottles.tscn" id="18_ua6v4"]
+[ext_resource type="PackedScene" uid="uid://d12fgvm4yareu" path="res://assets/scenes/props/pickups/pickup_projectile_boost.tscn" id="20_jt5qg"]
+[ext_resource type="PackedScene" uid="uid://biuk4fta6kx8k" path="res://assets/scenes/props/pickups/pickup_heal.tscn" id="21_lwd1r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rihe3"]
 size = Vector2(208, 16)
@@ -27,9 +30,8 @@ size = Vector2(12.5, 167.5)
 
 [node name="7" type="Node2D" unique_id=1556955998]
 script = ExtResource("1_oclpg")
-map_shape = 0
-map_cell = Vector2i(1, 1)
 room_id = &"7"
+map_cell = Vector2i(1, 1)
 
 [node name="Switchable" type="Node2D" parent="." unique_id=884800511]
 script = ExtResource("2_8c7qs")
@@ -43,11 +45,9 @@ tile_set = ExtResource("3_g4ahy")
 
 [node name="DoorOeste" parent="Switchable/Pesadilla" unique_id=1194469230 instance=ExtResource("4_g4ahy")]
 position = Vector2(-162.745, -18)
-collision_layer = 8
 door_id = &"7O"
 target_room = "uid://mpsapmarxum7"
 target_door_id = &"1E"
-starts_open = true
 orientation = 3
 
 [node name="DoorEste" parent="Switchable/Pesadilla" unique_id=1175675948 instance=ExtResource("4_g4ahy")]
@@ -101,11 +101,10 @@ tile_set = ExtResource("4_d871s")
 process_mode = 3
 position = Vector2(-163, -18)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"7O"
 target_room = "uid://mpsapmarxum7"
 target_door_id = &"1E"
-starts_open = true
 orientation = 3
 
 [node name="DoorEste" parent="Switchable/Sueño" unique_id=1957605886 instance=ExtResource("5_d871s")]
@@ -150,8 +149,18 @@ position = Vector2(-164, 86)
 position = Vector2(179, 62)
 scale = Vector2(1.5, 1.5)
 
+[node name="BarreraVigila" type="TileMapLayer" parent="Switchable/Sueño" unique_id=524462093]
+scale = Vector2(0.05, 0.05)
+tile_map_data = PackedByteArray("AAD7//z/AAABAAEAAAAFAPz/AAABAAEAAAA=")
+tile_set = ExtResource("15_ua6v4")
+
+[node name="PickupProjectileBoost" parent="Switchable/Sueño" unique_id=1175823970 instance=ExtResource("20_jt5qg")]
+position = Vector2(-158, -145)
+
+[node name="PickupHeal" parent="Switchable/Sueño" unique_id=1245818749 instance=ExtResource("21_lwd1r")]
+position = Vector2(190, -149)
+
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1872382948]
-visible = false
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=1454824898]
 position = Vector2(-71, 151)

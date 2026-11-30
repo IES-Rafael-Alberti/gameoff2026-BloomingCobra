@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const SPEED := 75.0
+const GAME_SCENE := "res://assets/scenes/game.tscn"
 
 ## Scale used by walk / attack / hurt pixel sheets.
 const PIXEL_SPRITE_SCALE := 1.1
@@ -15,8 +16,13 @@ const IDLE_CONTENT_RECT := Rect2(245, 153, 509, 720)
 @export var dream_max_speed: float = 95.0
 @export var dream_friction: float = 140.0
 @export var dream_brake: float = 280.0
+## Nightmare-only upward offset of the body hitbox (it otherwise sits at the feet).
+@export_range(0.0, 16.0, 0.5) var nightmare_hitbox_lift: float = 3.0
+## Movement speed multiplier while charging an attack (commit to a read / commit).
+@export_range(0.1, 1.0, 0.05) var charge_move_speed_multiplier: float = 0.55
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var bubble: Node2D = $Bubble
 @onready var switchable: Node2D = $Switchable
 @onready var damageable: Node2D = $Damageable
@@ -40,6 +46,8 @@ const AIM_DEADZONE := 0.35
 
 ## Last non-zero move/aim facing used by attacks.
 var facing: Vector2 = Vector2.DOWN
+## Kept through the release frame so the strike keeps the direction you aimed.
+var _attack_aim_facing: Vector2 = Vector2.DOWN
 var _in_dream: bool = false
 var _knockback: Vector2 = Vector2.ZERO
 var _hurt_lock: float = 0.0
@@ -49,11 +57,15 @@ var _playing_before_hurt: bool = false
 var _charging_attack: bool = false
 var _charge_shake: bool = false
 var _charge_flash: float = 0.0
+## Held arrow keys in press order: the newest one wins while several are down.
+var _arrow_aim_stack: Array[StringName] = []
 var _sprite_base_pos: Vector2 = Vector2.ZERO
+var _collision_base_pos: Vector2 = Vector2.ZERO
 var _flash_mat: ShaderMaterial
 var _dead: bool = false
 var _void_falling: bool = false
 var _void_fall_tween: Tween
+var _cutscene_locked: bool = false
 var _iframe_left: float = 0.0
 var _iframe_blink_t: float = 0.0
 var _iframe_blink_on: bool = true
@@ -68,6 +80,7 @@ func _ready() -> void:
 	collision_layer = 1 << 1
 	collision_mask = (1 << 0) | (1 << 2) | (1 << 4)
 	_sprite_base_pos = animated_sprite.position
+	_collision_base_pos = collision_shape.position
 	_ensure_audio_listener()
 	_setup_white_flash_material()
 	if switchable.has_signal("mode_changed"):
@@ -82,6 +95,7 @@ func _ready() -> void:
 		damageable.damaged.connect(_on_damaged)
 	if vitality != null and vitality.has_signal("depleted"):
 		vitality.depleted.connect(_on_vitality_depleted)
+	_apply_permanent_upgrades()
 	if not animated_sprite.animation_finished.is_connected(_on_animation_finished):
 		animated_sprite.animation_finished.connect(_on_animation_finished)
 	_ensure_attack_anims_once()
@@ -89,9 +103,61 @@ func _ready() -> void:
 	_sync_sprite_visual()
 
 
+## Restores permanent upgrades after death / a fresh game.tscn load.
+func _apply_permanent_upgrades() -> void:
+	if vitality == null or RunState == null or not RunState.has_method("get_permanent_max_vitality_bonus"):
+		return
+	var bonus := float(RunState.call("get_permanent_max_vitality_bonus"))
+	if bonus > 0.0:
+		vitality.call("increase_max", bonus)
+
+
+func set_cutscene_locked(locked: bool) -> void:
+	_cutscene_locked = locked
+	if locked:
+		velocity = Vector2.ZERO
+		_knockback = Vector2.ZERO
+		_stop_steps()
+		cancel_attack_charge()
+		if animated_sprite != null:
+			_play_idle_animation()
+		if attack != null and attack.has_method("set_enabled"):
+			attack.set_enabled(false)
+	elif not _dead and not _void_falling:
+		if attack != null and attack.has_method("set_enabled"):
+			attack.set_enabled(not _in_dream)
+
+
+func is_cutscene_locked() -> bool:
+	return _cutscene_locked
+
+
+func _input(event: InputEvent) -> void:
+	# Every arrow is bound to Attack. Track press order so the newest held arrow
+	# decides the aim, and releasing it falls back to the previous one.
+	if not (event is InputEventKey) or (event as InputEventKey).echo:
+		return
+	for action_name in ["aim_left", "aim_right", "aim_up", "aim_down"]:
+		var action := StringName(action_name)
+		if not InputMap.has_action(action) or not InputMap.event_is_action(event, action):
+			continue
+		if event.is_pressed():
+			_arrow_aim_stack.erase(action)
+			_arrow_aim_stack.append(action)
+		else:
+			_arrow_aim_stack.erase(action)
+		return
+
+
+func _notification(what: int) -> void:
+	# No key-up arrives when the window loses focus; don't leave a stuck aim.
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_arrow_aim_stack.clear()
+
+
 func _physics_process(delta: float) -> void:
 	_sync_iframe_duration()
-	if _dead or _void_falling:
+	if _dead or _void_falling or _cutscene_locked:
 		velocity = Vector2.ZERO
 		_stop_steps()
 		# No vitality drain during the void fall beat (vigilia / sueño).
@@ -100,11 +166,16 @@ func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var aim := get_aim_vector()
-	# Right stick aims (and charges); otherwise facing follows movement.
+	# Arrow keys / right stick aim (and charge); otherwise facing follows movement.
 	if aim != Vector2.ZERO:
 		facing = _cardinal_from(aim)
+		_attack_aim_facing = facing
 	elif direction != Vector2.ZERO:
 		facing = _cardinal_from(direction)
+	# Charging roots you down a little so committing to a read costs mobility.
+	var move_direction := direction
+	if attack != null and attack.has_method("is_charging") and bool(attack.call("is_charging")):
+		move_direction *= charge_move_speed_multiplier
 
 	if _hurt_lock > 0.0:
 		_hurt_lock = maxf(_hurt_lock - delta, 0.0)
@@ -115,9 +186,9 @@ func _physics_process(delta: float) -> void:
 		velocity = _knockback
 		_knockback = _knockback.move_toward(Vector2.ZERO, 600.0 * delta)
 	elif _in_dream:
-		_move_dream(direction, delta)
+		_move_dream(move_direction, delta)
 	else:
-		_move_nightmare(direction)
+		_move_nightmare(move_direction)
 
 	var attacking: bool = attack != null and attack.has_method("is_busy") and bool(attack.call("is_busy"))
 	var walking := false
@@ -232,10 +303,33 @@ func _on_vitality_depleted() -> void:
 	_stop_steps()
 	if attack != null and attack.has_method("set_enabled"):
 		attack.set_enabled(false)
-	# Brief death beat, then restart the run.
+	# Don't let the music keep playing under the death freeze / reload.
+	for node in get_tree().get_nodes_in_group("sfx_general"):
+		if node.has_method("mute_music"):
+			node.call("mute_music", 0.25)
+	# Brief death beat so the hurt pose is readable, then fade to black and
+	# reload through SceneTransition so the new run fades back in cleanly.
 	play_hurt_animation(facing)
-	await get_tree().create_timer(0.35).timeout
-	get_tree().reload_current_scene()
+	await get_tree().create_timer(0.25).timeout
+	if not is_inside_tree():
+		return
+	_reload_after_death()
+
+
+func _reload_after_death() -> void:
+	var tree := get_tree()
+	if tree == null:
+		return
+	var scene_path := GAME_SCENE
+	if tree.current_scene != null:
+		var current_path := tree.current_scene.scene_file_path
+		if not current_path.is_empty():
+			scene_path = current_path
+	if SceneTransition != null and SceneTransition.has_method("change_to") and not SceneTransition.is_busy():
+		SceneTransition.change_to(scene_path, false, Color(0.0, 0.0, 0.0, 1.0))
+	else:
+		# Fallback: still reload, even if the transition autoload is unavailable.
+		tree.reload_current_scene()
 
 
 func _sync_iframe_duration() -> void:
@@ -254,6 +348,17 @@ func is_iframe_active() -> bool:
 
 func _is_iframe_active() -> bool:
 	return is_iframe_active()
+
+
+## Short protection after a forced teleport (e.g. boss-room shift return).
+func grant_spawn_iframes(duration: float) -> void:
+	if _dead or duration <= 0.0:
+		return
+	var saved := iframe_duration
+	iframe_duration = duration
+	_start_iframes()
+	iframe_duration = saved
+	_apply_iframe_blink_visual()
 
 
 func _start_iframes() -> void:
@@ -400,9 +505,13 @@ func update_attack_charge(ratio: float, half: float = 0.5) -> void:
 		return
 	var frame := 1 if ratio >= half else 0
 	_charge_shake = frame >= 1
-	var anim := _attack_anim_name(_cardinal_from(facing))
+	# Follow the held arrow directly: `facing` can still be stale on the first
+	# charge frame (or after a hit), which used to pin the pose to down.
+	var aim := get_aim_vector()
+	var pose_dir := _cardinal_from(aim) if aim != Vector2.ZERO else facing
+	var anim := _attack_anim_name(pose_dir)
 	if animated_sprite.animation != anim:
-		_set_attack_pose(facing, frame)
+		_set_attack_pose(pose_dir, frame)
 	elif animated_sprite.frame != frame:
 		animated_sprite.frame = frame
 		animated_sprite.pause()
@@ -533,6 +642,7 @@ func _on_mode_changed(index: int) -> void:
 	_in_dream = index == 1
 	if not _in_dream:
 		velocity = Vector2.ZERO
+	_apply_hitbox_mode_offset()
 	# Attacks only in nightmare (index 0).
 	if attack != null and attack.has_method("set_enabled"):
 		attack.set_enabled(not _in_dream)
@@ -541,6 +651,14 @@ func _on_mode_changed(index: int) -> void:
 		_play_idle_animation()
 	else:
 		_sync_bubble_visible()
+
+
+## Nightmare body hitbox sits a bit higher so it isn't glued to the feet.
+func _apply_hitbox_mode_offset() -> void:
+	if collision_shape == null:
+		return
+	var lift := nightmare_hitbox_lift if not _in_dream else 0.0
+	collision_shape.position = _collision_base_pos + Vector2(0.0, -lift)
 
 
 func _facing_suffix(cardinal: Vector2) -> StringName:
@@ -626,10 +744,29 @@ func _sync_sprite_visual() -> void:
 		animated_sprite.offset = Vector2.ZERO
 
 
-## Right-stick aim; Vector2.ZERO when under the deadzone.
+## Arrow keys (newest held wins) or right stick; ZERO when under the deadzone.
 func get_aim_vector() -> Vector2:
+	if not _arrow_aim_stack.is_empty():
+		return _aim_direction(_arrow_aim_stack[_arrow_aim_stack.size() - 1])
 	var aim := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
 	return aim if aim.length() >= AIM_DEADZONE else Vector2.ZERO
+
+
+func _aim_direction(action: StringName) -> Vector2:
+	if action == &"aim_left":
+		return Vector2.LEFT
+	if action == &"aim_right":
+		return Vector2.RIGHT
+	if action == &"aim_up":
+		return Vector2.UP
+	if action == &"aim_down":
+		return Vector2.DOWN
+	return Vector2.ZERO
+
+
+## While charging, keep the last aim through the release frame; otherwise follow movement.
+func get_attack_facing() -> Vector2:
+	return _attack_aim_facing if _charging_attack else facing
 
 
 func _cardinal_from(direction: Vector2) -> Vector2:

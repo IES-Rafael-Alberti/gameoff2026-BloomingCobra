@@ -87,6 +87,11 @@ func is_busy() -> bool:
 	return _busy or _charging
 
 
+## True from arrow/stick press until release, used to slow the player mid-charge.
+func is_charging() -> bool:
+	return _charging
+
+
 func _physics_process(delta: float) -> void:
 	if _player == null:
 		return
@@ -110,7 +115,7 @@ func _physics_process(delta: float) -> void:
 		_charge = 0.0
 		_charge_ready_flashed = false
 		if _player.has_method("begin_attack_charge"):
-			_player.call("begin_attack_charge", _cardinal_facing())
+			_player.call("begin_attack_charge", _current_aim_facing())
 
 	if _charging:
 		if attack_held:
@@ -151,7 +156,7 @@ func _perform(kind: AttackKind) -> void:
 	_busy = true
 	_hit_ids.clear()
 	_active_kind = kind
-	var facing := _cardinal_facing()
+	var facing := _current_aim_facing()
 
 	if _player.has_method("play_attack_release"):
 		_player.call("play_attack_release", facing)
@@ -161,10 +166,11 @@ func _perform(kind: AttackKind) -> void:
 
 	match kind:
 		AttackKind.SLASH:
+			_try_launch_boost_projectile(facing)
 			await _activate_melee(
 				_slash_hitbox,
 				facing,
-				slash_damage + _melee_damage_bonus(),
+				slash_damage,
 				slash_active_time,
 				_slash_sf,
 				slash_texture,
@@ -173,10 +179,11 @@ func _perform(kind: AttackKind) -> void:
 				slash_fx_angle_offset
 			)
 		AttackKind.THRUST:
+			_try_launch_boost_projectile(facing)
 			await _activate_melee(
 				_thrust_hitbox,
 				facing,
-				thrust_damage + _melee_damage_bonus(),
+				thrust_damage,
 				thrust_active_time,
 				_thrust_sf,
 				thrust_texture,
@@ -303,7 +310,7 @@ func _show_fx(
 	_fx.visible = false
 
 
-func _spawn_projectile(facing: Vector2) -> void:
+func _spawn_projectile(facing: Vector2, damage_override: int = -1) -> void:
 	var bolt := Area2D.new()
 	bolt.set_script(load("res://assets/scripts/player/player_projectile.gd"))
 
@@ -330,7 +337,9 @@ func _spawn_projectile(facing: Vector2) -> void:
 		parent = _player
 	parent.add_child(bolt)
 	bolt.global_position = _player.global_position + facing * 8.0
-	bolt.set("damage", projectile_damage + _projectile_damage_bonus())
+	bolt.set("damage", damage_override if damage_override >= 0 else projectile_damage)
+	# Attack charges add damage on impact, not on fire.
+	bolt.set_meta("buffs", _player_buffs())
 	if bolt.has_method("launch"):
 		bolt.call("launch", facing, projectile_speed)
 
@@ -341,18 +350,22 @@ func _player_buffs() -> Node:
 	return _player.get_node_or_null("Buffs")
 
 
-func _melee_damage_bonus() -> int:
+func _consume_attack_charge_bonus() -> int:
 	var buffs := _player_buffs()
-	if buffs != null and buffs.has_method("get_melee_damage_bonus"):
-		return int(buffs.call("get_melee_damage_bonus"))
+	if buffs != null and buffs.has_method("consume_attack_charge"):
+		return int(buffs.call("consume_attack_charge"))
 	return 0
 
 
-func _projectile_damage_bonus() -> int:
+## Projectile charges make any attack also launch an extra projectile.
+func _try_launch_boost_projectile(facing: Vector2) -> void:
 	var buffs := _player_buffs()
-	if buffs != null and buffs.has_method("get_projectile_damage_bonus"):
-		return int(buffs.call("get_projectile_damage_bonus"))
-	return 0
+	if buffs == null or not buffs.has_method("consume_projectile_charge"):
+		return
+	var shot_damage: Variant = buffs.call("consume_projectile_charge")
+	if shot_damage == null:
+		return
+	_spawn_projectile(facing, int(shot_damage))
 
 
 func _build_frame_resources() -> void:
@@ -469,7 +482,7 @@ func _build_hitboxes() -> void:
 	_thrust_hitbox = _make_hitbox("ThrustHitbox")
 	var thrust_shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(36, 10)
+	rect.size = Vector2(42, 10)
 	thrust_shape.shape = rect
 	thrust_shape.position = Vector2(18, 0)
 	_thrust_hitbox.add_child(thrust_shape)
@@ -540,6 +553,8 @@ func _try_hit_target(target: Node2D, hitbox: Area2D) -> void:
 		return
 	_hit_ids[id] = true
 	var amount := int(hitbox.get_meta("damage", slash_damage))
+	# Consume one attack charge on a landed hit and add its bonus.
+	amount += _consume_attack_charge_bonus()
 	_play_hit_sfx()
 	_apply_hit(target, amount)
 
@@ -561,24 +576,39 @@ func _is_attack_just_pressed() -> bool:
 
 
 func _is_attack_just_released() -> bool:
-	# Mouse release always ends a mouse charge; stick returns to center too.
-	# Avoid releasing while the other input is still held.
-	var mouse_released := Input.is_action_just_released("attack")
+	# Releasing the arrow / stick ends the charge; avoid releasing while another
+	# attack direction is still held.
+	var attack_released := Input.is_action_just_released("attack")
 	var aim_released := _aim_held and not _is_aim_held()
-	if not mouse_released and not aim_released:
+	if not attack_released and not aim_released:
 		return false
 	return not _is_attack_held()
 
 
 func _cardinal_facing() -> Vector2:
-	var facing := Vector2.DOWN
-	if "facing" in _player and _player.facing is Vector2:
+	var facing := Vector2.ZERO
+	if _player != null and _player.has_method("get_attack_facing"):
+		facing = _player.call("get_attack_facing") as Vector2
+	elif _player != null and "facing" in _player and _player.facing is Vector2:
 		facing = _player.facing as Vector2
-	if facing == Vector2.ZERO:
+	return _to_cardinal(facing)
+
+
+## Held arrow / stick wins over cached facing on the charge-start frame.
+func _current_aim_facing() -> Vector2:
+	if _player != null and _player.has_method("get_aim_vector"):
+		var aim := _player.call("get_aim_vector") as Vector2
+		if aim != Vector2.ZERO:
+			return _to_cardinal(aim)
+	return _cardinal_facing()
+
+
+func _to_cardinal(direction: Vector2) -> Vector2:
+	if direction == Vector2.ZERO:
 		return Vector2.DOWN
-	if absf(facing.x) >= absf(facing.y):
-		return Vector2.RIGHT if facing.x > 0.0 else Vector2.LEFT
-	return Vector2.DOWN if facing.y > 0.0 else Vector2.UP
+	if absf(direction.x) >= absf(direction.y):
+		return Vector2.RIGHT if direction.x > 0.0 else Vector2.LEFT
+	return Vector2.DOWN if direction.y > 0.0 else Vector2.UP
 
 
 func _apply_hit(target: Node, amount: int) -> void:

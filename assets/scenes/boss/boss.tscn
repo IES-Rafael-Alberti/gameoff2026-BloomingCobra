@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cdfot8mhpuy82" path="res://assets/scenes/boss/partes/boss_mano_izquierda.tscn" id="3_left"]
 [ext_resource type="PackedScene" uid="uid://bgkrpyrlcewku" path="res://assets/scenes/boss/partes/boss_mano_derecha.tscn" id="4_right"]
 [ext_resource type="Texture2D" uid="uid://bi7p2iwqnvf2o" path="res://assets/sprittesheets/boss/definitivo/boss1.png" id="5_8n1fi"]
+[ext_resource type="PackedScene" path="res://assets/scenes/boss/boss_center_wave.tscn" id="6_wave"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n3y06"]
 atlas = ExtResource("5_8n1fi")
@@ -61,6 +62,8 @@ position = Vector2(100, -155)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1747242292]
 z_index = 12
+
+[node name="CenterWave" parent="." instance=ExtResource("6_wave")]
 
 [node name="projectile" type="AnimatedSprite2D" parent="Projectiles" unique_id=346921186]
 visible = false

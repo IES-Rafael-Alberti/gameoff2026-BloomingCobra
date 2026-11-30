@@ -46,6 +46,13 @@ const MODE_COUNT := 3
 		dead_zone_gizmo_color = value
 		queue_redraw()
 
+@export_group("Room Overview")
+## Seconds for the pullback / return animation when holding the overview button.
+@export_range(0.0, 1.0, 0.05) var overview_zoom_duration: float = 0.35
+@export_range(0.0, 1.0, 0.05) var overview_return_duration: float = 0.25
+## Extra margin around the room rect so walls are not flush with the screen edge.
+@export_range(1.0, 1.5, 0.01) var overview_fit_padding: float = 1.08
+
 var _current_room: Room = null
 ## Playable room rect (before viewport padding). Used to keep look-at inside the room.
 var _playable_bounds: Rect2 = Rect2()
@@ -57,6 +64,13 @@ var _world_lock_active: bool = false
 var _world_lock_center: Vector2 = Vector2.ZERO
 var _stored_zoom: Vector2 = Vector2.ONE
 var _has_stored_zoom: bool = false
+var _limits_before_world_lock: bool = true
+var _world_lock_anim_token: int = 0
+## True while the player is holding the (rebindable) room-overview action.
+var _overview_active: bool = false
+## Identifies which world lock belongs to the overview, so a boss-room lock
+## started while the button is held is never released by the button's release.
+var _overview_lock_token: int = -1
 var _shake_time: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_amplitude: float = 0.0
@@ -90,6 +104,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_update_shake(delta)
+	_update_overview_input()
 
 	if _world_lock_active:
 		_apply_look_at(_world_lock_center, player)
@@ -107,21 +122,56 @@ func _physics_process(delta: float) -> void:
 
 ## Pin the camera to a world point and optionally zoom to fit `fit_size`.
 func lock_to_world_point(center: Vector2, fit_size: Vector2 = Vector2.ZERO, padding: float = 1.1) -> void:
-	_world_lock_active = true
-	_world_lock_center = center
-	if not _has_stored_zoom:
-		_stored_zoom = zoom
-		_has_stored_zoom = true
-	if fit_size.x > 1.0 and fit_size.y > 1.0:
-		var vp := get_viewport_rect().size
-		var zx := vp.x / (fit_size.x * padding)
-		var zy := vp.y / (fit_size.y * padding)
-		var z := minf(zx, zy)
-		# Prefer fitting the room; never zoom in past the stored play zoom.
-		z = minf(z, _stored_zoom.x)
-		zoom = Vector2(z, z)
+	_world_lock_anim_token += 1
+	_begin_world_lock(center, fit_size, padding)
 	var player := get_parent() as Node2D
 	if player != null:
+		_set_look_at(center, player)
+	_snap_now()
+
+
+## Same as `lock_to_world_point`, but eases zoom/center from the current view.
+## Awaitable — returns when the pullback finishes (or immediately if duration <= 0).
+func animate_lock_to_world_point(
+	center: Vector2,
+	fit_size: Vector2 = Vector2.ZERO,
+	padding: float = 1.1,
+	duration: float = 1.5
+) -> void:
+	if duration <= 0.0:
+		lock_to_world_point(center, fit_size, padding)
+		return
+
+	_world_lock_anim_token += 1
+	var token := _world_lock_anim_token
+	var player := get_parent() as Node2D
+	var start_center := _look_at if _has_look_at else (player.global_position if player != null else center)
+	var start_zoom := zoom
+	var end_zoom := _begin_world_lock(center, fit_size, padding, false)
+	_world_lock_center = start_center
+	zoom = start_zoom
+	if player != null:
+		_set_look_at(start_center, player)
+
+	# Manual lerp — avoids SceneTree Tween RID lifetime issues.
+	var start_ms := Time.get_ticks_msec()
+	var duration_ms := maxf(duration, 0.01) * 1000.0
+	while true:
+		if token != _world_lock_anim_token or not _world_lock_active or not is_inside_tree():
+			return
+		var u := clampf(float(Time.get_ticks_msec() - start_ms) / duration_ms, 0.0, 1.0)
+		var eased := u * u * (3.0 - 2.0 * u) # smoothstep
+		_world_lock_center = start_center.lerp(center, eased)
+		zoom = start_zoom.lerp(end_zoom, eased)
+		if u >= 1.0:
+			break
+		await get_tree().process_frame
+
+	if token != _world_lock_anim_token or not _world_lock_active:
+		return
+	_world_lock_center = center
+	zoom = end_zoom
+	if player != null and is_instance_valid(player):
 		_set_look_at(center, player)
 	_snap_now()
 
@@ -129,7 +179,47 @@ func lock_to_world_point(center: Vector2, fit_size: Vector2 = Vector2.ZERO, padd
 func unlock_world_point() -> void:
 	if not _world_lock_active and not _has_stored_zoom:
 		return
+	_world_lock_anim_token += 1
+	_finish_unlock()
+
+
+## Same as `unlock_world_point`, but eases zoom/center back to the player.
+## Used when releasing the room-overview button.
+func animate_unlock_world_point(duration: float = 0.25) -> void:
+	if not _world_lock_active:
+		return
+	_world_lock_anim_token += 1
+	var token := _world_lock_anim_token
+	var player := get_parent() as Node2D
+	var start_center := _world_lock_center
+	var start_zoom := zoom
+	var end_zoom := _stored_zoom if _has_stored_zoom else start_zoom
+	var end_center := _clamp_look_at(player.global_position) if player != null else start_center
+	if duration <= 0.0:
+		_finish_unlock()
+		return
+
+	var start_ms := Time.get_ticks_msec()
+	var duration_ms := maxf(duration, 0.01) * 1000.0
+	while true:
+		if token != _world_lock_anim_token or not _world_lock_active or not is_inside_tree():
+			return
+		var u := clampf(float(Time.get_ticks_msec() - start_ms) / duration_ms, 0.0, 1.0)
+		var eased := u * u * (3.0 - 2.0 * u) # smoothstep
+		_world_lock_center = start_center.lerp(end_center, eased)
+		zoom = start_zoom.lerp(end_zoom, eased)
+		if u >= 1.0:
+			break
+		await get_tree().process_frame
+
+	if token != _world_lock_anim_token or not _world_lock_active:
+		return
+	_finish_unlock()
+
+
+func _finish_unlock() -> void:
 	_world_lock_active = false
+	limit_enabled = _limits_before_world_lock
 	if _has_stored_zoom:
 		zoom = _stored_zoom
 		_has_stored_zoom = false
@@ -138,7 +228,69 @@ func unlock_world_point() -> void:
 		_look_at = player.global_position
 		_has_look_at = true
 		_apply_mode(true)
+		if _current_room != null:
+			_apply_bounds(_current_room)
 	_snap_now()
+
+
+func _update_overview_input() -> void:
+	# Axis-like gamepad binds are more reliable when polled than read from events.
+	if not InputMap.has_action(&"camera_overview"):
+		return
+	if Input.is_action_just_pressed(&"camera_overview"):
+		_try_begin_overview()
+	# Also covers a release that happened while the tree was paused (pause menu):
+	# the "just released" frame would have been missed.
+	elif _overview_active and not Input.is_action_pressed(&"camera_overview"):
+		_overview_active = false
+		if _world_lock_active and _world_lock_anim_token == _overview_lock_token:
+			animate_unlock_world_point(overview_return_duration)
+		_overview_lock_token = -1
+
+
+func _try_begin_overview() -> void:
+	# Boss rooms and cutscenes own the world lock; don't fight their camera.
+	if _overview_active or _world_lock_active or _current_room == null:
+		return
+	var bounds: Rect2 = Rect2()
+	if _current_room.has_method("get_camera_bounds"):
+		bounds = _current_room.call("get_camera_bounds")
+	if bounds.size == Vector2.ZERO:
+		return
+	_overview_active = true
+	animate_lock_to_world_point(
+		bounds.get_center(), bounds.size, overview_fit_padding, overview_zoom_duration
+	)
+	_overview_lock_token = _world_lock_anim_token
+
+
+func _begin_world_lock(
+	center: Vector2,
+	fit_size: Vector2,
+	padding: float,
+	apply_zoom_now: bool = true
+) -> Vector2:
+	if not _world_lock_active:
+		_limits_before_world_lock = limit_enabled
+	_world_lock_active = true
+	_world_lock_center = center
+	# Play-zoom limits clamp a zoomed-out arena frame (cuts the boss head).
+	limit_enabled = false
+	if not _has_stored_zoom:
+		_stored_zoom = zoom
+		_has_stored_zoom = true
+	var end_zoom := zoom
+	if fit_size.x > 1.0 and fit_size.y > 1.0:
+		var vp := get_viewport_rect().size
+		var zx := vp.x / (fit_size.x * padding)
+		var zy := vp.y / (fit_size.y * padding)
+		var z := minf(zx, zy)
+		# Prefer fitting the room; never zoom in past the stored play zoom.
+		z = minf(z, _stored_zoom.x)
+		end_zoom = Vector2(z, z)
+		if apply_zoom_now:
+			zoom = end_zoom
+	return end_zoom
 
 
 func is_world_locked() -> bool:
@@ -192,6 +344,12 @@ func _bind_room_manager() -> void:
 
 
 func _on_room_changed(_previous: Room, next: Room) -> void:
+	# A held overview would keep the old room framed after a transition.
+	if _overview_active:
+		_overview_active = false
+		if _world_lock_active and _world_lock_anim_token == _overview_lock_token:
+			unlock_world_point()
+		_overview_lock_token = -1
 	_current_room = next
 	if next == null:
 		return
@@ -218,12 +376,16 @@ func _apply_bounds(room: Room) -> void:
 		if room.has_method("get_camera_limit_bounds")
 		else room.get_camera_bounds()
 	)
+	_playable_bounds = bounds
+	# Arena locks (boss room) zoom out past the room limits on purpose; re-applying
+	# them mid-lock would clamp the view and cut the boss. `unlock_world_point`
+	# recomputes the limits.
+	if _world_lock_active:
+		return
 	if bounds.size == Vector2.ZERO:
 		# Never keep the previous room's limits — that traps the camera in a smaller box.
-		_playable_bounds = Rect2()
 		limit_enabled = false
 		return
-	_playable_bounds = bounds
 	# Camera2D keeps the *visible* rect inside limit_*. Grow by half the view so the
 	# camera can stay centered on the player anywhere inside the playable room
 	# (otherwise it "hits the map edge" and stops while the player keeps walking).
@@ -346,6 +508,8 @@ func _clamp_look_at(center: Vector2) -> Vector2:
 
 
 func _reset_look_at_for_room(_room: Room) -> void:
+	if _world_lock_active:
+		return
 	var player := get_parent() as Node2D
 	if player == null:
 		_has_look_at = false

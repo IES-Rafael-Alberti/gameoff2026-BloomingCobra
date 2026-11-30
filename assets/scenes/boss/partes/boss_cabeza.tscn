@@ -113,45 +113,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_aoe"]
-radius = 8.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wrwga"]
-atlas = ExtResource("5_qipfk")
-region = Rect2(2478, 1652, 826, 826)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_defn8"]
-atlas = ExtResource("5_qipfk")
-region = Rect2(1652, 1652, 826, 826)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_10820"]
-atlas = ExtResource("5_qipfk")
-region = Rect2(2478, 826, 826, 826)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sxe1f"]
-atlas = ExtResource("5_qipfk")
-region = Rect2(1652, 826, 826, 826)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_t3rxn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wrwga")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_10820")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_defn8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sxe1f")
-}],
-"loop": 0,
-"name": &"pulse",
-"speed": 5.0
-}]
-
 [node name="BossCabeza" type="CharacterBody2D" unique_id=285394883]
 scale = Vector2(1.85, 1.85)
 collision_layer = 4
@@ -206,18 +167,3 @@ z_as_relative = false
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_0qoo8")
 animation = &"charge"
-
-[node name="AoeArea" type="Area2D" parent="." unique_id=932341037]
-visible = false
-collision_layer = 0
-collision_mask = 0
-monitoring = false
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AoeArea" unique_id=2097176025]
-shape = SubResource("CircleShape2D_aoe")
-
-[node name="Visual" type="AnimatedSprite2D" parent="AoeArea" unique_id=2009512082]
-modulate = Color(1, 1, 1, 0.7)
-sprite_frames = SubResource("SpriteFrames_t3rxn")
-animation = &"pulse"

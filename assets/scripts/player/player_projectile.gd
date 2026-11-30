@@ -14,6 +14,10 @@ const MASK_DOOR_ENEMY := 1 << 3
 const MASK_PROP_BREAKABLE := 1 << 6
 
 var direction: Vector2 = Vector2.RIGHT
+## Where the shot was fired. Used as hit origin so shield blocks are checked
+## from the shooter's side, not from the bolt's impact point.
+var _launch_origin: Vector2 = Vector2.ZERO
+var _has_launch_origin: bool = false
 var _alive: bool = false
 var _resolving: bool = false
 var _freed: bool = false
@@ -31,6 +35,8 @@ func _ready() -> void:
 
 
 func launch(dir: Vector2, launch_speed: float = -1.0) -> void:
+	_launch_origin = global_position
+	_has_launch_origin = true
 	direction = dir.normalized() if dir != Vector2.ZERO else Vector2.RIGHT
 	if launch_speed > 0.0:
 		speed = launch_speed
@@ -95,13 +101,19 @@ func _handle_hit(body: Object) -> void:
 			return
 		_hit[id] = true
 		_play_hit_sfx()
-		var origin := global_position
+		# Attack charges add damage to any landed hit (melee or projectile).
+		var bonus := 0
+		var buffs: Variant = get_meta("buffs", null)
+		if buffs != null and is_instance_valid(buffs) and buffs.has_method("consume_attack_charge"):
+			bonus = int(buffs.call("consume_attack_charge"))
+		var total_damage := damage + bonus
+		var origin := _launch_origin if _has_launch_origin else global_position
 		if node.has_method("try_receive_hit"):
-			node.call("try_receive_hit", damage, origin)
+			node.call("try_receive_hit", total_damage, origin)
 		else:
 			var dmg := node.get_node_or_null("Damageable")
 			if dmg != null and dmg.has_method("take_damage"):
-				dmg.take_damage(damage)
+				dmg.take_damage(total_damage)
 	_expire()
 
 

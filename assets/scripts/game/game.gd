@@ -6,8 +6,10 @@ extends Node2D
 @export var background_base_scale: float = 0.12
 ## Multiplicador sobre el viewport: deja margen para parallax antes de clampear.
 @export_range(1.0, 2.0, 0.01) var background_cover_margin: float = 1.2
-## Seconds before the player can shift again after a successful switch.
-@export_range(0.0, 10.0, 0.05) var shift_cooldown: float = 1.5
+## Seconds before the player can shift again after switching into vigilia.
+@export_range(0.0, 10.0, 0.05) var shift_cooldown_to_vigilia: float = 1.5
+## Seconds before the player can shift again after switching into pesadilla.
+@export_range(0.0, 10.0, 0.05) var shift_cooldown_to_pesadilla: float = 1.5
 
 const BOSS_ROOM_SCENE := "res://assets/scenes/rooms/boss/bossRoom.tscn"
 const ROOMS_DIR := "res://assets/scenes/rooms/"
@@ -15,14 +17,20 @@ const ROOMS_DIR := "res://assets/scenes/rooms/"
 const _BG_CLEAR_PESADILLA := Color(0.0, 0.04, 0.16)
 const _BG_CLEAR_SUENO := Color(0.02, 0.04, 0.45)
 
+## Las opciones de depuración están ocultas hasta Shift+F11. Se guarda como
+## estático para que sigan activas si se recarga la escena del juego.
+static var debug_unlocked: bool = false
+
 var _hitbox_debug: Node2D
 var _bg_pesadilla: Sprite2D
 var _bg_sueno: Sprite2D
 var _player: Node2D
 var _bg_anchor: Vector2 = Vector2.ZERO
 var _bg_anchor_ready: bool = false
+var _debug_ui_layer: CanvasLayer = null
 var _debug_room_panel: VBoxContainer = null
 var _debug_room_menu_open: bool = false
+var _debug_room_label: Label = null
 
 @onready var sfx_general: Node = get_node_or_null("SfxGeneral")
 @onready var room_manager: Node = get_node_or_null("RoomManager")
@@ -34,11 +42,14 @@ func _ready() -> void:
 	_hitbox_debug.set_script(load("res://assets/scripts/game/hitbox_debug.gd"))
 	add_child(_hitbox_debug)
 	_setup_debug_room_ui()
+	_apply_debug_ui_state()
 	_setup_world_backgrounds()
 	_sync_shift_cooldown()
 	if room_manager != null and room_manager.has_signal("room_changed"):
 		if not room_manager.room_changed.is_connected(_on_room_changed_backgrounds):
 			room_manager.room_changed.connect(_on_room_changed_backgrounds)
+		if not room_manager.room_changed.is_connected(_on_room_changed_room_label):
+			room_manager.room_changed.connect(_on_room_changed_room_label)
 	set_process(true)
 
 
@@ -58,9 +69,24 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Shift+F11 desbloquea (o vuelve a ocultar) las herramientas de depuración.
+	# Va antes del F11 de pantalla completa para que la combinación no active
+	# ambas acciones a la vez.
+	if _is_debug_unlock_shortcut(event):
+		debug_unlocked = not debug_unlocked
+		_apply_debug_ui_state()
+		print("[Debug] Opciones de depuración (Shift+F11): ",
+			"activadas" if debug_unlocked else "desactivadas")
+		get_viewport().set_input_as_handled()
+		return
+
 	if event.is_action_pressed("toggle_fullscreen") and not event.is_echo():
 		_toggle_fullscreen()
 		get_viewport().set_input_as_handled()
+		return
+
+	# Sin el desbloqueo, F1/F2/F3/F4/F5/F9 no hacen nada.
+	if not debug_unlocked:
 		return
 
 	if event.is_action_pressed("debug_hitboxes") and not event.is_echo():
@@ -86,6 +112,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
+	if event.is_action_pressed("debug_defeat_boss") and not event.is_echo():
+		# Only while the boss arena is the active room: the room owns the ending.
+		var room: Room = room_manager.current_room if room_manager != null else null
+		if room != null and is_instance_valid(room) and room is BossRoom and room.is_active():
+			room.call("debug_defeat_boss")
+			print("[Debug] Final boss defeated")
+		get_viewport().set_input_as_handled()
+		return
+
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := event as InputEventKey
 		if key.keycode == KEY_F4:
@@ -96,6 +131,40 @@ func _unhandled_input(event: InputEvent) -> void:
 			_debug_toggle_reveal_map()
 			get_viewport().set_input_as_handled()
 			return
+
+
+func _is_debug_unlock_shortcut(event: InputEvent) -> bool:
+	if not (event is InputEventKey):
+		return false
+	var key := event as InputEventKey
+	if not key.pressed or key.echo:
+		return false
+	if key.keycode != KEY_F11 and key.physical_keycode != KEY_F11:
+		return false
+	# Solo Shift+F11: sin Shift es pantalla completa y con otros modificadores
+	# no se cuenta como la combinación secreta.
+	return key.shift_pressed and not key.ctrl_pressed and not key.alt_pressed and not key.meta_pressed
+
+
+func _apply_debug_ui_state() -> void:
+	if _debug_ui_layer != null:
+		_debug_ui_layer.visible = debug_unlocked
+	if not debug_unlocked:
+		_debug_room_menu_open = false
+		if _debug_room_panel != null:
+			_debug_room_panel.visible = false
+		# Al volver a ocultar las opciones, se apagan los efectos ya activos.
+		if _hitbox_debug != null and _hitbox_debug.has_method("set_debug_enabled"):
+			_hitbox_debug.call("set_debug_enabled", false)
+		var player := get_tree().get_first_node_in_group("player")
+		if player != null:
+			var vit := player.get_node_or_null("Vitality")
+			if vit != null and vit.has_method("set_invulnerable") and vit.has_method("is_invulnerable"):
+				if bool(vit.call("is_invulnerable")):
+					vit.call("set_invulnerable", false)
+		var map := get_tree().get_first_node_in_group("map_overlay")
+		if map != null and map.has_method("set_debug_reveal_all") and bool(map.get("debug_reveal_all")):
+			map.call("set_debug_reveal_all", false)
 
 
 func _debug_toggle_reveal_map() -> void:
@@ -120,6 +189,7 @@ func _setup_debug_room_ui() -> void:
 	layer.name = "DebugUI"
 	layer.layer = 100
 	add_child(layer)
+	_debug_ui_layer = layer
 
 	var boss_button := Button.new()
 	boss_button.name = "DebugBossTeleport"
@@ -155,6 +225,25 @@ func _setup_debug_room_ui() -> void:
 	_debug_room_panel.add_theme_constant_override("separation", 2)
 	layer.add_child(_debug_room_panel)
 	_rebuild_debug_room_list()
+
+	_debug_room_label = Label.new()
+	_debug_room_label.name = "DebugCurrentRoom"
+	_debug_room_label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_debug_room_label.offset_left = -220.0
+	_debug_room_label.offset_top = 12.0
+	_debug_room_label.offset_right = -12.0
+	_debug_room_label.offset_bottom = 44.0
+	_debug_room_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_debug_room_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_debug_room_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_debug_room_label.add_theme_font_size_override("font_size", 22)
+	_debug_room_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_debug_room_label.add_theme_constant_override("outline_size", 6)
+	_debug_room_label.text = "Sala: -"
+	layer.add_child(_debug_room_label)
+
+	# La UI se muestra solo mientras las opciones estén desbloqueadas.
+	layer.visible = debug_unlocked
 
 
 func _toggle_debug_room_menu() -> void:
@@ -219,8 +308,8 @@ func _debug_teleport_to_boss() -> void:
 
 
 func _sync_shift_cooldown() -> void:
-	if WorldMode != null and WorldMode.has_method("set_switch_cooldown"):
-		WorldMode.set_switch_cooldown(shift_cooldown)
+	if WorldMode != null and WorldMode.has_method("set_switch_cooldowns"):
+		WorldMode.set_switch_cooldowns(shift_cooldown_to_vigilia, shift_cooldown_to_pesadilla)
 
 
 func _toggle_fullscreen() -> void:
@@ -384,3 +473,14 @@ func _recenter_backgrounds(pos: Vector2) -> void:
 
 func _on_room_changed_backgrounds(_previous: Room, _next: Room) -> void:
 	_recenter_backgrounds(_background_follow_target())
+
+
+func _on_room_changed_room_label(_previous: Room, next: Room) -> void:
+	if _debug_room_label == null:
+		return
+	var room_name := "-"
+	if next != null and is_instance_valid(next):
+		room_name = String(next.room_id)
+		if room_name.is_empty():
+			room_name = next.scene_file_path.get_file().get_basename()
+	_debug_room_label.text = "Sala: %s" % room_name

@@ -1,15 +1,15 @@
 class_name BossHead
 extends BossPart
 
-## Boss body/head: weakpoint, lasers, AoE, and shift projectile burst.
+## Boss body/head: weakpoint, lasers, and shift projectile burst.
 
 signal weakpoint_broken
 signal weakpoint_damaged(amount: int, current_health: int)
 
 @export var weakpoint_max_hp: int = 8
 @export var laser_damage: int = 3
-@export var aoe_damage: int = 2
-@export var laser_sweep_duration: float = 1.6
+## Slow enough to read the beam and step around it before it reaches you.
+@export var laser_sweep_duration: float = 2.8
 @export var laser_length: float = 260.0
 @export var laser_edge_margin: float = 18.0
 @export var laser_hit_cooldown: float = 0.35
@@ -17,17 +17,6 @@ signal weakpoint_damaged(amount: int, current_health: int)
 @export var bounce_collisions: int = 3
 @export var bounce_travel_speed: float = 240.0
 @export var bounce_spread_deg: float = 28.0
-@export var aoe_grow_duration: float = 4.8
-@export var aoe_max_radius: float = 160.0
-@export var aoe_warn_time: float = 0.9
-## Curve > 1 spends longer on early pulse stages, then ramps hard into the last ones.
-@export var aoe_pulse_exponent: float = 2.4
-## Visual size of the pulse ring relative to the AoE hit radius.
-@export var aoe_visual_scale: float = 0.45
-## Expanding fade copy that rings out from the main pulse sprite.
-@export var aoe_ripple_period: float = 0.75
-@export var aoe_ripple_expand: float = 1.85
-@export var aoe_ripple_peak_alpha: float = 0.55
 @export var shift_burst_count: int = 5
 @export var shift_burst_speed: float = 130.0
 @export var projectile_scene: PackedScene
@@ -38,6 +27,8 @@ signal weakpoint_damaged(amount: int, current_health: int)
 @export var laser_line_width: float = 18.0
 @export_group("Fall / Return")
 @export var fall_duration: float = 0.55
+## While the head is down, draw it below the player (hands stay above).
+@export var fallen_z_index: int = 1
 @export var impact_hold_time: float = 0.08
 @export var impact_tremble_time: float = 0.55
 @export var float_home_duration: float = 0.9
@@ -53,9 +44,6 @@ signal weakpoint_damaged(amount: int, current_health: int)
 @onready var laser_line: Line2D = get_node_or_null("LaserLine") as Line2D
 @onready var laser_ray: RayCast2D = get_node_or_null("LaserLine/RayCast2D") as RayCast2D
 @onready var beam_template: AnimatedSprite2D = get_node_or_null("LaserLine/Beam") as AnimatedSprite2D
-@onready var aoe_area: Area2D = get_node_or_null("AoeArea") as Area2D
-@onready var aoe_shape: CollisionShape2D = get_node_or_null("AoeArea/CollisionShape2D") as CollisionShape2D
-@onready var aoe_visual: Node2D = get_node_or_null("AoeArea/Visual") as Node2D
 @onready var damageable: Node2D = get_node_or_null("Damageable") as Node2D
 
 var _weakpoint_exposed: bool = false
@@ -68,13 +56,12 @@ var _has_hit_origin: bool = false
 var _flash_mat: ShaderMaterial
 var _hit_flash: float = 0.0
 var _laser_line_b: Line2D = null
-var _charging_aoe: bool = false
-var _aoe_base_modulate: Color = Color.WHITE
 var _fallen_in_arena: bool = false
+var _solid_body: StaticBody2D = null
+var _solid_shape: CollisionShape2D = null
+var _base_z_index: int = 3
 var _sprite_base_scale: Vector2 = Vector2.ONE
 var _sprite_base_pos: Vector2 = Vector2.ZERO
-var _aoe_pulse_frames: int = 4
-var _aoe_echo: AnimatedSprite2D = null
 var _charge_fx: AnimatedSprite2D = null
 var _beam_segs_a: Array[AnimatedSprite2D] = []
 var _beam_segs_b: Array[AnimatedSprite2D] = []
@@ -83,6 +70,9 @@ var _beam_tips: Array[AnimatedSprite2D] = []
 
 func _ready() -> void:
 	super._ready()
+	_base_z_index = z_index
+	_setup_fallen_body()
+	set_solid(false)
 	# Head can be hit by player attacks while weakpoint is exposed.
 	add_to_group("enemy")
 	_setup_white_flash_material()
@@ -96,11 +86,6 @@ func _ready() -> void:
 			damageable.died.connect(_on_weakpoint_died)
 	if weakpoint != null:
 		weakpoint.add_to_group("hurtbox")
-	if aoe_shape != null and aoe_shape.shape != null:
-		aoe_shape.shape = aoe_shape.shape.duplicate()
-	if aoe_visual != null:
-		_aoe_base_modulate = aoe_visual.modulate
-	_setup_aoe_pulse_visual()
 	_ensure_beam_fx()
 	_ensure_second_laser_line()
 	if animated_sprite != null:
@@ -108,7 +93,6 @@ func _ready() -> void:
 		_sprite_base_pos = animated_sprite.position
 	hide_weakpoint()
 	_hide_laser()
-	_hide_aoe()
 	play_anim(&"Idle")
 
 
@@ -140,9 +124,7 @@ func is_weakpoint_exposed() -> bool:
 
 func expose_weakpoint() -> void:
 	request_cancel()
-	interrupt_charge()
 	_hide_laser()
-	_hide_aoe()
 	_knockback = Vector2.ZERO
 	play_anim(&"Cargar", true)
 	await _fall_into_arena()
@@ -163,6 +145,7 @@ func hide_weakpoint() -> void:
 ## After the weakpoint HP is depleted: float back to the northern perch.
 func retreat_to_perch() -> void:
 	_set_weakpoint_active(false)
+	set_solid(false)
 	_knockback = Vector2.ZERO
 	if animated_sprite != null:
 		animated_sprite.scale = _sprite_base_scale
@@ -170,6 +153,7 @@ func retreat_to_perch() -> void:
 	play_anim(&"Idle")
 	if _fallen_in_arena:
 		await _float_to_home()
+	_set_fallen_depth(false)
 	_fallen_in_arena = false
 
 
@@ -183,6 +167,38 @@ func _set_weakpoint_active(active: bool) -> void:
 		weakpoint_shape.set_deferred("disabled", not active)
 
 
+## Separate static collider so the fallen head blocks the player without
+## re-enabling the hurtboxes/hazard contact used by attacks.
+func _setup_fallen_body() -> void:
+	var source := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var shape: Shape2D = null
+	if source != null and source.shape != null:
+		shape = source.shape.duplicate()
+	else:
+		var circle := CircleShape2D.new()
+		circle.radius = 22.0
+		shape = circle
+	_solid_body = StaticBody2D.new()
+	_solid_body.name = "FallenBody"
+	_solid_body.collision_layer = 1 << 2
+	_solid_body.collision_mask = 1 << 1
+	_solid_shape = CollisionShape2D.new()
+	_solid_shape.name = "CollisionShape2D"
+	_solid_shape.shape = shape
+	_solid_body.add_child(_solid_shape)
+	add_child(_solid_body)
+
+
+func set_solid(enabled: bool) -> void:
+	if _solid_shape == null:
+		return
+	_solid_shape.set_deferred("disabled", not enabled)
+
+
+func _set_fallen_depth(fallen: bool) -> void:
+	z_index = fallen_z_index if fallen else _base_z_index
+
+
 func _arena_drop_position() -> Vector2:
 	var arena := get_arena()
 	if arena.size != Vector2.ZERO:
@@ -191,6 +207,8 @@ func _arena_drop_position() -> Vector2:
 
 
 func _fall_into_arena() -> void:
+	# Only the head drops below the player's draw layer; hands keep their z.
+	_set_fallen_depth(true)
 	var target := _arena_drop_position()
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -199,6 +217,7 @@ func _fall_into_arena() -> void:
 	if not _can_await():
 		return
 	_fallen_in_arena = true
+	set_solid(true)
 	await _play_impact()
 
 
@@ -263,20 +282,6 @@ func try_receive_hit(amount: int, hit_origin: Vector2) -> bool:
 	_has_hit_origin = true
 	damageable.take_damage(amount)
 	return true
-
-
-func is_charging_aoe() -> bool:
-	return _charging_aoe
-
-
-func interrupt_charge() -> void:
-	if not _charging_aoe:
-		return
-	request_cancel()
-	_hide_aoe()
-	_charging_aoe = false
-	if animated_sprite != null:
-		animated_sprite.modulate = Color.WHITE
 
 
 func attack_laser_sweep() -> void:
@@ -369,82 +374,6 @@ func attack_laser_bounce() -> void:
 	await _wait(0.18)
 	_laser_active = false
 	_hide_laser()
-	play_anim(&"Idle")
-	_end_attack()
-
-
-func attack_aoe() -> void:
-	if not _begin_attack():
-		return
-	_charging_aoe = true
-	play_anim(&"Cargar", true)
-	if not await _wait(0.2):
-		_abort_aoe()
-		return
-
-	_show_aoe()
-	# Warning pulse before the ring expands.
-	var warn_elapsed := 0.0
-	while warn_elapsed < aoe_warn_time:
-		if _should_abort() or WorldMode.get_mode() != WorldMode.MODE_PESADILLA:
-			_abort_aoe()
-			return
-		if not await _await_physics():
-			_abort_aoe()
-			return
-		warn_elapsed += get_physics_process_delta_time()
-		_update_aoe_pulse_visual(0.0, warn_elapsed, 14.0 + 6.0 * sin(warn_elapsed * 18.0))
-
-	var max_r_world := aoe_max_radius
-	var arena := get_arena()
-	if arena.size != Vector2.ZERO:
-		var to_corner := arena.get_center().distance_to(arena.position)
-		max_r_world = maxf(max_r_world, to_corner + 20.0)
-
-	var elapsed := 0.0
-	while elapsed < aoe_grow_duration:
-		if _should_abort() or WorldMode.get_mode() != WorldMode.MODE_PESADILLA:
-			_abort_aoe()
-			return
-		if not await _await_physics():
-			_abort_aoe()
-			return
-		elapsed += get_physics_process_delta_time()
-		var t := clampf(elapsed / maxf(aoe_grow_duration, 0.01), 0.0, 1.0)
-		var radius := lerpf(12.0, max_r_world, t)
-		_update_aoe_pulse_visual(t, elapsed, radius)
-		if animated_sprite != null:
-			animated_sprite.modulate = Color(1.0, 1.0 - 0.25 * t, 1.0 - 0.35 * t)
-
-	# Impact only if the charge finished cleanly in Pesadilla.
-	if (
-		_charging_aoe
-		and not _cancel_requested
-		and WorldMode.get_mode() == WorldMode.MODE_PESADILLA
-	):
-		var player := get_player()
-		if player != null:
-			var radius := _aoe_radius_world()
-			if player.global_position.distance_to(global_position) <= radius:
-				deal_player_hit(player, aoe_damage, contact_knockback)
-
-	if _should_abort() or not await _wait(0.2):
-		_abort_aoe()
-		return
-	_hide_aoe()
-	_charging_aoe = false
-	if animated_sprite != null:
-		animated_sprite.modulate = Color.WHITE
-	play_anim(&"Idle")
-	_end_attack()
-
-
-func _abort_aoe() -> void:
-	_hide_aoe()
-	_charging_aoe = false
-	_knockback = Vector2.ZERO
-	if animated_sprite != null:
-		animated_sprite.modulate = Color.WHITE
 	play_anim(&"Idle")
 	_end_attack()
 
@@ -724,7 +653,8 @@ func _make_beam_sprite(node_name: String) -> AnimatedSprite2D:
 	spr.z_index = 21
 	if beam_template != null:
 		spr.sprite_frames = beam_template.sprite_frames
-	_fx_host().add_child(spr)
+	# Parent may still be running child _ready() (e.g. via room load); defer add.
+	_fx_host().add_child.call_deferred(spr)
 	return spr
 
 
@@ -1049,137 +979,3 @@ func _ray_wall(from: Vector2, cast_to: Vector2) -> Dictionary:
 	query.collide_with_bodies = true
 	query.exclude = [get_rid()]
 	return space.intersect_ray(query)
-
-
-func _setup_aoe_pulse_visual() -> void:
-	var anim := aoe_visual as AnimatedSprite2D
-	if anim == null or anim.sprite_frames == null:
-		return
-	if anim.sprite_frames.has_animation(&"pulse"):
-		_aoe_pulse_frames = maxi(anim.sprite_frames.get_frame_count(&"pulse"), 1)
-		anim.animation = &"pulse"
-		anim.sprite_frames.set_animation_loop(&"pulse", false)
-		anim.stop()
-		anim.frame = 0
-	_ensure_aoe_echo()
-
-
-func _ensure_aoe_echo() -> void:
-	var src := aoe_visual as AnimatedSprite2D
-	if src == null or src.sprite_frames == null:
-		return
-	if _aoe_echo != null and is_instance_valid(_aoe_echo):
-		return
-	_aoe_echo = src.duplicate() as AnimatedSprite2D
-	if _aoe_echo == null:
-		return
-	_aoe_echo.name = "PulseEcho"
-	_aoe_echo.z_as_relative = true
-	_aoe_echo.z_index = src.z_index - 1
-	_aoe_echo.visible = false
-	_aoe_echo.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	if aoe_area != null:
-		aoe_area.add_child(_aoe_echo)
-		# Keep the solid pulse drawn above the fading ring.
-		if src.get_parent() == aoe_area:
-			aoe_area.move_child(src, aoe_area.get_child_count() - 1)
-	else:
-		src.add_sibling(_aoe_echo)
-
-
-func _aoe_pulse_stage(t: float) -> int:
-	var frames := maxi(_aoe_pulse_frames, 1)
-	if frames <= 1:
-		return 0
-	var curved := pow(clampf(t, 0.0, 1.0), maxf(aoe_pulse_exponent, 0.01))
-	return mini(int(curved * float(frames)), frames - 1)
-
-
-func _update_aoe_pulse_visual(t: float, elapsed: float, radius_world: float) -> void:
-	_set_aoe_radius_world(radius_world)
-	var anim := aoe_visual as AnimatedSprite2D
-	if anim == null:
-		if aoe_visual != null:
-			var pulse := 0.65 + 0.35 * absf(sin(elapsed * 10.0))
-			aoe_visual.modulate = Color(1.0, 0.35 + 0.25 * t, 0.2, pulse)
-		return
-	var stage := _aoe_pulse_stage(t)
-	if anim.animation != &"pulse":
-		anim.animation = &"pulse"
-	if anim.frame != stage:
-		anim.frame = stage
-	anim.pause()
-	# Soft core throb; the expanding echo carries the main pulse read.
-	var beat := 4.5 + float(stage) * 2.2
-	var throb := 1.0 + (0.04 + 0.02 * float(stage)) * sin(elapsed * beat)
-	var base := anim.scale
-	anim.scale = base * throb
-	var alpha := 0.7 + 0.25 * absf(sin(elapsed * (beat * 0.8)))
-	anim.modulate = Color(1.0, 1.0, 1.0, alpha)
-	_update_aoe_ripple(stage, elapsed, base)
-
-
-func _update_aoe_ripple(stage: int, elapsed: float, base_scale: Vector2) -> void:
-	_ensure_aoe_echo()
-	if _aoe_echo == null:
-		return
-	# Faster rings as intensity climbs.
-	var period := maxf(aoe_ripple_period * (1.0 - 0.12 * float(stage)), 0.28)
-	var phase := fposmod(elapsed, period) / period
-	_aoe_echo.visible = true
-	if _aoe_echo.sprite_frames != null and _aoe_echo.sprite_frames.has_animation(&"pulse"):
-		_aoe_echo.animation = &"pulse"
-		_aoe_echo.frame = stage
-		_aoe_echo.pause()
-	var expand := lerpf(1.0, aoe_ripple_expand, phase)
-	_aoe_echo.scale = base_scale * expand
-	var fade := (1.0 - phase) * aoe_ripple_peak_alpha
-	_aoe_echo.modulate = Color(1.0, 1.0, 1.0, fade)
-
-
-func _show_aoe() -> void:
-	if aoe_area != null:
-		aoe_area.visible = true
-		aoe_area.monitoring = false
-	_setup_aoe_pulse_visual()
-	_set_aoe_radius_world(8.0)
-
-
-func _hide_aoe() -> void:
-	if aoe_area != null:
-		aoe_area.visible = false
-	if aoe_visual != null:
-		aoe_visual.modulate = _aoe_base_modulate
-	if _aoe_echo != null and is_instance_valid(_aoe_echo):
-		_aoe_echo.visible = false
-		_aoe_echo.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	_set_aoe_radius_world(8.0)
-
-
-func _part_scale() -> float:
-	return maxf(maxf(absf(global_scale.x), absf(global_scale.y)), 0.001)
-
-
-func _aoe_radius_world() -> float:
-	if aoe_shape != null and aoe_shape.shape is CircleShape2D:
-		return (aoe_shape.shape as CircleShape2D).radius * _part_scale()
-	return 0.0
-
-
-func _aoe_frame_size() -> float:
-	var anim := aoe_visual as AnimatedSprite2D
-	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation(&"pulse"):
-		var tex := anim.sprite_frames.get_frame_texture(&"pulse", anim.frame)
-		if tex != null:
-			return float(maxi(tex.get_width(), tex.get_height()))
-	return 826.0
-
-
-func _set_aoe_radius_world(radius_world: float) -> void:
-	var local_r := radius_world / _part_scale()
-	if aoe_shape != null and aoe_shape.shape is CircleShape2D:
-		(aoe_shape.shape as CircleShape2D).radius = local_r
-	if aoe_visual != null:
-		# Fit the pulse sprite to a fraction of the hit diameter (art has soft glow padding).
-		var s := (local_r * 2.0 * aoe_visual_scale) / maxf(_aoe_frame_size(), 1.0)
-		aoe_visual.scale = Vector2(s, s)

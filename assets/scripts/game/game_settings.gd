@@ -5,6 +5,18 @@ extends Node
 const CONFIG_PATH := "user://settings.cfg"
 const SECTION := "settings"
 const SECTION_INPUT := "input_bindings"
+## Bump when project.godot defaults change incompatibly (arrows moved to attack).
+## v3: attack no longer binds the left mouse button.
+## v4: attack is derived from the four aim_* directions, never remapped directly.
+## v5: the minimap moved from Back to L2/LT on gamepad.
+const INPUT_BINDINGS_VERSION := 5
+const ATTACK_ACTION := &"attack"
+const ATTACK_DIRECTION_ACTIONS: Array[StringName] = [
+	&"aim_left", &"aim_right", &"aim_up", &"aim_down",
+]
+const _ARROW_BINDINGS := [
+	"key:4194319", "key:4194321", "key:4194320", "key:4194322"
+]
 const BUS_MASTER := &"Master"
 
 enum DisplayMode {
@@ -43,10 +55,14 @@ const REMAPPABLE_ACTIONS: Array[Dictionary] = [
 	{&"action": &"move_right", &"label": "Move Right"},
 	{&"action": &"move_up", &"label": "Move Up"},
 	{&"action": &"move_down", &"label": "Move Down"},
-	{&"action": &"attack", &"label": "Attack"},
+	{&"action": &"aim_left", &"label": "Attack Left"},
+	{&"action": &"aim_right", &"label": "Attack Right"},
+	{&"action": &"aim_up", &"label": "Attack Up"},
+	{&"action": &"aim_down", &"label": "Attack Down"},
 	{&"action": &"switch", &"label": "Switch"},
 	{&"action": &"toggle_pause", &"label": "Pause"},
 	{&"action": &"toggle_map", &"label": "Map"},
+	{&"action": &"camera_overview", &"label": "Room Overview"},
 ]
 
 ## Linear volume 0.0–1.0 applied to the Master bus.
@@ -67,6 +83,7 @@ func load_settings() -> void:
 	master_volume = clampf(float(cfg.get_value(SECTION, "master_volume", master_volume)), 0.0, 1.0)
 	display_mode = clampi(int(cfg.get_value(SECTION, "display_mode", display_mode)), 0, DisplayMode.FULLSCREEN)
 	camera_mode = clampi(int(cfg.get_value(SECTION, "camera_mode", camera_mode)), 0, CameraMode.DEAD_ZONE)
+	_migrate_input_bindings(cfg)
 	_load_input_bindings(cfg)
 
 
@@ -77,6 +94,7 @@ func save_settings() -> void:
 	cfg.set_value(SECTION, "master_volume", master_volume)
 	cfg.set_value(SECTION, "display_mode", display_mode)
 	cfg.set_value(SECTION, "camera_mode", camera_mode)
+	cfg.set_value(SECTION, "input_bindings_version", INPUT_BINDINGS_VERSION)
 	_save_input_bindings(cfg)
 	cfg.save(CONFIG_PATH)
 
@@ -206,9 +224,6 @@ func is_keyboard_event(event: InputEvent) -> bool:
 func binding_label(action: StringName, gamepad: bool) -> String:
 	if not InputMap.has_action(action):
 		return "—"
-	# Attack on gamepad defaults to right-stick aim when no pad button is bound.
-	if gamepad and action == &"attack" and not _action_has_gamepad_event(action):
-		return "Right Stick"
 	var parts: PackedStringArray = []
 	for ev in InputMap.action_get_events(action):
 		if gamepad and is_gamepad_event(ev):
@@ -245,6 +260,43 @@ func event_to_label(event: InputEvent) -> String:
 	return "?"
 
 
+## Restore the bindings declared in project.godot and drop saved overrides.
+func reset_bindings_to_defaults() -> void:
+	for entry in REMAPPABLE_ACTIONS:
+		var action: StringName = entry[&"action"]
+		var setting_path := "input/%s" % String(action)
+		if not ProjectSettings.has_setting(setting_path):
+			continue
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		InputMap.action_erase_events(action)
+		var setting: Variant = ProjectSettings.get_setting(setting_path)
+		if typeof(setting) != TYPE_DICTIONARY:
+			continue
+		var events: Variant = (setting as Dictionary).get("events", [])
+		for event in events:
+			if event is InputEvent:
+				InputMap.action_add_event(action, event)
+
+	# Keep other preferences, but remove every saved binding override so the
+	# project defaults are used again on the next launch.
+	var cfg := ConfigFile.new()
+	cfg.load(CONFIG_PATH)
+	cfg.set_value(SECTION, "master_volume", master_volume)
+	cfg.set_value(SECTION, "display_mode", display_mode)
+	cfg.set_value(SECTION, "camera_mode", camera_mode)
+	cfg.set_value(SECTION, "input_bindings_version", INPUT_BINDINGS_VERSION)
+	for entry in REMAPPABLE_ACTIONS:
+		var action: StringName = entry[&"action"]
+		if cfg.has_section_key(SECTION_INPUT, String(action)):
+			cfg.erase_section_key(SECTION_INPUT, String(action))
+	# Attack has no override of its own any more; it mirrors the aim directions.
+	if cfg.has_section_key(SECTION_INPUT, String(ATTACK_ACTION)):
+		cfg.erase_section_key(SECTION_INPUT, String(ATTACK_ACTION))
+	cfg.save(CONFIG_PATH)
+	_refresh_attack_action()
+
+
 func rebind_action(action: StringName, event: InputEvent, gamepad: bool) -> bool:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
@@ -262,20 +314,39 @@ func rebind_action(action: StringName, event: InputEvent, gamepad: bool) -> bool
 	_clear_event_from_other_actions(action, event, gamepad)
 	InputMap.action_add_event(action, event)
 	save_settings()
+	_refresh_attack_action()
 	return true
 
 
-func _action_has_gamepad_event(action: StringName) -> bool:
-	for ev in InputMap.action_get_events(action):
-		if is_gamepad_event(ev):
-			return true
-	return false
+## `attack` is read by player_attack.gd but is no longer remapped on its own.
+## Rebuild it from the four direction binds so charge/slash keeps working after
+## any direction (or a conflicting movement key) changes.
+func _refresh_attack_action() -> void:
+	if not InputMap.has_action(ATTACK_ACTION):
+		InputMap.add_action(ATTACK_ACTION)
+	InputMap.action_erase_events(ATTACK_ACTION)
+	var unique_events: Array[InputEvent] = []
+	for direction in ATTACK_DIRECTION_ACTIONS:
+		if not InputMap.has_action(direction):
+			continue
+		for event in InputMap.action_get_events(direction):
+			var duplicate := false
+			for existing in unique_events:
+				if _events_match(existing, event):
+					duplicate = true
+					break
+			if not duplicate:
+				unique_events.append(event)
+				InputMap.action_add_event(ATTACK_ACTION, event)
 
 
 func _clear_event_from_other_actions(keep_action: StringName, event: InputEvent, gamepad: bool) -> void:
 	for entry in REMAPPABLE_ACTIONS:
 		var other: StringName = entry[&"action"]
 		if other == keep_action or not InputMap.has_action(other):
+			continue
+		# Attack is rebuilt from aim_* below, so never steal its derived binds.
+		if other == ATTACK_ACTION:
 			continue
 		for existing in InputMap.action_get_events(other):
 			if not _events_match(existing, event):
@@ -368,6 +439,65 @@ func _save_input_bindings(cfg: ConfigFile) -> void:
 		cfg.set_value(SECTION_INPUT, String(action), encoded)
 
 
+## Old saves bound the mouse to Attack and the arrows to movement. Strip just
+## those events once, keeping any custom binds the player also configured.
+## From v4 on, Attack has no saved override: it mirrors the four aim_* actions.
+func _migrate_input_bindings(cfg: ConfigFile) -> void:
+	var version := int(cfg.get_value(SECTION, "input_bindings_version", 1))
+	if version >= INPUT_BINDINGS_VERSION:
+		return
+	for action in [&"attack", &"move_left", &"move_right", &"move_up", &"move_down"]:
+		var key := String(action)
+		if not cfg.has_section_key(SECTION_INPUT, key):
+			continue
+		var raw: Variant = cfg.get_value(SECTION_INPUT, key, PackedStringArray())
+		if typeof(raw) != TYPE_PACKED_STRING_ARRAY and typeof(raw) != TYPE_ARRAY:
+			continue
+		var kept := PackedStringArray()
+		var had_mouse_attack := false
+		for item in raw:
+			var binding := String(item)
+			if action == &"attack" and binding.begins_with("mouse:"):
+				had_mouse_attack = true
+				continue
+			if String(action).begins_with("move_") and _ARROW_BINDINGS.has(binding):
+				continue
+			kept.append(binding)
+		if action == &"attack" and had_mouse_attack:
+			for arrow in _ARROW_BINDINGS:
+				if not kept.has(arrow):
+					kept.append(arrow)
+		if kept.is_empty():
+			# No usable bind left: fall back to the new project.godot defaults.
+			cfg.erase_section_key(SECTION_INPUT, key)
+		else:
+			cfg.set_value(SECTION_INPUT, key, kept)
+	if cfg.has_section_key(SECTION_INPUT, String(ATTACK_ACTION)):
+		cfg.erase_section_key(SECTION_INPUT, String(ATTACK_ACTION))
+	if version < 5:
+		_migrate_map_trigger_binding(cfg)
+	cfg.set_value(SECTION, "input_bindings_version", INPUT_BINDINGS_VERSION)
+	cfg.save(CONFIG_PATH)
+
+
+## Replace the old Back default with L2/LT, keeping any custom map bind intact.
+func _migrate_map_trigger_binding(cfg: ConfigFile) -> void:
+	var key := String(&"toggle_map")
+	if not cfg.has_section_key(SECTION_INPUT, key):
+		return
+	var raw: Variant = cfg.get_value(SECTION_INPUT, key, PackedStringArray())
+	if typeof(raw) != TYPE_PACKED_STRING_ARRAY and typeof(raw) != TYPE_ARRAY:
+		return
+	var kept := PackedStringArray()
+	for item in raw:
+		var binding := String(item)
+		if binding == "joybtn:4": # JOY_BUTTON_BACK
+			binding = "joyaxis:4:1.0" # JOY_AXIS_TRIGGER_LEFT
+		if not kept.has(binding):
+			kept.append(binding)
+	cfg.set_value(SECTION_INPUT, key, kept)
+
+
 func _load_input_bindings(cfg: ConfigFile) -> void:
 	for entry in REMAPPABLE_ACTIONS:
 		var action: StringName = entry[&"action"]
@@ -383,6 +513,7 @@ func _load_input_bindings(cfg: ConfigFile) -> void:
 			var ev := _decode_event(str(item))
 			if ev != null:
 				InputMap.action_add_event(action, ev)
+	_refresh_attack_action()
 
 
 func _encode_event(event: InputEvent) -> String:
