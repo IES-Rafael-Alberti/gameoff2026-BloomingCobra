@@ -10,7 +10,9 @@
 [node name="10" type="Node2D" unique_id=1556955998 node_paths=PackedStringArray("respawn_point")]
 script = ExtResource("1_61tni")
 respawn_point = NodePath("SpawnPoint")
-void_coyote_time = 0.5
+keep_exit_closed = false
+void_coyote_time = 0.08
+void_coyote_recovery = 0.0
 room_id = &"10"
 map_cell = Vector2i(6, 1)
 

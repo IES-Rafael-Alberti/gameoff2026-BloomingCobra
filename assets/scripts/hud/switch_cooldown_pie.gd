@@ -15,7 +15,7 @@ var ratio: float = 0.0:
 @export var fill_color: Color = Color(0.04, 0.06, 0.12, 0.7)
 @export var rim_color: Color = Color(0.8, 0.9, 1.0, 0.9)
 ## Fits the ornate circular frame of the cropped switch icon.
-@export var radius_factor: float = 0.48
+@export var radius_factor: float = 0.58
 
 
 func _ready() -> void:

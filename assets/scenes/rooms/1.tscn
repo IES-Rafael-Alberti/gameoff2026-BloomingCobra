@@ -123,6 +123,3 @@ position = Vector2(-20, 176)
 
 [node name="PickupHeal2" parent="." unique_id=1766567702 instance=ExtResource("9_r1pe7")]
 position = Vector2(171, 255)
-
-[node name="PickupHeal3" parent="." unique_id=2048253629 instance=ExtResource("9_r1pe7")]
-position = Vector2(171, 255)
