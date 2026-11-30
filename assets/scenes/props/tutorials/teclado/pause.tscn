@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bdl85ka7h2tga"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_076ly"]
+[ext_resource type="Texture2D" uid="uid://c6xmmf4yq17ip" path="res://assets/scenary/tutorial/tutorial teclado.png" id="2_pbdhk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbc3"]
+atlas = ExtResource("2_pbdhk")
+region = Rect2(52, 357, 65, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ym1q"]
+size = Vector2(40, 62)
+
+[node name="pause" type="StaticBody2D" unique_id=1626073241]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_076ly")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=821052069]
+texture = SubResource("AtlasTexture_ujbc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=330836117]
+shape = SubResource("RectangleShape2D_3ym1q")

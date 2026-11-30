@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="14_6bf1k"]
 [ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="15_av1me"]
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="16_kmkgb"]
+[ext_resource type="PackedScene" uid="uid://bfofqp87cloeb" path="res://assets/scenes/props/tutorials/teclado/shift.tscn" id="17_rhknw"]
+[ext_resource type="PackedScene" uid="uid://c5g30ch26rdi1" path="res://assets/scenes/props/tutorials/mando/shift_mando.tscn" id="18_sdlu3"]
 [ext_resource type="PackedScene" uid="uid://c48puy22334gp" path="res://assets/scenes/props/vigilia/static/decorative/flore.tscn" id="21_f33nu"]
 [ext_resource type="PackedScene" uid="uid://cagsksu4ei6np" path="res://assets/scenes/props/vigilia/static/decorative/flore_2.tscn" id="22_dqkc5"]
 [ext_resource type="PackedScene" uid="uid://bc44eoyiwuoun" path="res://assets/scenes/props/vigilia/static/decorative/flore_3.tscn" id="23_od7uq"]
@@ -32,6 +34,8 @@
 [ext_resource type="PackedScene" uid="uid://dsvc8rjqmcsql" path="res://assets/scenes/props/vigilia/static/decorative/stars_small_light.tscn" id="28_l8ems"]
 [ext_resource type="PackedScene" uid="uid://lh63jbqxpb5l" path="res://assets/scenes/props/vigilia/static/decorative/nubes_1.tscn" id="29_gytfj"]
 [ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="30_8bnnt"]
+[ext_resource type="PackedScene" uid="uid://do576awdho832" path="res://assets/scenes/props/tutorials/teclado/yourlife.tscn" id="33_alhyr"]
+[ext_resource type="PackedScene" uid="uid://c7jam4ekxcxlw" path="res://assets/scenes/props/tutorials/mando/yourlife_mando.tscn" id="34_l8ems"]
 
 [node name="13" type="Node2D" unique_id=65810185]
 script = ExtResource("1_xbpoo")
@@ -43,7 +47,6 @@ map_shape = 3
 script = ExtResource("1_yrbbf")
 
 [node name="Pesadilla" type="Node2D" parent="Switchable" unique_id=1822458388]
-visible = false
 position = Vector2(-8, 0)
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Pesadilla" unique_id=2045536225]
@@ -177,6 +180,17 @@ position = Vector2(-138.99998, -166.99998)
 
 [node name="canroja2" parent="Switchable/Pesadilla" unique_id=47274303 instance=ExtResource("16_kmkgb")]
 position = Vector2(149.99995, -139)
+
+[node name="tutorial teclado" type="Node2D" parent="Switchable/Pesadilla" unique_id=36940092]
+
+[node name="shift" parent="Switchable/Pesadilla/tutorial teclado" unique_id=486475601 instance=ExtResource("17_rhknw")]
+position = Vector2(90, -294)
+
+[node name="tutorial mando" type="Node2D" parent="Switchable/Pesadilla" unique_id=875819757]
+visible = false
+
+[node name="shift mando" parent="Switchable/Pesadilla/tutorial mando" unique_id=1651528646 instance=ExtResource("18_sdlu3")]
+position = Vector2(95, -240)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=2001537024]
 
@@ -533,7 +547,7 @@ position = Vector2(-285.99997, -88.99999)
 position = Vector2(-6, -114)
 
 [node name="estrella oscura2" parent="Switchable/Sueño/static props" unique_id=1451046592 instance=ExtResource("27_alhyr")]
-position = Vector2(95, -230)
+position = Vector2(100, -226)
 
 [node name="estrella oscura3" parent="Switchable/Sueño/static props" unique_id=1816323931 instance=ExtResource("27_alhyr")]
 position = Vector2(-11, -385)
@@ -597,6 +611,17 @@ position = Vector2(-75, -292)
 
 [node name="nubes4" parent="Switchable/Sueño/static props" unique_id=1637556170 instance=ExtResource("30_8bnnt")]
 position = Vector2(137, -127)
+
+[node name="tutorial teclado" type="Node2D" parent="Switchable/Sueño" unique_id=919723240]
+
+[node name="yourlife" parent="Switchable/Sueño/tutorial teclado" unique_id=2084057775 instance=ExtResource("33_alhyr")]
+position = Vector2(83, -294)
+
+[node name="tutorial mando" type="Node2D" parent="Switchable/Sueño" unique_id=1872962759]
+visible = false
+
+[node name="yourlife mando" parent="Switchable/Sueño/tutorial mando" unique_id=638264822 instance=ExtResource("34_l8ems")]
+position = Vector2(104.00001, -240)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=472838290]
 position = Vector2(30, -175)

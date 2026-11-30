@@ -12,6 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://lh63jbqxpb5l" path="res://assets/scenes/props/vigilia/static/decorative/nubes_1.tscn" id="7_me0tw"]
 [ext_resource type="Texture2D" uid="uid://bvda4wo4oerd1" path="res://assets/scenary/portón.png" id="7_porton"]
 [ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="8_13373"]
+[ext_resource type="PackedScene" uid="uid://ciocqfwuj2xft" path="res://assets/scenes/props/tutorials/teclado/arrack.tscn" id="11_13373"]
+[ext_resource type="PackedScene" uid="uid://d0idgad1t2ifw" path="res://assets/scenes/props/tutorials/teclado/move.tscn" id="11_emamm"]
+[ext_resource type="PackedScene" uid="uid://bdl85ka7h2tga" path="res://assets/scenes/props/tutorials/teclado/pause.tscn" id="13_gthfu"]
+[ext_resource type="PackedScene" uid="uid://bc61onaws8n3m" path="res://assets/scenes/props/tutorials/teclado/zoomout.tscn" id="14_gd2sl"]
+[ext_resource type="PackedScene" uid="uid://760bagndcibj" path="res://assets/scenes/props/tutorials/teclado/map.tscn" id="15_y6b3f"]
+[ext_resource type="PackedScene" uid="uid://dpf3c1hbx45s5" path="res://assets/scenes/props/tutorials/mando/izq_mando.tscn" id="16_gd2sl"]
+[ext_resource type="PackedScene" uid="uid://d1vnggfy2wmxc" path="res://assets/scenes/props/tutorials/mando/dre_mando.tscn" id="17_y6b3f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_75ji7"]
 texture = ExtResource("5_n43g8")
@@ -232,7 +239,7 @@ position = Vector2(12.999998, 29)
 position = Vector2(47.999992, 39)
 
 [node name="flore_26" parent="SafeRoom/flores" unique_id=1935761390 instance=ExtResource("3_nma1w")]
-position = Vector2(54, 23)
+position = Vector2(50, 27)
 
 [node name="flore_27" parent="SafeRoom/flores" unique_id=653876040 instance=ExtResource("3_nma1w")]
 position = Vector2(82, 9.000001)
@@ -844,7 +851,7 @@ position = Vector2(-15.000001, 60)
 position = Vector2(38.999996, 51)
 
 [node name="flore78" parent="SafeRoom/flores" unique_id=2110318147 instance=ExtResource("5_me0tw")]
-position = Vector2(69, 23.000002)
+position = Vector2(67, 32)
 
 [node name="flore79" parent="SafeRoom/flores" unique_id=1865369077 instance=ExtResource("5_me0tw")]
 position = Vector2(91, -1.9999981)
@@ -889,10 +896,10 @@ position = Vector2(72.999985, 98.00001)
 position = Vector2(139, 98)
 
 [node name="flore93" parent="SafeRoom/flores" unique_id=2139763275 instance=ExtResource("5_me0tw")]
-position = Vector2(124, 49.000004)
+position = Vector2(128, 52)
 
 [node name="flore94" parent="SafeRoom/flores" unique_id=1520464762 instance=ExtResource("5_me0tw")]
-position = Vector2(140, -13.999996)
+position = Vector2(146, -14)
 
 [node name="flore95" parent="SafeRoom/flores" unique_id=187643626 instance=ExtResource("5_me0tw")]
 position = Vector2(121, -116.999985)
@@ -985,7 +992,7 @@ position = Vector2(-62.999992, -45.000004)
 position = Vector2(-92, 0.9999962)
 
 [node name="flore_176" parent="SafeRoom/flores" unique_id=1125457730 instance=ExtResource("3_nma1w")]
-position = Vector2(-119, -39.999996)
+position = Vector2(-138, -71)
 
 [node name="flore_177" parent="SafeRoom/flores" unique_id=540021924 instance=ExtResource("3_nma1w")]
 position = Vector2(-98, -89)
@@ -1132,7 +1139,7 @@ position = Vector2(249, -252.00002)
 position = Vector2(168.00002, -206.00002)
 
 [node name="nube5" parent="SafeRoom/static props" unique_id=68506926 instance=ExtResource("7_me0tw")]
-position = Vector2(231.00002, -84)
+position = Vector2(251, -13)
 
 [node name="nube6" parent="SafeRoom/static props" unique_id=1645152144 instance=ExtResource("7_me0tw")]
 position = Vector2(-75.999985, -35)
@@ -1144,7 +1151,7 @@ position = Vector2(18, -66)
 position = Vector2(198, -6)
 
 [node name="nubes3" parent="SafeRoom/static props" unique_id=2009604089 instance=ExtResource("8_13373")]
-position = Vector2(221.00002, -172)
+position = Vector2(230, -173)
 
 [node name="nubes4" parent="SafeRoom/static props" unique_id=779584039 instance=ExtResource("8_13373")]
 position = Vector2(139, -243)
@@ -1177,6 +1184,34 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SafeRoom/FinalGate/ApproachArea" unique_id=385426806]
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_gate_approach")
+
+[node name="tutorial teclado" type="Node2D" parent="SafeRoom" unique_id=418873329]
+position = Vector2(-23, 32)
+
+[node name="move" parent="SafeRoom/tutorial teclado" unique_id=1559815434 instance=ExtResource("11_emamm")]
+position = Vector2(-76, -82)
+
+[node name="attack" parent="SafeRoom/tutorial teclado" unique_id=489312584 instance=ExtResource("11_13373")]
+position = Vector2(162, -48.000004)
+
+[node name="pause" parent="SafeRoom/tutorial teclado" unique_id=1626073241 instance=ExtResource("13_gthfu")]
+position = Vector2(-87, -42)
+
+[node name="zoomout" parent="SafeRoom/tutorial teclado" unique_id=1469380618 instance=ExtResource("14_gd2sl")]
+position = Vector2(-61.000004, -38)
+
+[node name="map" parent="SafeRoom/tutorial teclado" unique_id=1590248733 instance=ExtResource("15_y6b3f")]
+position = Vector2(-75, -5)
+
+[node name="tutorial mando" type="Node2D" parent="SafeRoom" unique_id=502379176]
+visible = false
+position = Vector2(-23, 21)
+
+[node name="izq mando" parent="SafeRoom/tutorial mando" unique_id=837089622 instance=ExtResource("16_gd2sl")]
+position = Vector2(-73, 9)
+
+[node name="dre mando" parent="SafeRoom/tutorial mando" unique_id=523988116 instance=ExtResource("17_y6b3f")]
+position = Vector2(147, 14)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1872382948]
 

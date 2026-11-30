@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d1vnggfy2wmxc"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_n3x32"]
+[ext_resource type="Texture2D" uid="uid://cdkpe3ncm0rkc" path="res://assets/scenary/tutorial/TUTORIAL MANDO.png" id="2_0yxu4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbc3"]
+atlas = ExtResource("2_0yxu4")
+region = Rect2(420, 9, 370, 291)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvyf8"]
+radius = 117.72001
+
+[node name="dre mando" type="StaticBody2D" unique_id=523988116]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_n3x32")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1967464435]
+texture = SubResource("AtlasTexture_ujbc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954250762]
+position = Vector2(-22, 11)
+shape = SubResource("CircleShape2D_rvyf8")
