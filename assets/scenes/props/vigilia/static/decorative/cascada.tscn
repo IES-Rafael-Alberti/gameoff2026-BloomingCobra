@@ -11,7 +11,7 @@ region = Rect2(3, 520, 126, 489)
 size = Vector2(103, 464)
 
 [node name="cascada" type="StaticBody2D" unique_id=386451440]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.4, 0.4)
 script = ExtResource("1_i33u0")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
 
