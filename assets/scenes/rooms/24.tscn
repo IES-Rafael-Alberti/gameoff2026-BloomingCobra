@@ -13,6 +13,7 @@ size = Vector2(266, 20)
 [node name="24" type="Node2D" unique_id=1556955998 node_paths=PackedStringArray("respawn_point")]
 script = ExtResource("1_cmo6r")
 respawn_point = NodePath("SpawnPoint")
+void_coyote_time = 0.3
 room_id = &"24"
 map_cell = Vector2i(4, 4)
 map_shape = 2
