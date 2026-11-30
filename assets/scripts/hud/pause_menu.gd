@@ -22,6 +22,7 @@ var _dim: ColorRect
 var _menu_column: VBoxContainer
 var _menu_items: Array[Label] = []
 var _options: Control
+var _leave_confirm: Control
 var _nav := MenuNavGate.new()
 
 
@@ -41,7 +42,7 @@ func is_open() -> bool:
 func _process(delta: float) -> void:
 	if not _open:
 		return
-	if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+	if _is_options_open() or _is_leave_confirm_open():
 		return
 	_nav.update(delta)
 	var step := _nav.poll_step()
@@ -50,8 +51,14 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _is_leave_confirm_open():
+		# The warning owns all input; E / Start must not close the pause menu.
+		if _leave_confirm.has_method("handle_input") and bool(_leave_confirm.call("handle_input", event)):
+			_mark_input_handled()
+		return
+
 	if event.is_action_pressed("toggle_pause") and not event.is_echo():
-		if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+		if _is_options_open():
 			# While options are open, E / Start do nothing (Back only).
 			_mark_input_handled()
 			return
@@ -62,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _open:
 		return
 
-	if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+	if _is_options_open():
 		if _options.has_method("handle_input") and bool(_options.call("handle_input", event)):
 			_mark_input_handled()
 		return
@@ -119,7 +126,7 @@ func _build_ui() -> void:
 			_on_item_gui_input(index, event)
 		)
 		label.mouse_entered.connect(func() -> void:
-			if _open and (_options == null or not bool(_options.call("is_open"))):
+			if _open and not _is_options_open() and not _is_leave_confirm_open():
 				_selected_index = index
 				_update_selection_visuals()
 		)
@@ -133,6 +140,16 @@ func _build_ui() -> void:
 	_root.add_child(_options)
 	if _options.has_signal("closed"):
 		_options.closed.connect(_on_options_closed)
+
+	var leave_script := load("res://assets/scripts/hud/leave_confirm_overlay.gd") as Script
+	_leave_confirm = Control.new()
+	_leave_confirm.set_script(leave_script)
+	_leave_confirm.name = "LeaveConfirmOverlay"
+	_root.add_child(_leave_confirm)
+	if _leave_confirm.has_signal("confirmed"):
+		_leave_confirm.confirmed.connect(_on_leave_confirmed)
+	if _leave_confirm.has_signal("closed"):
+		_leave_confirm.closed.connect(_on_leave_confirm_closed)
 
 	_root.resized.connect(_fit_menu)
 	call_deferred("_fit_menu")
@@ -162,14 +179,16 @@ func _set_open(open: bool) -> void:
 	if open:
 		_close_map_if_open()
 		_selected_index = 0
-		if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+		if _is_options_open():
 			_options.call("close")
 		_update_selection_visuals()
 		_fit_menu()
 		get_tree().paused = true
 	else:
-		if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+		if _is_options_open():
 			_options.call("close")
+		if _is_leave_confirm_open():
+			_leave_confirm.call("close")
 		get_tree().paused = false
 
 
@@ -201,7 +220,7 @@ func _activate_selection() -> void:
 		2:
 			_open_options()
 		3:
-			_go_main_menu()
+			_open_leave_confirm()
 
 
 func _open_options() -> void:
@@ -211,6 +230,30 @@ func _open_options() -> void:
 
 
 func _on_options_closed() -> void:
+	_update_selection_visuals()
+
+
+func _is_options_open() -> bool:
+	return _options != null and _options.has_method("is_open") and bool(_options.call("is_open"))
+
+
+func _is_leave_confirm_open() -> bool:
+	return _leave_confirm != null and _leave_confirm.has_method("is_open") and bool(_leave_confirm.call("is_open"))
+
+
+func _open_leave_confirm() -> void:
+	if _leave_confirm != null and _leave_confirm.has_method("open"):
+		_leave_confirm.call("open")
+	_update_selection_visuals()
+
+
+func _on_leave_confirmed() -> void:
+	# The base overlay emits `confirmed` without closing itself.
+	_leave_confirm.call("close")
+	_go_main_menu()
+
+
+func _on_leave_confirm_closed() -> void:
 	_update_selection_visuals()
 
 
@@ -242,7 +285,7 @@ func _go_main_menu() -> void:
 func _on_item_gui_input(index: int, event: InputEvent) -> void:
 	if not _open:
 		return
-	if _options != null and _options.has_method("is_open") and bool(_options.call("is_open")):
+	if _is_options_open() or _is_leave_confirm_open():
 		return
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
@@ -254,11 +297,11 @@ func _on_item_gui_input(index: int, event: InputEvent) -> void:
 
 
 func _update_selection_visuals() -> void:
-	var options_open := _options != null and _options.has_method("is_open") and bool(_options.call("is_open"))
+	var overlay_open := _is_options_open() or _is_leave_confirm_open()
 	for i in _menu_items.size():
-		var selected := (not options_open) and i == _selected_index
+		var selected := (not overlay_open) and i == _selected_index
 		var color := menu_color if selected else Color(menu_color, 0.45)
 		_menu_items[i].add_theme_color_override("font_color", color)
-		_menu_items[i].visible = not options_open
+		_menu_items[i].visible = not overlay_open
 	if _menu_column != null:
-		_menu_column.visible = not options_open
+		_menu_column.visible = not overlay_open
