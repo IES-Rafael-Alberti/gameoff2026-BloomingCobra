@@ -5,6 +5,7 @@ extends Control
 const INTRO_SCENE := "res://assets/scenes/HUD/intro.tscn"
 const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
+const MenuInput := preload("res://assets/scripts/hud/menu_input.gd")
 
 const INTRO_SLIDE_SECONDS := 2.8
 const UI_FADE_SECONDS := 0.85
@@ -93,7 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_mark_input_handled()
 		return
 
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
+	if MenuInput.is_confirm(event):
 		_mark_input_handled()
 		_activate_selection()
 		return

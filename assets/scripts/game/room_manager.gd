@@ -42,6 +42,8 @@ func go_to(scene_path: String, entry_door_id: StringName = &"") -> void:
 		push_warning("RoomManager.go_to: empty scene path")
 		return
 	_transitioning = true
+	# Never carry the parkour void-fall freeze into the next room.
+	_release_player_void_fall(_get_player())
 	await _fade_out()
 
 	_player = _get_player()
@@ -137,6 +139,18 @@ func _place_player(room: Room, entry_door_id: StringName) -> void:
 	if _player is CharacterBody2D:
 		(_player as CharacterBody2D).velocity = Vector2.ZERO
 	_player.global_position = target
+	# Safety net: if a void fall leaked through a room change, restore controls.
+	_release_player_void_fall(_player)
+
+
+## Clears a stale void-fall state (frozen + invisible player) on arrival.
+func _release_player_void_fall(player: Node2D) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	if not player.has_method("is_void_falling") or not bool(player.call("is_void_falling")):
+		return
+	if player.has_method("finish_void_fall"):
+		player.call("finish_void_fall")
 
 
 func _play_dream_arrival_fx() -> void:

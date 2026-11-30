@@ -6,6 +6,7 @@ signal closed
 
 const FONT_PATH := "res://assets/fonts/Poppins-SemiBold.ttf"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
+const MenuInput := preload("res://assets/scripts/hud/menu_input.gd")
 ## Special row: restores the bindings declared in project.godot.
 const RESET_ACTION := &"__reset_defaults__"
 
@@ -113,11 +114,11 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 
-	if event.is_action_pressed("ui_cancel") and event is InputEventJoypadButton:
+	if MenuInput.is_cancel(event):
 		close()
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
+	if MenuInput.is_confirm(event):
 		_activate_selection()
 		get_viewport().set_input_as_handled()
 
@@ -170,7 +171,7 @@ func _try_capture(event: InputEvent) -> bool:
 		_refresh_values()
 		return true
 
-	if event.is_action_pressed("ui_cancel") and event is InputEventJoypadButton:
+	if MenuInput.is_cancel(event):
 		_listening = false
 		_refresh_values()
 		_update_visuals()

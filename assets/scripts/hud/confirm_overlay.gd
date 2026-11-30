@@ -10,6 +10,7 @@ signal confirmed
 const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
 const SELECTOR_PATH := "res://assets/sprittesheets/HUD/definitivo/Seleccionador.png"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
+const MenuInput := preload("res://assets/scripts/hud/menu_input.gd")
 
 @export var prompt_text: String = "Are you sure you want me to wake up?"
 @export var options: PackedStringArray = PackedStringArray(["YES", "NO"])
@@ -131,12 +132,12 @@ func handle_input(event: InputEvent) -> bool:
 	if not _open:
 		return false
 
-	# Esc stays unbound for web; gamepad B (ui_cancel) acts as NO / close.
-	if event.is_action_pressed("ui_cancel") and event is InputEventJoypadButton:
+	# Esc stays unbound for web; gamepad B (right face button) acts as NO / close.
+	if MenuInput.is_cancel(event):
 		close()
 		return true
 
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
+	if MenuInput.is_confirm(event):
 		_activate()
 		return true
 
