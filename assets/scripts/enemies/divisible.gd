@@ -9,6 +9,12 @@ extends Node2D
 @export var split_count: int = 2
 @export var spawn_separation: float = 14.0
 @export var play_divide_animation: bool = true
+## Seconds from starting the divide animation to spawning the halves.
+## 0 = use the divide animation length instead.
+@export_range(0.0, 1.0, 0.01) var divide_delay: float = 0.08
+## Newly spawned halves cannot hurt the player for this long (avoids unfair
+## contact damage when they appear on top of the player).
+@export_range(0.0, 1.0, 0.01) var spawn_damage_grace: float = 0.3
 
 var _enemy: CharacterBody2D
 var _damageable: Node
@@ -91,19 +97,18 @@ func _freeze_host() -> void:
 
 
 func _play_divide() -> void:
+	var duration := divide_delay
 	var sprite := _enemy.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
-	if sprite == null or sprite.sprite_frames == null:
-		return
-	if not sprite.sprite_frames.has_animation("divide"):
-		return
-
-	sprite.sprite_frames.set_animation_loop("divide", false)
-	sprite.play("divide")
-	var frames := sprite.sprite_frames.get_frame_count("divide")
-	var speed := sprite.sprite_frames.get_animation_speed("divide") * maxf(sprite.speed_scale, 0.01)
-	if frames <= 0 or speed <= 0.0:
-		return
-	await get_tree().create_timer(float(frames) / speed).timeout
+	if sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation("divide"):
+		sprite.sprite_frames.set_animation_loop("divide", false)
+		sprite.play("divide")
+		if duration <= 0.0:
+			var frames := sprite.sprite_frames.get_frame_count("divide")
+			var speed := sprite.sprite_frames.get_animation_speed("divide") * maxf(sprite.speed_scale, 0.01)
+			if frames > 0 and speed > 0.0:
+				duration = float(frames) / speed
+	if duration > 0.0:
+		await get_tree().create_timer(duration).timeout
 
 
 func _spawn_halves() -> void:
@@ -121,6 +126,8 @@ func _spawn_halves() -> void:
 		if half is Node2D:
 			(half as Node2D).global_position = origin + _offset_for_index(i)
 		_apply_mode(half, mode)
+		if half.has_method("grant_contact_grace"):
+			half.call("grant_contact_grace", spawn_damage_grace)
 		if room != null and room.has_method("register_enemy"):
 			room.call("register_enemy", half)
 

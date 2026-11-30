@@ -360,6 +360,12 @@ func clear_hurt_lock() -> void:
 	_knockback = Vector2.ZERO
 
 
+## Brief spawn protection: suppresses contact damage (not incoming damage) so
+## split halves appearing on top of the player cannot land an unavoidable hit.
+func grant_contact_grace(seconds: float) -> void:
+	_contact_cd = maxf(_contact_cd, seconds)
+
+
 func _trigger_hurt_anim() -> void:
 	if animated_sprite == null or animated_sprite.sprite_frames == null:
 		return
