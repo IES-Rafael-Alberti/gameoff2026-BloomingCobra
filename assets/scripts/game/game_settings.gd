@@ -62,6 +62,7 @@ const REMAPPABLE_ACTIONS: Array[Dictionary] = [
 	{&"action": &"switch", &"label": "Switch"},
 	{&"action": &"toggle_pause", &"label": "Pause"},
 	{&"action": &"toggle_map", &"label": "Map"},
+	{&"action": &"camera_overview", &"label": "Room Overview"},
 ]
 
 ## Linear volume 0.0–1.0 applied to the Master bus.
