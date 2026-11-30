@@ -88,8 +88,29 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="Void" unique_id=971885476]
-polygon = PackedVector2Array(0, 456, 0, 392, 112, 392, 112, 352, -120, 352, -120, 232, -80, 232, -80, 200, -40, 200, -40, 120, -120, 120, -120, 88, -192, 88, -192, -112, -120, -112, -120, -64, -112, -64, -112, -192, 0, -192, 0, -32, 0, -32, 0, -152, 112, -152, 112, -112, 192, -112, 192, 88, 120, 88, 120, 160, 160, 160, 160, 232, 208, 232, 264, 96, 240, -232, -296, -208, -424, 192, -288, 424)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Void" unique_id=474559465]
+polygon = PackedVector2Array(-157, 48, -160, -78, -151, -78, -151, -35, -82, -33, -82, -155, -34, -153, -36, 4, 31, 5, 33, -116, 82, -116, 82, -75, 158, -76, 158, 50, 77, 50, 82, 162, -8, 163, -7, 89, -85, 89, -84, 49, -158, 50)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Void" unique_id=336736064]
+polygon = PackedVector2Array(36, 441, 33, 418, 147, 423, 146, 317, -86, 322, -86, 271, -45, 270, -45, 233, -6, 232, -7, 192, 120, 194, 121, 267, 194, 273, 202, 471, 40, 452)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Void" unique_id=1882614097]
+polygon = PackedVector2Array(3, 424, 3, 396, 118, 397, 119, 346, -114, 349, -114, 240, -75, 242, -77, 203, -35, 203, -37, 117, -115, 117, -113, 79, -192, 80, -192, -107, -124, -106, -123, -64, -112, -64, -114, -185, -8, -182, -6, -27, 3, -27, 3, -147, 105, -146, 109, -106, 185, -105, 187, 80, 108, 77, 111, 163, 238, 163, 200, -215, -218, -238, -330, 323, -296, 509)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Void" unique_id=703705827]
+polygon = PackedVector2Array(148, 240, 146, 163, 243, 163, 238, 206, 198, 219, 184, 242, 148, 244)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Void" unique_id=1831668091]
+polygon = PackedVector2Array(181, 238, 188, 240, 193, 222, 216, 198, 280, 197, 284, 214, 285, 236, 259, 236, 257, 240, 193, 238, 187, 240)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Void" unique_id=706422801]
+polygon = PackedVector2Array(196, 299, 194, 272, 275, 272, 272, 291)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Void" unique_id=509752159]
+polygon = PackedVector2Array(-30, 473, -27, 432, 3, 423, -2, 466, 36, 463, 34, 426, 52, 466, 59, 487, -55, 488)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Void" unique_id=1675583942]
+polygon = PackedVector2Array(233, 223, 229, 277, 280, 275, 273, 234)
 
 [node name="Respawn" type="Marker2D" parent="." unique_id=1193166463]
 position = Vector2(16, 408)
@@ -101,7 +122,4 @@ position = Vector2(-62, -170)
 position = Vector2(-20, 176)
 
 [node name="PickupHeal2" parent="." unique_id=1766567702 instance=ExtResource("9_r1pe7")]
-position = Vector2(171, 255)
-
-[node name="PickupHeal3" parent="." unique_id=2048253629 instance=ExtResource("9_r1pe7")]
 position = Vector2(171, 255)

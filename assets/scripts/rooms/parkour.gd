@@ -13,6 +13,8 @@ extends Room
 @export var keep_exit_closed: bool = true
 ## Grace time over a hole before the fall commits (lets the player step back).
 @export var void_coyote_time: float = 0.2
+## Rate at which pending coyote time drains while outside the void (0.25 = 4x slower than it builds).
+@export var void_coyote_recovery: float = 0.25
 ## Shrink / fall beat before teleporting back to the respawn marker.
 @export var void_fall_duration: float = 0.7
 
@@ -91,23 +93,13 @@ func _setup_void_area() -> void:
 	void_area.monitoring = true
 	void_area.monitorable = false
 
-	if not _void_connected:
-		# Coyote is driven from _physics_process; exiting the hole resets the grace timer.
-		void_area.body_exited.connect(_on_void_body_exited)
-		_void_connected = true
-
-
-func _on_void_body_exited(body: Node) -> void:
-	if body == null or not body.is_in_group("player"):
-		return
-	if not _void_falling:
-		_void_overlap_time = 0.0
-
 
 func _process_void_coyote(delta: float) -> void:
 	var player := _get_player_in_void()
 	if player == null:
-		_void_overlap_time = 0.0
+		# No instant reset: on tightly packed holes that would let the player
+		# launder coyote time by stepping from one strip to the next.
+		_void_overlap_time = maxf(_void_overlap_time - void_coyote_recovery * delta, 0.0)
 		return
 	if player.has_method("is_void_falling") and bool(player.call("is_void_falling")):
 		return
