@@ -60,13 +60,7 @@ func _is_void_exit(player: Node2D) -> bool:
 		return true
 	if player.has_method("is_void_falling") and bool(player.call("is_void_falling")):
 		return true
-	if void_area == null:
-		void_area = get_node_or_null("Void") as Area2D
-	if void_area == null:
-		return false
-	if void_area.overlaps_body(player):
-		return true
-	return false
+	return _player_center_in_void(player)
 
 
 func on_button_unlock() -> void:
@@ -125,12 +119,52 @@ func _process_void_coyote(delta: float) -> void:
 
 
 func _get_player_in_void() -> Node2D:
-	if void_area == null or not void_area.monitoring:
-		return null
-	for body in void_area.get_overlapping_bodies():
-		if body != null and body.is_in_group("player"):
-			return body as Node2D
+	for player in get_tree().get_nodes_in_group("player"):
+		if player is Node2D and _player_center_in_void(player as Node2D):
+			return player as Node2D
 	return null
+
+
+## Void is checked at the player's collision center, not by body overlap. The
+## old overlap test triggered as soon as a corner of the hitbox touched a void
+## polygon, which made the narrow parkour lanes feel unfair. Center testing
+## effectively widens every lane by half the player's body.
+func _player_center_in_void(player: Node2D) -> bool:
+	if player == null:
+		return false
+	if void_area == null:
+		void_area = get_node_or_null("Void") as Area2D
+	if void_area == null:
+		return false
+	var shape := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var point := shape.global_position if shape != null else player.global_position
+	for child in void_area.get_children():
+		if child is CollisionPolygon2D:
+			var poly_col := child as CollisionPolygon2D
+			if poly_col.disabled:
+				continue
+			var poly := poly_col.polygon
+			if poly.size() >= 3 and Geometry2D.is_point_in_polygon(poly_col.to_local(point), poly):
+				return true
+		elif child is CollisionShape2D:
+			var col := child as CollisionShape2D
+			if col.disabled:
+				continue
+			if _shape_contains_point(col, point):
+				return true
+	return false
+
+
+func _shape_contains_point(col: CollisionShape2D, point: Vector2) -> bool:
+	var shape := col.shape
+	if shape == null:
+		return false
+	var local := col.to_local(point)
+	if shape is RectangleShape2D:
+		return (shape as RectangleShape2D).get_rect().has_point(local)
+	if shape is CircleShape2D:
+		return local.length() <= (shape as CircleShape2D).radius
+	return false
 
 
 func _begin_void_fall(player: Node2D) -> void:
