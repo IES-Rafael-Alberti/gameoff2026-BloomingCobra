@@ -4,7 +4,8 @@ extends Control
 
 signal closed
 
-const FONT_PATH := "res://assets/fonts/Poppins-SemiBold.ttf"
+const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
+const SELECTOR_PATH := "res://assets/sprittesheets/HUD/definitivo/Seleccionador.png"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
 const ControlsOverlay := preload("res://assets/scripts/hud/controls_overlay.gd")
 const OPTIONS_ROWS: PackedStringArray = ["Volume", "Display", "Camera", "Controls", "Back"]
@@ -12,18 +13,24 @@ const VOLUME_STEP := 0.05
 
 @export var font_size: int = 28
 @export var text_color: Color = Color(0.96, 0.92, 0.86, 1.0)
-@export var dim_color: Color = Color(0.05, 0.04, 0.06, 0.55)
-@export var panel_color: Color = Color(0.10, 0.08, 0.12, 0.94)
+## Same paper-note palette as confirm_overlay.gd.
+@export var dim_color: Color = Color(0.04, 0.03, 0.05, 0.55)
+@export var panel_color: Color = Color(0.12, 0.10, 0.14, 1.0)
+@export var border_color: Color = Color(0.55, 0.48, 0.40, 0.85)
+@export var shadow_color: Color = Color(0.02, 0.01, 0.03, 0.55)
 
 var _open: bool = false
 var _index: int = 0
 var _menu_font: Font
 var _dim: ColorRect
+var _shadow: ColorRect
 var _panel: PanelContainer
 var _root: VBoxContainer
 var _title: Label
 var _row_labels: Array[Label] = []
 var _value_labels: Array[Label] = []
+var _row_selectors_left: Array[TextureRect] = []
+var _row_selectors_right: Array[TextureRect] = []
 var _volume_slider: HSlider
 var _desc_label: Label
 var _built: bool = false
@@ -55,6 +62,10 @@ func open() -> void:
 	_index = 0
 	visible = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	modulate.a = 0.0
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 1.0, 0.45)
 	_nav.reset()
 	_refresh_values()
 	_update_visuals()
@@ -69,6 +80,7 @@ func close() -> void:
 	_open = false
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modulate.a = 1.0
 	_nav.reset()
 	closed.emit()
 
@@ -133,17 +145,23 @@ func _build_ui() -> void:
 	_dim.gui_input.connect(_on_dim_gui_input)
 	add_child(_dim)
 
+	_shadow = ColorRect.new()
+	_shadow.name = "Shadow"
+	_shadow.color = shadow_color
+	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shadow)
+
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = panel_color
-	panel_style.border_color = Color(text_color, 0.35)
-	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(10)
-	panel_style.content_margin_left = 28.0
-	panel_style.content_margin_right = 28.0
-	panel_style.content_margin_top = 20.0
-	panel_style.content_margin_bottom = 20.0
+	panel_style.border_color = border_color
+	panel_style.set_border_width_all(3)
+	panel_style.set_corner_radius_all(2)
+	panel_style.content_margin_left = 40.0
+	panel_style.content_margin_right = 40.0
+	panel_style.content_margin_top = 32.0
+	panel_style.content_margin_bottom = 32.0
 	_panel.add_theme_stylebox_override("panel", panel_style)
 	add_child(_panel)
 
@@ -160,6 +178,9 @@ func _build_ui() -> void:
 
 	_row_labels.clear()
 	_value_labels.clear()
+	_row_selectors_left.clear()
+	_row_selectors_right.clear()
+	var selector_tex := load(SELECTOR_PATH) as Texture2D
 
 	for i in OPTIONS_ROWS.size():
 		var row_name := OPTIONS_ROWS[i]
@@ -176,6 +197,10 @@ func _build_ui() -> void:
 				_update_visuals()
 		)
 		_root.add_child(row)
+
+		var selector_left := _make_selector(selector_tex, false)
+		row.add_child(selector_left)
+		_row_selectors_left.append(selector_left)
 
 		var name_label := Label.new()
 		name_label.text = row_name
@@ -218,6 +243,10 @@ func _build_ui() -> void:
 			row.add_child(spacer)
 			_value_labels.append(null)
 
+		var selector_right := _make_selector(selector_tex, true)
+		row.add_child(selector_right)
+		_row_selectors_right.append(selector_right)
+
 	_desc_label = Label.new()
 	_desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -231,6 +260,20 @@ func _build_ui() -> void:
 	add_child(_controls)
 	if _controls.has_signal("closed"):
 		_controls.closed.connect(_on_controls_closed)
+
+
+func _make_selector(tex: Texture2D, flip: bool) -> TextureRect:
+	var selector := TextureRect.new()
+	selector.texture = tex
+	selector.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	selector.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	selector.custom_minimum_size = Vector2(28.0, 28.0)
+	selector.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	selector.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selector.flip_h = flip
+	selector.visible = false
+	selector.modulate = Color(1, 1, 1, 0) # Keeps row width stable while hidden.
+	return selector
 
 
 func _apply_font(label: Label, point_size: int) -> void:
@@ -272,6 +315,9 @@ func _fit_panel() -> void:
 	var panel_h := minf(natural.y, available_h)
 	_panel.size = Vector2(panel_w, panel_h)
 	_panel.position = Vector2((view.x - panel_w) * 0.5, (view.y - panel_h) * 0.5)
+	if _shadow != null:
+		_shadow.size = _panel.size
+		_shadow.position = _panel.position + Vector2(8.0, 10.0)
 
 
 func _on_dim_gui_input(event: InputEvent) -> void:
@@ -396,6 +442,8 @@ func _update_visuals() -> void:
 	var controls_open := _is_controls_open()
 	if _panel != null:
 		_panel.visible = not controls_open
+	if _shadow != null:
+		_shadow.visible = not controls_open
 	if _dim != null:
 		_dim.visible = not controls_open
 	for i in _row_labels.size():
@@ -404,4 +452,11 @@ func _update_visuals() -> void:
 		_row_labels[i].add_theme_color_override("font_color", color)
 		if i < _value_labels.size() and _value_labels[i] != null:
 			_value_labels[i].add_theme_color_override("font_color", color)
+		var sel_mod := Color.WHITE if selected else Color(1, 1, 1, 0)
+		if i < _row_selectors_left.size():
+			_row_selectors_left[i].modulate = sel_mod
+			_row_selectors_left[i].visible = true
+		if i < _row_selectors_right.size():
+			_row_selectors_right[i].modulate = sel_mod
+			_row_selectors_right[i].visible = true
 	_update_description()
