@@ -1,7 +1,7 @@
 class_name Boss
 extends Node2D
 
-## Orchestrates the three-part boss: phases, attack patterns, button, cat spawns.
+## Orchestrates the three-part boss: phases, attacks, centre-wave lesson, button, cats.
 
 signal weakpoint_broken(phase: int)
 signal defeated
@@ -17,6 +17,14 @@ enum State { IDLE, FIGHTING, WEAKPOINT_EXPOSED, DEAD }
 ## calls trigger_weakpoint() on press, so the boss must not spawn its own.
 @export var manage_button: bool = true
 
+@export_group("Center Wave")
+## Guaranteed opening attack: teaches that Vigilia cancels Pesadilla hazards.
+@export var opening_center_wave: bool = true
+## Beat after the fight intro before the lesson wave starts.
+@export var opening_wave_delay: float = 2.4
+## Minimum gap between centre waves, long enough for the full expansion to finish.
+@export var center_wave_cooldown: float = 6.6
+
 @export_group("Nightmare Cats")
 @export var cat_scene: PackedScene = preload("res://assets/scenes/enemies/cat.tscn")
 ## Seconds between cat spawns while fighting in nightmare mode.
@@ -29,6 +37,7 @@ enum State { IDLE, FIGHTING, WEAKPOINT_EXPOSED, DEAD }
 @onready var left_hand: BossHand = get_node_or_null("BossManoIzquierda") as BossHand
 @onready var right_hand: BossHand = get_node_or_null("BossManoDerecha") as BossHand
 @onready var projectiles: Node2D = get_node_or_null("Projectiles") as Node2D
+@onready var center_wave: BossCenterWave = get_node_or_null("CenterWave") as BossCenterWave
 
 var _state: int = State.IDLE
 var _phase: int = 0
@@ -38,6 +47,7 @@ var _button: Area2D = null
 var _button_slots: Array[Marker2D] = []
 var _last_slot_index: int = -1
 var _arena: Rect2 = Rect2()
+var _opening_wave_pending: bool = false
 var _overlap_chance: float = 0.0
 var _cat_spawn_timer: float = 0.0
 
@@ -70,10 +80,13 @@ func start_fight(arena: Rect2 = Rect2(), button_slots: Array = []) -> void:
 		if slot is Marker2D:
 			_button_slots.append(slot as Marker2D)
 	_apply_arena_to_parts()
+	if center_wave != null:
+		center_wave.cancel()
 	_phase = 0
 	_overlap_chance = 0.0
+	_opening_wave_pending = opening_center_wave
 	_state = State.FIGHTING
-	_attack_cd = 1.4
+	_attack_cd = opening_wave_delay if opening_center_wave else 1.4
 	_cat_spawn_timer = maxf(cat_spawn_interval, 0.1)
 	_ensure_button()
 	_place_button()
@@ -126,6 +139,11 @@ func _cooldown_for_phase() -> float:
 
 
 func _schedule_attack() -> void:
+	if _opening_wave_pending:
+		_opening_wave_pending = false
+		_fire_center_wave()
+		return
+
 	var choices := _attack_choices_for_phase()
 	if choices.is_empty():
 		_attack_cd = _cooldown_for_phase()
@@ -163,9 +181,11 @@ func _attack_choices_for_phase() -> Array[Dictionary]:
 	# Head
 	if head != null and not head.is_busy():
 		out.append({"id": "laser_sweep", "w": 2.2})
-		out.append({"id": "aoe", "w": 1.8})
 		if _phase >= 1:
 			out.append({"id": "laser_bounce", "w": 2.4})
+	# Centre wave: the lesson attack can recur, but not back-to-back.
+	if center_wave != null and not center_wave.is_running():
+		out.append({"id": "center_wave", "w": 2.0})
 	return out
 
 
@@ -215,11 +235,18 @@ func _run_attack(attack_id: String) -> void:
 		"laser_bounce":
 			if head != null:
 				head.attack_laser_bounce()
-		"aoe":
-			if head != null:
-				head.attack_aoe()
+		"center_wave":
+			_fire_center_wave()
 		_:
 			pass
+
+
+func _fire_center_wave() -> void:
+	_last_attack = &"center_wave"
+	_attack_cd = maxf(_cooldown_for_phase(), center_wave_cooldown)
+	if center_wave == null or not center_wave.play(_arena):
+		# Missing node or a shift happened before the tell: fall back to normal pace.
+		_attack_cd = _cooldown_for_phase()
 
 
 func _ensure_button() -> void:
@@ -281,6 +308,8 @@ func trigger_weakpoint() -> void:
 	for part in [left_hand, right_hand, head]:
 		if part != null:
 			part.request_cancel()
+	if center_wave != null:
+		center_wave.cancel()
 	if head != null:
 		head.reset_weakpoint_hp()
 		await head.expose_weakpoint()
@@ -393,16 +422,14 @@ func _on_world_mode_changed(index: int) -> void:
 	_sync_button_mode(index)
 	if _state == State.IDLE or _state == State.DEAD:
 		return
-	# Escaping the charge AoE by shifting should cancel it cleanly (no projectile tax).
-	var cancelled_charge := false
-	if head != null and head.has_method("is_charging_aoe") and head.is_charging_aoe():
-		cancelled_charge = true
-		if head.has_method("interrupt_charge"):
-			head.interrupt_charge()
-	elif head != null and head.has_method("interrupt_charge"):
-		head.interrupt_charge()
-	# Projectiles spawn when shifting into Vigilia, unless that shift cancelled the charge.
-	if not cancelled_charge and index == WorldMode.MODE_SUENO and head != null:
+	# The centre wave is a Pesadilla-only hazard: shifting erases it completely,
+	# with no projectile tax for escaping the tell that way.
+	var cancelled_wave := false
+	if center_wave != null and center_wave.is_running():
+		cancelled_wave = true
+		center_wave.cancel()
+	# Ordinary shifts into Vigilia still pay with the head's projectile burst.
+	if not cancelled_wave and index == WorldMode.MODE_SUENO and head != null:
 		head.fire_shift_burst()
 
 
@@ -423,6 +450,8 @@ func _sync_button_mode(mode: int) -> void:
 
 func _die(emit_delay: float = 0.75) -> void:
 	_state = State.DEAD
+	if center_wave != null:
+		center_wave.cancel()
 	if _button != null and is_instance_valid(_button):
 		_button.queue_free()
 		_button = null
