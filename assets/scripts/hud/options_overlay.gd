@@ -6,6 +6,7 @@ signal closed
 
 const FONT_PATH := "res://assets/fonts/Poppins-SemiBold.ttf"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
+const MenuInput := preload("res://assets/scripts/hud/menu_input.gd")
 const ControlsOverlay := preload("res://assets/scripts/hud/controls_overlay.gd")
 const OPTIONS_ROWS: PackedStringArray = ["Volume", "Display", "Camera", "Controls", "Back"]
 const VOLUME_STEP := 0.05
@@ -95,11 +96,11 @@ func handle_input(event: InputEvent) -> bool:
 			return bool(_controls.call("handle_input", event))
 		return true
 
-	# Esc stays unbound for web; gamepad B (ui_cancel) acts as Back.
-	if event.is_action_pressed("ui_cancel") and event is InputEventJoypadButton:
+	# Esc stays unbound for web; gamepad B (right face button) acts as Back.
+	if MenuInput.is_cancel(event):
 		close()
 		return true
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
+	if MenuInput.is_confirm(event):
 		_activate_selection()
 		return true
 	# Directional nav is polled in _process (stick repeat gate).

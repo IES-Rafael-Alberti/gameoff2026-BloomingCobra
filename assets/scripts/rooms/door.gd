@@ -418,6 +418,11 @@ func _on_trigger_body_entered(body: Node) -> void:
 		return
 	if body == null or not body.is_in_group("player"):
 		return
+	# A player falling into a parkour void must respawn in that room. Letting the
+	# door transport them frees the parkour room before its respawn runs, leaving
+	# the player frozen in the void-fall state in the next room.
+	if body.has_method("is_void_falling") and bool(body.call("is_void_falling")):
+		return
 	var manager := get_tree().get_first_node_in_group("room_manager")
 	if manager == null or not manager.has_method("go_to"):
 		return

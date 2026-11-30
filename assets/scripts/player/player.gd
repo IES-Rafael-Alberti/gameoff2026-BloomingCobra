@@ -65,6 +65,8 @@ var _flash_mat: ShaderMaterial
 var _dead: bool = false
 var _void_falling: bool = false
 var _void_fall_tween: Tween
+## Failsafe so a fall can never freeze the player if its room is unloaded mid-beat.
+var _void_fall_watchdog: float = 0.0
 var _cutscene_locked: bool = false
 var _iframe_left: float = 0.0
 var _iframe_blink_t: float = 0.0
@@ -158,6 +160,12 @@ func _notification(what: int) -> void:
 func _physics_process(delta: float) -> void:
 	_sync_iframe_duration()
 	if _dead or _void_falling or _cutscene_locked:
+		if _void_falling:
+			_void_fall_watchdog -= delta
+			if _void_fall_watchdog <= 0.0:
+				# The room that owns the respawn may have been unloaded during the
+				# beat (e.g. an open door). Never stay frozen / invisible forever.
+				finish_void_fall()
 		velocity = Vector2.ZERO
 		_stop_steps()
 		# No vitality drain during the void fall beat (vigilia / sueño).
@@ -231,6 +239,7 @@ func play_void_fall(duration: float = 0.7) -> void:
 		_void_fall_tween.kill()
 
 	var fall_time := maxf(duration, 0.05)
+	_void_fall_watchdog = fall_time + 1.0
 	scale = Vector2.ONE
 	rotation = 0.0
 	modulate = Color(1.0, 1.0, 1.0, 1.0)
@@ -250,6 +259,7 @@ func finish_void_fall() -> void:
 	if _void_fall_tween != null and _void_fall_tween.is_valid():
 		_void_fall_tween.kill()
 	_void_fall_tween = null
+	_void_fall_watchdog = 0.0
 	scale = Vector2.ONE
 	rotation = 0.0
 	modulate = Color.WHITE

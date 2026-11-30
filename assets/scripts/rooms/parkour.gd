@@ -29,10 +29,12 @@ func _ready() -> void:
 	_setup_void_area()
 
 
-func on_player_entered(_player: Node2D) -> void:
+func on_player_entered(player: Node2D) -> void:
 	_force_dream_and_lock()
 	_apply_exit_state()
 	_setup_void_area()
+	# A fall can leak across rooms if this room was unloaded mid-beat.
+	_release_stale_void_fall(player)
 	# If the player already overlaps the void (or re-entered mid-fall), resume coyote.
 	_void_overlap_time = 0.0
 
@@ -50,9 +52,29 @@ func on_player_exited(player: Node2D) -> void:
 	_unlock_switchables()
 	# Falling into the void also deactivates the room — don't treat that as success.
 	if _is_void_exit(player):
+		# A door transition can tear this room down before the fall beat ends.
+		# Release the player so the frozen shrink state does not leak out.
+		_release_stale_void_fall(player)
 		return
 	# Left through the exit with the button pressed → keep it down next visit.
 	commit_unlock_buttons()
+
+
+## Clears a void-fall state that would otherwise survive the room it belongs to.
+func _release_stale_void_fall(player: Node2D) -> void:
+	if player != null and player.has_method("is_void_falling"):
+		if bool(player.call("is_void_falling")) and player.has_method("finish_void_fall"):
+			player.call("finish_void_fall")
+	_void_falling = false
+	_void_overlap_time = 0.0
+
+
+## True while RoomManager is fading/loading another room.
+func _is_room_transitioning() -> bool:
+	var manager := get_tree().get_first_node_in_group("room_manager")
+	if manager == null or not manager.has_method("is_transitioning"):
+		return false
+	return bool(manager.call("is_transitioning"))
 
 
 func _is_void_exit(player: Node2D) -> bool:
@@ -73,9 +95,23 @@ func on_button_unlock() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not is_active() or _void_falling:
+	if not is_active():
 		return
+	if _void_falling:
+		# If the player was released externally (failsafe / room change), resume
+		# detection instead of staying armed forever.
+		if not _is_player_void_falling():
+			_void_falling = false
+		else:
+			return
 	_process_void_coyote(delta)
+
+
+func _is_player_void_falling() -> bool:
+	for player in get_tree().get_nodes_in_group("player"):
+		if player.has_method("is_void_falling") and bool(player.call("is_void_falling")):
+			return true
+	return false
 
 
 func _setup_void_area() -> void:
@@ -95,6 +131,11 @@ func _setup_void_area() -> void:
 
 
 func _process_void_coyote(delta: float) -> void:
+	# A door transition already committed this exit — never start a fall mid-fade,
+	# or the parkour room is freed with the respawn coroutine still pending.
+	if _is_room_transitioning():
+		_void_overlap_time = 0.0
+		return
 	var player := _get_player_in_void()
 	if player == null:
 		# No instant reset: on tightly packed holes that would let the player
@@ -160,7 +201,8 @@ func _shape_contains_point(col: CollisionShape2D, point: Vector2) -> bool:
 
 
 func _begin_void_fall(player: Node2D) -> void:
-	if _void_falling or player == null:
+	if _void_falling or player == null or _is_room_transitioning():
+		_void_overlap_time = 0.0
 		return
 	_void_falling = true
 	_void_overlap_time = 0.0
@@ -172,6 +214,14 @@ func _begin_void_fall(player: Node2D) -> void:
 
 	if not is_instance_valid(player):
 		_void_falling = false
+		return
+
+	# The room may have been unloaded/deactivated while the beat played (door
+	# transition). Respawn there would yank the player out of the new room.
+	if not is_inside_tree() or not is_active():
+		_void_falling = false
+		if player.has_method("finish_void_fall"):
+			player.call("finish_void_fall")
 		return
 
 	_respawn_player(player)
