@@ -25,6 +25,19 @@
 [ext_resource type="PackedScene" uid="uid://djwpqmq2j3oes" path="res://assets/scenes/props/pesadilla/static/decorative/cans_2.tscn" id="15_6sfxs"]
 [ext_resource type="PackedScene" uid="uid://bockcjiepu7vl" path="res://assets/scenes/props/pesadilla/static/decorative/cans_3.tscn" id="16_puth0"]
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="17_q6dsd"]
+[ext_resource type="PackedScene" uid="uid://wjjl17qr8ipw" path="res://assets/scenes/props/vigilia/static/decorative/piso.tscn" id="23_q6dsd"]
+[ext_resource type="PackedScene" uid="uid://c48puy22334gp" path="res://assets/scenes/props/vigilia/static/decorative/flore.tscn" id="23_qd614"]
+[ext_resource type="PackedScene" uid="uid://sijb1eac7mmg" path="res://assets/scenes/props/vigilia/static/decorative/jarron.tscn" id="24_p1j0j"]
+[ext_resource type="PackedScene" uid="uid://cagsksu4ei6np" path="res://assets/scenes/props/vigilia/static/decorative/flore_2.tscn" id="24_xiodm"]
+[ext_resource type="PackedScene" uid="uid://bc44eoyiwuoun" path="res://assets/scenes/props/vigilia/static/decorative/flore_3.tscn" id="25_oayjq"]
+[ext_resource type="PackedScene" uid="uid://coi0agnps2itj" path="res://assets/scenes/props/vigilia/static/decorative/bubbles.tscn" id="25_qm076"]
+[ext_resource type="PackedScene" uid="uid://bb8i8h8si87dh" path="res://assets/scenes/props/vigilia/static/decorative/bubble_small.tscn" id="26_c7ty5"]
+[ext_resource type="PackedScene" uid="uid://lh63jbqxpb5l" path="res://assets/scenes/props/vigilia/static/decorative/nubes_1.tscn" id="27_jygfn"]
+[ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="31_ahurn"]
+[ext_resource type="PackedScene" uid="uid://cqj1w0hug8op2" path="res://assets/scenes/props/vigilia/static/decorative/stars.tscn" id="32_or7gx"]
+[ext_resource type="PackedScene" uid="uid://dsvc8rjqmcsql" path="res://assets/scenes/props/vigilia/static/decorative/stars_small_light.tscn" id="33_su2sp"]
+[ext_resource type="PackedScene" uid="uid://b8moca2dr43yy" path="res://assets/scenes/props/vigilia/static/decorative/star_big_dark.tscn" id="34_haff4"]
+[ext_resource type="PackedScene" uid="uid://mkujl1stxgt1" path="res://assets/scenes/props/vigilia/static/decorative/star_big_light.tscn" id="35_ooey3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iy4ql"]
 texture = ExtResource("12_2ieb1")
@@ -66,6 +79,7 @@ map_shape = 2
 script = ExtResource("2_r3vjn")
 
 [node name="Pesadilla" type="Node2D" parent="Switchable" unique_id=966715375]
+visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Pesadilla" unique_id=891083346]
 scale = Vector2(0.3, 0.3)
@@ -224,7 +238,6 @@ position = Vector2(584.99994, -89.999985)
 position = Vector2(559.00006, 61.999985)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
-visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Sueño" unique_id=1715976387]
 position = Vector2(35.6, 6)
@@ -280,6 +293,245 @@ unlock_buttons = [NodePath("../../Pesadilla/ButtonPesadilla")]
 scale = Vector2(0.05, 0.05)
 tile_map_data = PackedByteArray("AAD7//v/AAAAAAEAAAD7//z/AAAAAAIAAAD7//3/AAAAAAIAAAD7/wEAAAAAAAIAAAD7/wIAAAAAAAIAAAD7/wMAAAAAAAMAAAD8/wMAAAABAAEAAAD9/wMAAAABAAEAAAD+/wMAAAABAAEAAAD//wMAAAABAAEAAAABAAMAAAABAAEAAAACAAMAAAABAAEAAAADAAMAAAABAAEAAAAFAAMAAAABAAEAAAAGAAMAAAABAAEAAAAHAAMAAAABAAEAAAAIAAMAAAABAAEAAAAJAAMAAAABAAEAAAAKAAMAAAABAAEAAAALAAMAAAABAAEAAAAMAAMAAAABAAEAAAANAAMAAAABAAEAAAAOAAMAAAABAAEAAAAPAAMAAAABAAEAAAAQAAMAAAABAAEAAAARAAMAAAABAAEAAAASAAMAAAACAAMAAAASAAEAAAAAAAIAAAASAAIAAAAAAAIAAAASAPz/AAAAAAIAAAASAP3/AAAAAAIAAAASAP7/AAAAAAIAAAASAPv/AAACAAEAAAAFAPv/AAABAAEAAAAGAPv/AAABAAEAAAAHAPv/AAABAAEAAAAIAPv/AAABAAEAAAAJAPv/AAABAAEAAAAKAPv/AAABAAEAAAALAPv/AAABAAEAAAAMAPv/AAABAAEAAAANAPv/AAABAAEAAAAOAPv/AAABAAEAAAAPAPv/AAABAAEAAAAQAPv/AAABAAEAAAARAPv/AAABAAEAAAABAPv/AAABAAEAAAACAPv/AAABAAEAAAADAPv/AAABAAEAAAD8//v/AAABAAEAAAD9//v/AAABAAEAAAD+//v/AAABAAEAAAD///v/AAABAAEAAAD7/wAAAAAAAAIAAAA=")
 tile_set = SubResource("TileSet_yqbmk")
+
+[node name="static props" type="Node2D" parent="Switchable/Sueño" unique_id=88326091]
+
+[node name="flore" parent="Switchable/Sueño/static props" unique_id=1527449161 instance=ExtResource("23_qd614")]
+position = Vector2(-25.999998, 39.999996)
+
+[node name="flore2" parent="Switchable/Sueño/static props" unique_id=1917590792 instance=ExtResource("23_qd614")]
+position = Vector2(6.9999943, -41.99999)
+
+[node name="flore3" parent="Switchable/Sueño/static props" unique_id=1287625970 instance=ExtResource("23_qd614")]
+position = Vector2(138.99998, -118)
+
+[node name="flore4" parent="Switchable/Sueño/static props" unique_id=117781292 instance=ExtResource("23_qd614")]
+position = Vector2(227, -123)
+
+[node name="flore5" parent="Switchable/Sueño/static props" unique_id=857563280 instance=ExtResource("23_qd614")]
+position = Vector2(374, -65)
+
+[node name="flore6" parent="Switchable/Sueño/static props" unique_id=1918784919 instance=ExtResource("23_qd614")]
+position = Vector2(57.00003, -96)
+
+[node name="flore7" parent="Switchable/Sueño/static props" unique_id=1014228886 instance=ExtResource("23_qd614")]
+position = Vector2(-33.999992, -109)
+
+[node name="flore8" parent="Switchable/Sueño/static props" unique_id=349840944 instance=ExtResource("23_qd614")]
+position = Vector2(-129, -87)
+
+[node name="flore9" parent="Switchable/Sueño/static props" unique_id=525944749 instance=ExtResource("23_qd614")]
+position = Vector2(-75, -38.000004)
+
+[node name="flore10" parent="Switchable/Sueño/static props" unique_id=236941200 instance=ExtResource("23_qd614")]
+position = Vector2(-125, -137)
+
+[node name="flore11" parent="Switchable/Sueño/static props" unique_id=1687294863 instance=ExtResource("23_qd614")]
+position = Vector2(-125, 35.999985)
+
+[node name="flore12" parent="Switchable/Sueño/static props" unique_id=1052027606 instance=ExtResource("23_qd614")]
+position = Vector2(-64, 77)
+
+[node name="flore13" parent="Switchable/Sueño/static props" unique_id=1237100195 instance=ExtResource("23_qd614")]
+position = Vector2(105.999985, 97)
+
+[node name="flore14" parent="Switchable/Sueño/static props" unique_id=838321054 instance=ExtResource("23_qd614")]
+position = Vector2(93, 53.000004)
+
+[node name="flore15" parent="Switchable/Sueño/static props" unique_id=1738799643 instance=ExtResource("23_qd614")]
+position = Vector2(156, 88)
+
+[node name="flore16" parent="Switchable/Sueño/static props" unique_id=129454364 instance=ExtResource("23_qd614")]
+position = Vector2(347, 96)
+
+[node name="flore17" parent="Switchable/Sueño/static props" unique_id=1106471014 instance=ExtResource("23_qd614")]
+position = Vector2(348, 71)
+
+[node name="flore18" parent="Switchable/Sueño/static props" unique_id=1657776773 instance=ExtResource("23_qd614")]
+position = Vector2(282, 76)
+
+[node name="flore19" parent="Switchable/Sueño/static props" unique_id=92390044 instance=ExtResource("23_qd614")]
+position = Vector2(430, 35.000004)
+
+[node name="flore20" parent="Switchable/Sueño/static props" unique_id=880373494 instance=ExtResource("23_qd614")]
+position = Vector2(436, -61.99999)
+
+[node name="flore21" parent="Switchable/Sueño/static props" unique_id=234089346 instance=ExtResource("23_qd614")]
+position = Vector2(566, -45.999996)
+
+[node name="flore22" parent="Switchable/Sueño/static props" unique_id=914851633 instance=ExtResource("23_qd614")]
+position = Vector2(604, 36.999996)
+
+[node name="flore23" parent="Switchable/Sueño/static props" unique_id=639150564 instance=ExtResource("23_qd614")]
+position = Vector2(508, -46.99999)
+
+[node name="flore24" parent="Switchable/Sueño/static props" unique_id=1390589939 instance=ExtResource("23_qd614")]
+position = Vector2(465, 45.99999)
+
+[node name="flore25" parent="Switchable/Sueño/static props" unique_id=354873856 instance=ExtResource("23_qd614")]
+position = Vector2(442, -124.999985)
+
+[node name="flore_2" parent="Switchable/Sueño/static props" unique_id=254168886 instance=ExtResource("24_xiodm")]
+position = Vector2(-35.999996, -27.999998)
+
+[node name="flore_3" parent="Switchable/Sueño/static props" unique_id=782802210 instance=ExtResource("24_xiodm")]
+position = Vector2(-98, -3.0000038)
+
+[node name="flore_4" parent="Switchable/Sueño/static props" unique_id=260989222 instance=ExtResource("24_xiodm")]
+position = Vector2(-16.000008, 72.999985)
+
+[node name="flore_5" parent="Switchable/Sueño/static props" unique_id=1599984515 instance=ExtResource("24_xiodm")]
+position = Vector2(26.999996, 32.000004)
+
+[node name="flore_6" parent="Switchable/Sueño/static props" unique_id=2052176969 instance=ExtResource("24_xiodm")]
+position = Vector2(91.999985, 76)
+
+[node name="flore_7" parent="Switchable/Sueño/static props" unique_id=1297117112 instance=ExtResource("24_xiodm")]
+position = Vector2(169, 97)
+
+[node name="flore_8" parent="Switchable/Sueño/static props" unique_id=1302881717 instance=ExtResource("24_xiodm")]
+position = Vector2(291, 101)
+
+[node name="flore_9" parent="Switchable/Sueño/static props" unique_id=2116611292 instance=ExtResource("24_xiodm")]
+position = Vector2(357, 83)
+
+[node name="flore_10" parent="Switchable/Sueño/static props" unique_id=1066781421 instance=ExtResource("24_xiodm")]
+position = Vector2(438, -4.9999924)
+
+[node name="flore_11" parent="Switchable/Sueño/static props" unique_id=1497988682 instance=ExtResource("24_xiodm")]
+position = Vector2(509, -88.99999)
+
+[node name="flore_12" parent="Switchable/Sueño/static props" unique_id=1092703991 instance=ExtResource("24_xiodm")]
+position = Vector2(307, -106)
+
+[node name="flore_13" parent="Switchable/Sueño/static props" unique_id=602232954 instance=ExtResource("24_xiodm")]
+position = Vector2(12.0000305, -102)
+
+[node name="flore_14" parent="Switchable/Sueño/static props" unique_id=1232460900 instance=ExtResource("24_xiodm")]
+position = Vector2(-133.00002, -40)
+
+[node name="flore_15" parent="Switchable/Sueño/static props" unique_id=1489588357 instance=ExtResource("24_xiodm")]
+position = Vector2(-39.000008, -13.000002)
+
+[node name="flore_16" parent="Switchable/Sueño/static props" unique_id=650190089 instance=ExtResource("24_xiodm")]
+position = Vector2(-132, 97.99999)
+
+[node name="flore_17" parent="Switchable/Sueño/static props" unique_id=1052482017 instance=ExtResource("24_xiodm")]
+position = Vector2(509.99994, 66)
+
+[node name="flore_18" parent="Switchable/Sueño/static props" unique_id=1808180539 instance=ExtResource("24_xiodm")]
+position = Vector2(491, 7.6293945e-06)
+
+[node name="flore_19" parent="Switchable/Sueño/static props" unique_id=1377830197 instance=ExtResource("25_oayjq")]
+position = Vector2(43.999996, -75.99999)
+
+[node name="flore_20" parent="Switchable/Sueño/static props" unique_id=861355994 instance=ExtResource("25_oayjq")]
+position = Vector2(225.99998, 90.99998)
+
+[node name="flore_21" parent="Switchable/Sueño/static props" unique_id=1337303607 instance=ExtResource("25_oayjq")]
+position = Vector2(476.99997, 22.000008)
+
+[node name="flore_22" parent="Switchable/Sueño/static props" unique_id=367778376 instance=ExtResource("25_oayjq")]
+position = Vector2(462.99997, -82.99999)
+
+[node name="flore_23" parent="Switchable/Sueño/static props" unique_id=1860338019 instance=ExtResource("25_oayjq")]
+position = Vector2(408.99997, -94)
+
+[node name="flore_24" parent="Switchable/Sueño/static props" unique_id=960487375 instance=ExtResource("25_oayjq")]
+position = Vector2(349, -122)
+
+[node name="flore_25" parent="Switchable/Sueño/static props" unique_id=1432569949 instance=ExtResource("25_oayjq")]
+position = Vector2(97.000015, -122)
+
+[node name="flore_26" parent="Switchable/Sueño/static props" unique_id=797422488 instance=ExtResource("25_oayjq")]
+position = Vector2(-110, -53)
+
+[node name="flore_27" parent="Switchable/Sueño/static props" unique_id=1657884390 instance=ExtResource("25_oayjq")]
+position = Vector2(49.999985, 86.999985)
+
+[node name="flore_28" parent="Switchable/Sueño/static props" unique_id=622897517 instance=ExtResource("25_oayjq")]
+position = Vector2(-96.999985, 102)
+
+[node name="flore_29" parent="Switchable/Sueño/static props" unique_id=1222670800 instance=ExtResource("25_oayjq")]
+position = Vector2(146.99998, 126)
+
+[node name="flore_30" parent="Switchable/Sueño/static props" unique_id=17874846 instance=ExtResource("25_oayjq")]
+position = Vector2(159.00002, -149.99997)
+
+[node name="piso" parent="Switchable/Sueño/static props" unique_id=261379991 instance=ExtResource("23_q6dsd")]
+position = Vector2(-85, -92)
+
+[node name="jarrón" parent="Switchable/Sueño/static props" unique_id=610145607 instance=ExtResource("24_p1j0j")]
+position = Vector2(-133, -140)
+
+[node name="jarrón2" parent="Switchable/Sueño/static props" unique_id=1369893196 instance=ExtResource("24_p1j0j")]
+position = Vector2(-133, -117)
+
+[node name="jarrón4" parent="Switchable/Sueño/static props" unique_id=2129050336 instance=ExtResource("24_p1j0j")]
+position = Vector2(64, -18)
+
+[node name="jarrón5" parent="Switchable/Sueño/static props" unique_id=1412737969 instance=ExtResource("24_p1j0j")]
+position = Vector2(389, -18)
+
+[node name="pompa" parent="Switchable/Sueño/static props" unique_id=145285363 instance=ExtResource("25_qm076")]
+position = Vector2(76, -3)
+
+[node name="pompa2" parent="Switchable/Sueño/static props" unique_id=1554369471 instance=ExtResource("25_qm076")]
+position = Vector2(588, -125)
+
+[node name="pompita" parent="Switchable/Sueño/static props" unique_id=275193140 instance=ExtResource("26_c7ty5")]
+position = Vector2(594, -114.00001)
+
+[node name="pompita2" parent="Switchable/Sueño/static props" unique_id=1638090699 instance=ExtResource("26_c7ty5")]
+position = Vector2(-69, -115)
+
+[node name="pompa3" parent="Switchable/Sueño/static props" unique_id=375806606 instance=ExtResource("25_qm076")]
+position = Vector2(571, -109)
+
+[node name="nube" parent="Switchable/Sueño/static props" unique_id=620446245 instance=ExtResource("27_jygfn")]
+position = Vector2(-118, 68)
+
+[node name="nube2" parent="Switchable/Sueño/static props" unique_id=192548599 instance=ExtResource("27_jygfn")]
+position = Vector2(107, -77)
+
+[node name="nube3" parent="Switchable/Sueño/static props" unique_id=1185181153 instance=ExtResource("27_jygfn")]
+position = Vector2(574, 68)
+
+[node name="nubes" parent="Switchable/Sueño/static props" unique_id=2055202097 instance=ExtResource("31_ahurn")]
+position = Vector2(404, 72)
+
+[node name="nubes2" parent="Switchable/Sueño/static props" unique_id=410064885 instance=ExtResource("31_ahurn")]
+position = Vector2(566, -72)
+
+[node name="nubes3" parent="Switchable/Sueño/static props" unique_id=93839906 instance=ExtResource("31_ahurn")]
+position = Vector2(382, -112)
+
+[node name="nubes4" parent="Switchable/Sueño/static props" unique_id=492298451 instance=ExtResource("31_ahurn")]
+position = Vector2(474, -32)
+
+[node name="estrella oscura" parent="Switchable/Sueño/static props" unique_id=1116960645 instance=ExtResource("32_or7gx")]
+position = Vector2(-70, 33)
+
+[node name="estrella oscura2" parent="Switchable/Sueño/static props" unique_id=1143230694 instance=ExtResource("32_or7gx")]
+position = Vector2(264, -128)
+
+[node name="estrella oscura3" parent="Switchable/Sueño/static props" unique_id=1379807399 instance=ExtResource("32_or7gx")]
+position = Vector2(469, 93)
+
+[node name="estrella clara" parent="Switchable/Sueño/static props" unique_id=1204686382 instance=ExtResource("33_su2sp")]
+position = Vector2(50, 49)
+
+[node name="estrella clara2" parent="Switchable/Sueño/static props" unique_id=1294427382 instance=ExtResource("33_su2sp")]
+position = Vector2(475, -104)
+
+[node name="ESTRELLA oscura" parent="Switchable/Sueño/static props" unique_id=327905933 instance=ExtResource("34_haff4")]
+position = Vector2(-22.999998, -61.999996)
+
+[node name="ESTRELLA oscura2" parent="Switchable/Sueño/static props" unique_id=362566319 instance=ExtResource("34_haff4")]
+position = Vector2(522.99994, 28.999996)
+
+[node name="ESTRELLA clara" parent="Switchable/Sueño/static props" unique_id=1564871721 instance=ExtResource("35_ooey3")]
+position = Vector2(365.99997, 29.999998)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1872382948]
 
