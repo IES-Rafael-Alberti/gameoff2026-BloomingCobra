@@ -16,8 +16,6 @@ scale = Vector2(0.3, 0.3)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_fex50")
-float_amplitude = 2.0
-float_speed = 0.55
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=655021863]
 texture_filter = 1

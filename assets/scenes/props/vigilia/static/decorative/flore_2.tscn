@@ -11,7 +11,7 @@ region = Rect2(559, 266, 73, 52)
 radius = 19.999998
 height = 59.999992
 
-[node name="flore2" type="StaticBody2D" unique_id=1527449161]
+[node name="flore_2" type="StaticBody2D" unique_id=1527449161]
 scale = Vector2(0.1, 0.1)
 script = ExtResource("1_017ov")
 metadata/_custom_type_script = "uid://dgvwro07yrgfh"
