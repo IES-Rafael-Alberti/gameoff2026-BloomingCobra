@@ -65,7 +65,6 @@ orientation = 3
 
 [node name="DoorSur" parent="Switchable/Pesadilla" unique_id=1639127600 node_paths=PackedStringArray("unlock_buttons") instance=ExtResource("4_ed1n3")]
 position = Vector2(21, 136)
-collision_layer = 8
 door_id = &"20S"
 target_room = "uid://d1p801glf6dm4"
 target_door_id = &"25N"
@@ -111,7 +110,7 @@ orientation = 3
 process_mode = 3
 position = Vector2(21, 136)
 disable_mode = 2
-collision_layer = 8
+collision_layer = 24
 door_id = &"20S"
 target_room = "uid://d1p801glf6dm4"
 target_door_id = &"25N"

@@ -65,6 +65,8 @@ var _switchable: Node = null
 var _buttons_wired: bool = false
 var _button_unlock_done: bool = false
 var _button_unlock_committed: bool = false
+## Button whose press triggered the current refresh (for audio feedback).
+var _trigger_button: Area2D = null
 
 
 func _ready() -> void:
@@ -171,9 +173,12 @@ func refresh_button_state() -> void:
 		return
 	if not are_buttons_satisfied():
 		return
+	var was_open := is_open()
 	_button_unlock_done = true
 	set_open(true)
 	button_unlocked.emit()
+	if not was_open and _trigger_button != null and _trigger_button.has_method("notify_door_opened"):
+		_trigger_button.call("notify_door_opened")
 
 
 ## Permanent unlock after leaving the room successfully: buttons stay pressed.
@@ -210,17 +215,26 @@ func _setup_button_unlock() -> void:
 	for button in unlock_buttons:
 		if button == null:
 			continue
-		if button.has_signal("pressed") and not button.pressed.is_connected(_on_button_changed):
-			button.pressed.connect(_on_button_changed)
-		if button.has_signal("released") and not button.released.is_connected(_on_button_changed):
-			button.released.connect(_on_button_changed)
+		# Bind the button so a door that opens can credit it with the sound.
+		if button.has_signal("pressed"):
+			button.pressed.connect(_on_button_changed.bind(button))
+		if button.has_signal("released"):
+			button.released.connect(_on_button_changed.bind(button))
 	# Buttons may already be committed (room reload); reconcile next frame.
 	call_deferred("refresh_button_state")
 
 
-func _on_button_changed() -> void:
+func _on_button_changed(button: Area2D) -> void:
 	# Button press arrives during physics flush — update doors next frame.
-	call_deferred("refresh_button_state")
+	call_deferred("_refresh_from_button", button)
+
+
+func _refresh_from_button(button: Area2D) -> void:
+	if not is_instance_valid(button):
+		return
+	_trigger_button = button
+	refresh_button_state()
+	_trigger_button = null
 
 
 ## True when this door belongs to the active Switchable mode branch (or is not mode-scoped).
