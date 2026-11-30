@@ -123,6 +123,9 @@ func try_receive_hit(amount: int, hit_origin: Vector2) -> bool:
 		var player := get_player()
 		if shield.has_method("apply_block_to_player"):
 			shield.apply_block_to_player(player)
+		var sfx := _enemy.get_node_or_null("SfxPlayer")
+		if sfx != null and sfx.has_method("play_block"):
+			sfx.call("play_block")
 		_trigger_defend_anim()
 		return false
 
