@@ -4,7 +4,10 @@ extends Control
 
 signal closed
 
+## Ornamental font is kept for the heading and the category labels (left column).
 const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
+## Values and tooltip use the same font as the Controls menu.
+const BODY_FONT_PATH := "res://assets/fonts/Poppins-SemiBold.ttf"
 const SELECTOR_PATH := "res://assets/sprittesheets/HUD/definitivo/Seleccionador.png"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
 const ControlsOverlay := preload("res://assets/scripts/hud/controls_overlay.gd")
@@ -22,6 +25,7 @@ const VOLUME_STEP := 0.05
 var _open: bool = false
 var _index: int = 0
 var _menu_font: Font
+var _body_font: Font
 var _dim: ColorRect
 var _shadow: ColorRect
 var _panel: PanelContainer
@@ -46,6 +50,7 @@ func _ready() -> void:
 	visible = false
 	_base_font_size = font_size
 	_menu_font = load(FONT_PATH) as Font
+	_body_font = load(BODY_FONT_PATH) as Font
 	_build_ui()
 	resized.connect(_fit_panel)
 	_fit_panel()
@@ -226,7 +231,7 @@ func _build_ui() -> void:
 			value_label.custom_minimum_size = Vector2(56.0, 0.0)
 			value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_apply_font(value_label, font_size)
+			_apply_body_font(value_label, font_size)
 			row.add_child(value_label)
 			_value_labels.append(value_label)
 		elif row_name == "Display" or row_name == "Camera":
@@ -234,7 +239,7 @@ func _build_ui() -> void:
 			value_label.custom_minimum_size = Vector2(160.0, 0.0)
 			value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_apply_font(value_label, font_size)
+			_apply_body_font(value_label, font_size)
 			row.add_child(value_label)
 			_value_labels.append(value_label)
 		else:
@@ -251,7 +256,7 @@ func _build_ui() -> void:
 	_desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_apply_font(_desc_label, maxi(font_size - 8, 14))
+	_apply_body_font(_desc_label, maxi(font_size - 8, 14))
 	_root.add_child(_desc_label)
 
 	_controls = Control.new()
@@ -279,6 +284,16 @@ func _make_selector(tex: Texture2D, flip: bool) -> TextureRect:
 func _apply_font(label: Label, point_size: int) -> void:
 	if _menu_font != null:
 		label.add_theme_font_override("font", _menu_font)
+	_apply_font_size_and_color(label, point_size)
+
+
+func _apply_body_font(label: Label, point_size: int) -> void:
+	if _body_font != null:
+		label.add_theme_font_override("font", _body_font)
+	_apply_font_size_and_color(label, point_size)
+
+
+func _apply_font_size_and_color(label: Label, point_size: int) -> void:
 	label.add_theme_font_size_override("font_size", point_size)
 	label.add_theme_color_override("font_color", text_color)
 
@@ -432,9 +447,9 @@ func _apply_responsive_fonts() -> void:
 			_apply_font(label, font_size)
 	for label in _value_labels:
 		if label != null:
-			_apply_font(label, font_size)
+			_apply_body_font(label, font_size)
 	if _desc_label != null:
-		_apply_font(_desc_label, maxi(font_size - 8, 14))
+		_apply_body_font(_desc_label, maxi(font_size - 8, 14))
 	_update_visuals()
 
 

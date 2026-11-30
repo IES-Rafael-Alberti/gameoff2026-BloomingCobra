@@ -5,21 +5,29 @@ extends Control
 signal closed
 
 const FONT_PATH := "res://assets/fonts/Poppins-SemiBold.ttf"
+## Same ornamental font as Options/Main Menu — used only by the "Controls" heading.
+const TITLE_FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
+const SELECTOR_PATH := "res://assets/sprittesheets/HUD/definitivo/Seleccionador.png"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
 ## Special row: restores the bindings declared in project.godot.
 const RESET_ACTION := &"__reset_defaults__"
 
 @export var font_size: int = 22
 @export var text_color: Color = Color(0.96, 0.92, 0.86, 1.0)
-@export var dim_color: Color = Color(0.04, 0.03, 0.05, 0.72)
-@export var panel_color: Color = Color(0.10, 0.08, 0.12, 0.94)
+## Same paper-note palette as options_overlay.gd / confirm_overlay.gd.
+@export var dim_color: Color = Color(0.04, 0.03, 0.05, 0.55)
+@export var panel_color: Color = Color(0.12, 0.10, 0.14, 1.0)
+@export var border_color: Color = Color(0.55, 0.48, 0.40, 0.85)
+@export var shadow_color: Color = Color(0.02, 0.01, 0.03, 0.55)
 
 var _open: bool = false
 var _index: int = 0
 var _listening: bool = false
 var _gamepad_scheme: bool = false
 var _menu_font: Font
+var _title_font: Font
 var _dim: ColorRect
+var _shadow: ColorRect
 var _panel: Panel
 var _margin: MarginContainer
 var _root: VBoxContainer
@@ -30,15 +38,17 @@ var _scheme_label: Label
 var _hint_label: Label
 var _row_labels: Array[Label] = []
 var _value_labels: Array[Label] = []
+var _row_selectors_left: Array[TextureRect] = []
+var _row_selectors_right: Array[TextureRect] = []
 var _row_controls: Array[Control] = []
 var _built: bool = false
 var _nav := MenuNavGate.new()
 var _rows: Array[Dictionary] = []
 var _base_font_size: int = 22
-const _MARGIN_L := 20
-const _MARGIN_R := 20
-const _MARGIN_T := 14
-const _MARGIN_B := 14
+const _MARGIN_L := 40
+const _MARGIN_R := 40
+const _MARGIN_T := 32
+const _MARGIN_B := 32
 const _ROOT_SEP := 6
 
 
@@ -49,6 +59,7 @@ func _ready() -> void:
 	visible = false
 	_base_font_size = font_size
 	_menu_font = load(FONT_PATH) as Font
+	_title_font = load(TITLE_FONT_PATH) as Font
 	_build_rows()
 	_build_ui()
 	resized.connect(_fit_panel)
@@ -67,6 +78,10 @@ func open() -> void:
 	_index = 0
 	visible = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	modulate.a = 0.0
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "modulate:a", 1.0, 0.45)
 	_nav.reset()
 	_detect_initial_scheme()
 	_refresh_values()
@@ -81,6 +96,7 @@ func close() -> void:
 	_listening = false
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modulate.a = 1.0
 	_nav.reset()
 	closed.emit()
 
@@ -218,7 +234,14 @@ func _build_ui() -> void:
 	_dim.color = dim_color
 	_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	_dim.gui_input.connect(_on_dim_gui_input)
 	add_child(_dim)
+
+	_shadow = ColorRect.new()
+	_shadow.name = "Shadow"
+	_shadow.color = shadow_color
+	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shadow)
 
 	# Panel (not PanelContainer): keeps the size we assign instead of growing with content.
 	_panel = Panel.new()
@@ -226,9 +249,9 @@ func _build_ui() -> void:
 	_panel.clip_contents = true
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = panel_color
-	panel_style.border_color = Color(text_color, 0.35)
-	panel_style.set_border_width_all(2)
-	panel_style.set_corner_radius_all(10)
+	panel_style.border_color = border_color
+	panel_style.set_border_width_all(3)
+	panel_style.set_corner_radius_all(2)
 	panel_style.content_margin_left = 0.0
 	panel_style.content_margin_right = 0.0
 	panel_style.content_margin_top = 0.0
@@ -253,7 +276,7 @@ func _build_ui() -> void:
 	_title = Label.new()
 	_title.text = "Controls"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_apply_font(_title, font_size + 4)
+	_apply_title_font(_title, font_size + 4)
 	_root.add_child(_title)
 
 	_scheme_label = Label.new()
@@ -275,7 +298,10 @@ func _build_ui() -> void:
 
 	_row_labels.clear()
 	_value_labels.clear()
+	_row_selectors_left.clear()
+	_row_selectors_right.clear()
 	_row_controls.clear()
+	var selector_tex := load(SELECTOR_PATH) as Texture2D
 	for i in _rows.size():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
@@ -291,6 +317,10 @@ func _build_ui() -> void:
 		)
 		_list.add_child(row)
 		_row_controls.append(row)
+
+		var selector_left := _make_selector(selector_tex, false)
+		row.add_child(selector_left)
+		_row_selectors_left.append(selector_left)
 
 		var name_label := Label.new()
 		name_label.text = str(_rows[i][&"label"])
@@ -308,6 +338,10 @@ func _build_ui() -> void:
 		row.add_child(value_label)
 		_value_labels.append(value_label)
 
+		var selector_right := _make_selector(selector_tex, true)
+		row.add_child(selector_right)
+		_row_selectors_right.append(selector_right)
+
 	_hint_label = Label.new()
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -315,9 +349,30 @@ func _build_ui() -> void:
 	_root.add_child(_hint_label)
 
 
+func _make_selector(tex: Texture2D, flip: bool) -> TextureRect:
+	var selector := TextureRect.new()
+	selector.texture = tex
+	selector.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	selector.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	selector.custom_minimum_size = Vector2(28.0, 28.0)
+	selector.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	selector.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selector.flip_h = flip
+	selector.visible = false
+	selector.modulate = Color(1, 1, 1, 0) # Keeps row width stable while hidden.
+	return selector
+
+
 func _apply_font(label: Label, point_size: int) -> void:
 	if _menu_font != null:
 		label.add_theme_font_override("font", _menu_font)
+	label.add_theme_font_size_override("font_size", point_size)
+	label.add_theme_color_override("font_color", text_color)
+
+
+func _apply_title_font(label: Label, point_size: int) -> void:
+	if _title_font != null:
+		label.add_theme_font_override("font", _title_font)
 	label.add_theme_font_size_override("font_size", point_size)
 	label.add_theme_color_override("font_color", text_color)
 
@@ -355,12 +410,15 @@ func _fit_panel() -> void:
 	var panel_h := minf(chrome + used_list_h, available_h)
 	_panel.size = Vector2(panel_w, panel_h)
 	_panel.position = Vector2((view.x - panel_w) * 0.5, (view.y - panel_h) * 0.5)
+	if _shadow != null:
+		_shadow.size = _panel.size
+		_shadow.position = _panel.position + Vector2(8.0, 10.0)
 	_ensure_selection_visible()
 
 
 func _apply_responsive_fonts() -> void:
 	if _title != null:
-		_apply_font(_title, font_size + 4)
+		_apply_title_font(_title, font_size + 4)
 	if _scheme_label != null:
 		_apply_font(_scheme_label, maxi(font_size - 4, 14))
 	for label in _row_labels:
@@ -372,6 +430,14 @@ func _apply_responsive_fonts() -> void:
 	if _hint_label != null:
 		_apply_font(_hint_label, maxi(font_size - 6, 13))
 	_update_visuals()
+
+
+func _on_dim_gui_input(event: InputEvent) -> void:
+	# Dim clicks do not close — Back only (web-safe, no Esc shortcut).
+	if event is InputEventMouseButton:
+		var mouse := event as InputEventMouseButton
+		if mouse.pressed:
+			accept_event()
 
 
 func _on_row_gui_input(index: int, event: InputEvent) -> void:
@@ -465,3 +531,10 @@ func _update_visuals() -> void:
 		_row_labels[i].add_theme_color_override("font_color", color)
 		if i < _value_labels.size() and _value_labels[i] != null:
 			_value_labels[i].add_theme_color_override("font_color", color)
+		var sel_mod := Color.WHITE if selected else Color(1, 1, 1, 0)
+		if i < _row_selectors_left.size():
+			_row_selectors_left[i].modulate = sel_mod
+			_row_selectors_left[i].visible = true
+		if i < _row_selectors_right.size():
+			_row_selectors_right[i].modulate = sel_mod
+			_row_selectors_right[i].visible = true
