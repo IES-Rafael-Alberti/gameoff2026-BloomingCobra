@@ -26,6 +26,19 @@
 [ext_resource type="PackedScene" uid="uid://vkm1nq6wrpsx" path="res://assets/scenes/props/pesadilla/static/decorative/cans_4.tscn" id="19_cxxf7"]
 [ext_resource type="PackedScene" uid="uid://bbtf0ue3ea7od" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp.tscn" id="20_nvi3s"]
 [ext_resource type="PackedScene" uid="uid://dcryyi5bwuccx" path="res://assets/scenes/props/pesadilla/static/decorative/streetlamp2.tscn" id="20_ps2di"]
+[ext_resource type="PackedScene" uid="uid://c48puy22334gp" path="res://assets/scenes/props/vigilia/static/decorative/flore.tscn" id="26_tkvk3"]
+[ext_resource type="PackedScene" uid="uid://cagsksu4ei6np" path="res://assets/scenes/props/vigilia/static/decorative/flore_2.tscn" id="27_83ili"]
+[ext_resource type="PackedScene" uid="uid://bc44eoyiwuoun" path="res://assets/scenes/props/vigilia/static/decorative/flore_3.tscn" id="28_8dm3l"]
+[ext_resource type="PackedScene" uid="uid://wxk221yr2hy8" path="res://assets/scenes/props/vigilia/static/decorative/cascada.tscn" id="29_obrt8"]
+[ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="30_4g65f"]
+[ext_resource type="PackedScene" uid="uid://bb8i8h8si87dh" path="res://assets/scenes/props/vigilia/static/decorative/bubble_small.tscn" id="31_h0r0m"]
+[ext_resource type="PackedScene" uid="uid://coi0agnps2itj" path="res://assets/scenes/props/vigilia/static/decorative/bubbles.tscn" id="32_oc3ug"]
+[ext_resource type="PackedScene" uid="uid://sijb1eac7mmg" path="res://assets/scenes/props/vigilia/static/decorative/jarron.tscn" id="33_xj268"]
+[ext_resource type="PackedScene" uid="uid://lh63jbqxpb5l" path="res://assets/scenes/props/vigilia/static/decorative/nubes_1.tscn" id="34_k64fi"]
+[ext_resource type="PackedScene" uid="uid://cqj1w0hug8op2" path="res://assets/scenes/props/vigilia/static/decorative/stars.tscn" id="35_i2phf"]
+[ext_resource type="PackedScene" uid="uid://b8moca2dr43yy" path="res://assets/scenes/props/vigilia/static/decorative/star_big_dark.tscn" id="36_fa586"]
+[ext_resource type="PackedScene" uid="uid://dsvc8rjqmcsql" path="res://assets/scenes/props/vigilia/static/decorative/stars_small_light.tscn" id="37_obaiw"]
+[ext_resource type="PackedScene" uid="uid://mkujl1stxgt1" path="res://assets/scenes/props/vigilia/static/decorative/star_big_light.tscn" id="38_d2xql"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_he7pc"]
 texture = ExtResource("13_lidx6")
@@ -60,6 +73,7 @@ map_cell = Vector2i(0, 2)
 script = ExtResource("2_jmrmf")
 
 [node name="Pesadilla" type="Node2D" parent="Switchable" unique_id=966715375]
+visible = false
 
 [node name="periodico3" parent="Switchable/Pesadilla" unique_id=1406632306 instance=ExtResource("3_a1138")]
 position = Vector2(49, -144)
@@ -197,7 +211,6 @@ position = Vector2(-49, 41)
 position = Vector2(89, -59)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
-visible = false
 
 [node name="Tiles" type="TileMapLayer" parent="Switchable/Sueño" unique_id=1715976387]
 position = Vector2(35.6, 6)
@@ -235,6 +248,290 @@ tile_set = SubResource("TileSet_s5hde")
 
 [node name="ButtonVigilia" parent="Switchable/Sueño" unique_id=1756562350 instance=ExtResource("14_16e4l")]
 position = Vector2(183, 117)
+
+[node name="Node2D" type="Node2D" parent="Switchable/Sueño" unique_id=55288206]
+
+[node name="flore" parent="Switchable/Sueño/Node2D" unique_id=1527449161 instance=ExtResource("26_tkvk3")]
+position = Vector2(-99.99999, -32.999996)
+
+[node name="flore2" parent="Switchable/Sueño/Node2D" unique_id=1234664389 instance=ExtResource("26_tkvk3")]
+position = Vector2(-119, -50)
+
+[node name="flore3" parent="Switchable/Sueño/Node2D" unique_id=2126891572 instance=ExtResource("26_tkvk3")]
+position = Vector2(-85, -79)
+
+[node name="flore4" parent="Switchable/Sueño/Node2D" unique_id=2099893291 instance=ExtResource("26_tkvk3")]
+position = Vector2(-59, -40.000004)
+
+[node name="flore5" parent="Switchable/Sueño/Node2D" unique_id=1125710641 instance=ExtResource("26_tkvk3")]
+position = Vector2(-19.000004, -69)
+
+[node name="flore6" parent="Switchable/Sueño/Node2D" unique_id=1723702248 instance=ExtResource("26_tkvk3")]
+position = Vector2(-43, -101)
+
+[node name="flore7" parent="Switchable/Sueño/Node2D" unique_id=37901369 instance=ExtResource("26_tkvk3")]
+position = Vector2(-33, -25.000008)
+
+[node name="flore8" parent="Switchable/Sueño/Node2D" unique_id=2066561870 instance=ExtResource("26_tkvk3")]
+position = Vector2(-154, 15.999996)
+
+[node name="flore9" parent="Switchable/Sueño/Node2D" unique_id=1534182797 instance=ExtResource("26_tkvk3")]
+position = Vector2(-138, 36)
+
+[node name="flore10" parent="Switchable/Sueño/Node2D" unique_id=1405524273 instance=ExtResource("26_tkvk3")]
+position = Vector2(-87, 53)
+
+[node name="flore11" parent="Switchable/Sueño/Node2D" unique_id=2147067468 instance=ExtResource("26_tkvk3")]
+position = Vector2(-124, 118.99999)
+
+[node name="flore12" parent="Switchable/Sueño/Node2D" unique_id=74525978 instance=ExtResource("26_tkvk3")]
+position = Vector2(-79, 101.99999)
+
+[node name="flore13" parent="Switchable/Sueño/Node2D" unique_id=1513398464 instance=ExtResource("26_tkvk3")]
+position = Vector2(-12.000008, 36.000008)
+
+[node name="flore14" parent="Switchable/Sueño/Node2D" unique_id=458634350 instance=ExtResource("26_tkvk3")]
+position = Vector2(48.999996, 57)
+
+[node name="flore15" parent="Switchable/Sueño/Node2D" unique_id=1669790732 instance=ExtResource("26_tkvk3")]
+position = Vector2(16.000004, 71)
+
+[node name="flore16" parent="Switchable/Sueño/Node2D" unique_id=140468311 instance=ExtResource("26_tkvk3")]
+position = Vector2(124, 85)
+
+[node name="flore17" parent="Switchable/Sueño/Node2D" unique_id=915399823 instance=ExtResource("26_tkvk3")]
+position = Vector2(183, 96)
+
+[node name="flore18" parent="Switchable/Sueño/Node2D" unique_id=1551159069 instance=ExtResource("26_tkvk3")]
+position = Vector2(163, 116)
+
+[node name="flore19" parent="Switchable/Sueño/Node2D" unique_id=221301392 instance=ExtResource("26_tkvk3")]
+position = Vector2(151, 40.000008)
+
+[node name="flore20" parent="Switchable/Sueño/Node2D" unique_id=2120225465 instance=ExtResource("26_tkvk3")]
+position = Vector2(88, -8.999996)
+
+[node name="flore21" parent="Switchable/Sueño/Node2D" unique_id=1871781933 instance=ExtResource("26_tkvk3")]
+position = Vector2(46.000008, -112.99999)
+
+[node name="flore22" parent="Switchable/Sueño/Node2D" unique_id=2106728770 instance=ExtResource("26_tkvk3")]
+position = Vector2(-59.999992, -138.99998)
+
+[node name="flore23" parent="Switchable/Sueño/Node2D" unique_id=566206385 instance=ExtResource("26_tkvk3")]
+position = Vector2(18.000002, -25)
+
+[node name="flore24" parent="Switchable/Sueño/Node2D" unique_id=1629299239 instance=ExtResource("26_tkvk3")]
+position = Vector2(187, -144)
+
+[node name="flore25" parent="Switchable/Sueño/Node2D" unique_id=389796346 instance=ExtResource("26_tkvk3")]
+position = Vector2(138, -74)
+
+[node name="flore26" parent="Switchable/Sueño/Node2D" unique_id=1761032271 instance=ExtResource("26_tkvk3")]
+position = Vector2(80, -89.99999)
+
+[node name="flore_2" parent="Switchable/Sueño/Node2D" unique_id=1319309118 instance=ExtResource("27_83ili")]
+position = Vector2(102.99999, -26.999998)
+
+[node name="flore_3" parent="Switchable/Sueño/Node2D" unique_id=516250947 instance=ExtResource("27_83ili")]
+position = Vector2(52.00001, -84)
+
+[node name="flore_4" parent="Switchable/Sueño/Node2D" unique_id=1039610065 instance=ExtResource("27_83ili")]
+position = Vector2(-40.999996, -121)
+
+[node name="flore_5" parent="Switchable/Sueño/Node2D" unique_id=1878377352 instance=ExtResource("27_83ili")]
+position = Vector2(-83, -112)
+
+[node name="flore_6" parent="Switchable/Sueño/Node2D" unique_id=159032177 instance=ExtResource("27_83ili")]
+position = Vector2(-154, -55.000004)
+
+[node name="flore_7" parent="Switchable/Sueño/Node2D" unique_id=2105088936 instance=ExtResource("27_83ili")]
+position = Vector2(-70.00001, -21.000004)
+
+[node name="flore_8" parent="Switchable/Sueño/Node2D" unique_id=69895191 instance=ExtResource("27_83ili")]
+position = Vector2(-19.000004, -42)
+
+[node name="flore_9" parent="Switchable/Sueño/Node2D" unique_id=2000253212 instance=ExtResource("27_83ili")]
+position = Vector2(-59.999996, -89)
+
+[node name="flore_10" parent="Switchable/Sueño/Node2D" unique_id=1837920259 instance=ExtResource("27_83ili")]
+position = Vector2(-119, 14)
+
+[node name="flore_11" parent="Switchable/Sueño/Node2D" unique_id=1906639005 instance=ExtResource("27_83ili")]
+position = Vector2(-117, 43)
+
+[node name="flore_12" parent="Switchable/Sueño/Node2D" unique_id=113958647 instance=ExtResource("27_83ili")]
+position = Vector2(-142, 84)
+
+[node name="flore_13" parent="Switchable/Sueño/Node2D" unique_id=186131509 instance=ExtResource("27_83ili")]
+position = Vector2(-89, 122)
+
+[node name="flore_14" parent="Switchable/Sueño/Node2D" unique_id=2143359461 instance=ExtResource("27_83ili")]
+position = Vector2(46, 90)
+
+[node name="flore_15" parent="Switchable/Sueño/Node2D" unique_id=1721069834 instance=ExtResource("27_83ili")]
+position = Vector2(119.99999, 52.000004)
+
+[node name="flore_16" parent="Switchable/Sueño/Node2D" unique_id=1060698862 instance=ExtResource("27_83ili")]
+position = Vector2(187, 101)
+
+[node name="flore_17" parent="Switchable/Sueño/Node2D" unique_id=64825939 instance=ExtResource("27_83ili")]
+position = Vector2(115.00001, 10.000008)
+
+[node name="flore_18" parent="Switchable/Sueño/Node2D" unique_id=1038111277 instance=ExtResource("27_83ili")]
+position = Vector2(4.0000076, -109.99999)
+
+[node name="flore_19" parent="Switchable/Sueño/Node2D" unique_id=2076265800 instance=ExtResource("27_83ili")]
+position = Vector2(138, -104.00001)
+
+[node name="flore_20" parent="Switchable/Sueño/Node2D" unique_id=272615073 instance=ExtResource("27_83ili")]
+position = Vector2(134, -140)
+
+[node name="flore_21" parent="Switchable/Sueño/Node2D" unique_id=699977154 instance=ExtResource("27_83ili")]
+position = Vector2(86, -66.00001)
+
+[node name="flore_22" parent="Switchable/Sueño/Node2D" unique_id=1527249784 instance=ExtResource("27_83ili")]
+position = Vector2(-146.99998, -14.000004)
+
+[node name="flore_23" parent="Switchable/Sueño/Node2D" unique_id=128770278 instance=ExtResource("28_8dm3l")]
+position = Vector2(45.999996, -12.999999)
+
+[node name="flore_24" parent="Switchable/Sueño/Node2D" unique_id=633729375 instance=ExtResource("28_8dm3l")]
+position = Vector2(108, -79.99999)
+
+[node name="flore_25" parent="Switchable/Sueño/Node2D" unique_id=2089132389 instance=ExtResource("28_8dm3l")]
+position = Vector2(154, -97.00001)
+
+[node name="flore_26" parent="Switchable/Sueño/Node2D" unique_id=1202647450 instance=ExtResource("28_8dm3l")]
+position = Vector2(173, -143)
+
+[node name="flore_27" parent="Switchable/Sueño/Node2D" unique_id=645063112 instance=ExtResource("28_8dm3l")]
+position = Vector2(-75.999985, -36.000008)
+
+[node name="flore_28" parent="Switchable/Sueño/Node2D" unique_id=1921692487 instance=ExtResource("28_8dm3l")]
+position = Vector2(-97, -63)
+
+[node name="flore_29" parent="Switchable/Sueño/Node2D" unique_id=1745218953 instance=ExtResource("28_8dm3l")]
+position = Vector2(-40.000004, -75)
+
+[node name="flore_30" parent="Switchable/Sueño/Node2D" unique_id=1297914711 instance=ExtResource("28_8dm3l")]
+position = Vector2(-23.000002, -53)
+
+[node name="flore_31" parent="Switchable/Sueño/Node2D" unique_id=290543087 instance=ExtResource("28_8dm3l")]
+position = Vector2(-142, 55.999992)
+
+[node name="flore_32" parent="Switchable/Sueño/Node2D" unique_id=1350164449 instance=ExtResource("28_8dm3l")]
+position = Vector2(-86, 88)
+
+[node name="flore_33" parent="Switchable/Sueño/Node2D" unique_id=691732466 instance=ExtResource("28_8dm3l")]
+position = Vector2(-18.000008, 63)
+
+[node name="flore_34" parent="Switchable/Sueño/Node2D" unique_id=81183012 instance=ExtResource("28_8dm3l")]
+position = Vector2(15.999996, 97)
+
+[node name="flore_35" parent="Switchable/Sueño/Node2D" unique_id=1114744403 instance=ExtResource("28_8dm3l")]
+position = Vector2(137.99998, 69)
+
+[node name="flore_36" parent="Switchable/Sueño/Node2D" unique_id=286758133 instance=ExtResource("28_8dm3l")]
+position = Vector2(126.000015, 37)
+
+[node name="flore_37" parent="Switchable/Sueño/Node2D" unique_id=923758301 instance=ExtResource("28_8dm3l")]
+position = Vector2(114.99999, -44.999992)
+
+[node name="flore_38" parent="Switchable/Sueño/Node2D" unique_id=2144355315 instance=ExtResource("28_8dm3l")]
+position = Vector2(17, -69)
+
+[node name="flore_39" parent="Switchable/Sueño/Node2D" unique_id=399964347 instance=ExtResource("28_8dm3l")]
+position = Vector2(40, -101)
+
+[node name="flore_40" parent="Switchable/Sueño/Node2D" unique_id=1711301200 instance=ExtResource("28_8dm3l")]
+position = Vector2(-28.999992, -121)
+
+[node name="flore_41" parent="Switchable/Sueño/Node2D" unique_id=2094611563 instance=ExtResource("28_8dm3l")]
+position = Vector2(-151, -38.000008)
+
+[node name="flore_42" parent="Switchable/Sueño/Node2D" unique_id=166667162 instance=ExtResource("28_8dm3l")]
+position = Vector2(69.999985, -127.99999)
+
+[node name="cascada" parent="Switchable/Sueño/Node2D" unique_id=386451440 instance=ExtResource("29_obrt8")]
+position = Vector2(-48, 101)
+
+[node name="cascada2" parent="Switchable/Sueño/Node2D" unique_id=1305501894 instance=ExtResource("29_obrt8")]
+position = Vector2(85.999985, 101)
+
+[node name="nubes2" parent="Switchable/Sueño/Node2D" unique_id=2055202097 instance=ExtResource("30_4g65f")]
+position = Vector2(-113, 77)
+
+[node name="nubes3" parent="Switchable/Sueño/Node2D" unique_id=1724811445 instance=ExtResource("30_4g65f")]
+position = Vector2(59, -46)
+
+[node name="pompita4" parent="Switchable/Sueño/Node2D" unique_id=275193140 instance=ExtResource("31_h0r0m")]
+position = Vector2(-130, 99)
+
+[node name="pompita5" parent="Switchable/Sueño/Node2D" unique_id=472690684 instance=ExtResource("31_h0r0m")]
+position = Vector2(-153, 73.00001)
+
+[node name="pompa" parent="Switchable/Sueño/Node2D" unique_id=145285363 instance=ExtResource("32_oc3ug")]
+position = Vector2(-150, 115)
+
+[node name="pompa2" parent="Switchable/Sueño/Node2D" unique_id=1773754792 instance=ExtResource("32_oc3ug")]
+position = Vector2(-141, 104)
+
+[node name="pompa3" parent="Switchable/Sueño/Node2D" unique_id=481294294 instance=ExtResource("32_oc3ug")]
+position = Vector2(-159, 78)
+
+[node name="pompa4" parent="Switchable/Sueño/Node2D" unique_id=2031993403 instance=ExtResource("32_oc3ug")]
+position = Vector2(-111, 109)
+
+[node name="pompa5" parent="Switchable/Sueño/Node2D" unique_id=1850305278 instance=ExtResource("32_oc3ug")]
+position = Vector2(-112.00001, 72)
+
+[node name="pompita" parent="Switchable/Sueño/Node2D" unique_id=1472801925 instance=ExtResource("31_h0r0m")]
+position = Vector2(-127, 78)
+
+[node name="pompita2" parent="Switchable/Sueño/Node2D" unique_id=1450001206 instance=ExtResource("31_h0r0m")]
+position = Vector2(-144, 122)
+
+[node name="pompita3" parent="Switchable/Sueño/Node2D" unique_id=874305696 instance=ExtResource("31_h0r0m")]
+position = Vector2(-160, 96)
+
+[node name="jarrón" parent="Switchable/Sueño/Node2D" unique_id=610145607 instance=ExtResource("33_xj268")]
+position = Vector2(-31, -156)
+
+[node name="jarrón2" parent="Switchable/Sueño/Node2D" unique_id=1736916695 instance=ExtResource("33_xj268")]
+position = Vector2(75, -156)
+
+[node name="nube" parent="Switchable/Sueño/Node2D" unique_id=620446245 instance=ExtResource("34_k64fi")]
+position = Vector2(129, 116)
+
+[node name="nube2" parent="Switchable/Sueño/Node2D" unique_id=1408836318 instance=ExtResource("34_k64fi")]
+position = Vector2(-128, -79)
+
+[node name="nubes" parent="Switchable/Sueño/Node2D" unique_id=1098900806 instance=ExtResource("30_4g65f")]
+position = Vector2(109, -125)
+
+[node name="estrella oscura" parent="Switchable/Sueño/Node2D" unique_id=1760854489 instance=ExtResource("35_i2phf")]
+position = Vector2(-26, -88)
+
+[node name="estrella oscura2" parent="Switchable/Sueño/Node2D" unique_id=1802206071 instance=ExtResource("35_i2phf")]
+position = Vector2(-128, -28)
+
+[node name="estrella oscura3" parent="Switchable/Sueño/Node2D" unique_id=1672018435 instance=ExtResource("35_i2phf")]
+position = Vector2(5, -42)
+
+[node name="ESTRELLA oscura" parent="Switchable/Sueño/Node2D" unique_id=327905933 instance=ExtResource("36_fa586")]
+position = Vector2(-61.999996, -59.999996)
+
+[node name="estrella clara" parent="Switchable/Sueño/Node2D" unique_id=1204686382 instance=ExtResource("37_obaiw")]
+position = Vector2(47, 33)
+
+[node name="estrella clara2" parent="Switchable/Sueño/Node2D" unique_id=1155766707 instance=ExtResource("37_obaiw")]
+position = Vector2(-8, 91)
+
+[node name="estrella clara3" parent="Switchable/Sueño/Node2D" unique_id=1614288015 instance=ExtResource("37_obaiw")]
+position = Vector2(148, 58)
+
+[node name="ESTRELLA clara" parent="Switchable/Sueño/Node2D" unique_id=1564871721 instance=ExtResource("38_d2xql")]
+position = Vector2(157.99998, -128.99998)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1872382948]
 
