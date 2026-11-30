@@ -45,7 +45,7 @@ shader_parameter/dust_amount = 0.12
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(6, 13.5)
 
-[node name="Streetlamp" type="StaticBody2D" unique_id=460515401]
+[node name="farola dre" type="StaticBody2D" unique_id=460515401]
 z_index = 1
 scale = Vector2(-1, 1)
 script = ExtResource("1_gf01k")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b8moca2dr43yy"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_l76ww"]
+[ext_resource type="Texture2D" uid="uid://cash7lrye48i8" path="res://assets/sprittesheets/props/definitivo/props_vigilia_2_y.png" id="2_uugvi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujbc3"]
+atlas = ExtResource("2_uugvi")
+region = Rect2(215, 3, 117, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ym1q"]
+size = Vector2(88, 35.25)
+
+[node name="ESTRELLA oscura" type="StaticBody2D" unique_id=327905933]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_l76ww")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=950949937]
+texture = SubResource("AtlasTexture_ujbc3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=112759173]
+position = Vector2(-1, 6)
+shape = SubResource("RectangleShape2D_3ym1q")

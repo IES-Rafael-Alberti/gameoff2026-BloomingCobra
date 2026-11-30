@@ -8,18 +8,19 @@ atlas = ExtResource("2_7ywi7")
 region = Rect2(189, 0, 65, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_decor"]
-size = Vector2(16, 16)
+size = Vector2(30, 41)
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=704718027]
+[node name="botellas" type="StaticBody2D" unique_id=704718027]
 z_index = 1
+scale = Vector2(0.2, 0.2)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_y3rwx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259905834]
 texture_filter = 1
-scale = Vector2(0.2, 0.2)
 texture = SubResource("AtlasTexture_0ys2u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1294316903]
+position = Vector2(-3, -3.5)
 shape = SubResource("RectangleShape2D_decor")

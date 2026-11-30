@@ -8,6 +8,7 @@ const MAIN_MENU_SCENE := "res://assets/scenes/HUD/main_menu.tscn"
 const GAME_SCENE := "res://assets/scenes/game.tscn"
 const FONT_PATH := "res://assets/fonts/MagicalNeverlandRegular-JpRZ7.ttf"
 const MenuNavGate := preload("res://assets/scripts/hud/menu_nav_gate.gd")
+const MenuInput := preload("res://assets/scripts/hud/menu_input.gd")
 const MENU_LABELS: PackedStringArray = ["Resume", "Restart", "Options", "Main Menu"]
 
 @export var menu_font_size: int = 48
@@ -74,11 +75,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_mark_input_handled()
 		return
 
-	if event.is_action_pressed("ui_cancel") and event is InputEventJoypadButton:
+	if MenuInput.is_cancel(event):
 		_set_open(false)
 		_mark_input_handled()
 		return
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_select"):
+	if MenuInput.is_confirm(event):
 		_activate_selection()
 		_mark_input_handled()
 		return

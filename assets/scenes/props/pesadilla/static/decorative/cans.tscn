@@ -5,21 +5,22 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdcrt"]
 atlas = ExtResource("2_jj1fn")
-region = Rect2(92, 0, 91, 86)
+region = Rect2(96, 0, 36, 31)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_decor"]
-size = Vector2(16, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvyf8"]
+radius = 11.0
 
-[node name="DecorativeProp" type="StaticBody2D" unique_id=1406632306]
+[node name="canverde" type="StaticBody2D" unique_id=1406632306]
 z_index = 1
+scale = Vector2(0.2, 0.2)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_86mal")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1665819545]
 texture_filter = 1
-scale = Vector2(0.2, 0.2)
 texture = SubResource("AtlasTexture_wdcrt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803056527]
-shape = SubResource("RectangleShape2D_decor")
+position = Vector2(-2, -2)
+shape = SubResource("CircleShape2D_rvyf8")

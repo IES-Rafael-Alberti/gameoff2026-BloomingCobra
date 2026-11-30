@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cagsksu4ei6np"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_017ov"]
+[ext_resource type="Texture2D" uid="uid://bsg04j7co0pxg" path="res://assets/scenary/decoracionestiles1.png" id="2_30j8x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc0w7"]
+atlas = ExtResource("2_30j8x")
+region = Rect2(559, 266, 73, 52)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ujbc3"]
+radius = 19.999998
+height = 59.999992
+
+[node name="flore_2" type="StaticBody2D" unique_id=1527449161]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_017ov")
+metadata/_custom_type_script = "uid://dgvwro07yrgfh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=992654439]
+texture = SubResource("AtlasTexture_gc0w7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193994679]
+position = Vector2(8.4703295e-22, 7.1054274e-15)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ujbc3")

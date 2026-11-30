@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://34fftfyxx83m"]
+
+[ext_resource type="Script" uid="uid://dgvwro07yrgfh" path="res://assets/scripts/props/static/decorative_prop.gd" id="1_777k5"]
+[ext_resource type="Texture2D" uid="uid://6ej677bqhoio" path="res://assets/sprittesheets/props/definitivo/props_pesadilla_2_y.png" id="2_phqdq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbssc"]
+atlas = ExtResource("2_phqdq")
+region = Rect2(224, 11, 73, 57)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_af3nl"]
+radius = 20.0
+height = 54.5827
+
+[node name="periodico" type="StaticBody2D" unique_id=1406632306]
+z_index = 1
+scale = Vector2(0.3, 0.3)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_777k5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1665819545]
+texture_filter = 1
+texture = SubResource("AtlasTexture_hbssc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=803056527]
+position = Vector2(3, -3)
+rotation = 1.0199382
+shape = SubResource("CapsuleShape2D_af3nl")
