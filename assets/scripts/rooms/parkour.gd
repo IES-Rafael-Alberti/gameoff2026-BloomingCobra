@@ -13,6 +13,8 @@ extends Room
 @export var keep_exit_closed: bool = true
 ## Grace time over a hole before the fall commits (lets the player step back).
 @export var void_coyote_time: float = 0.2
+## Rate at which pending coyote time drains while outside the void (0.25 = 4x slower than it builds).
+@export var void_coyote_recovery: float = 0.25
 ## Shrink / fall beat before teleporting back to the respawn marker.
 @export var void_fall_duration: float = 0.7
 
@@ -60,13 +62,7 @@ func _is_void_exit(player: Node2D) -> bool:
 		return true
 	if player.has_method("is_void_falling") and bool(player.call("is_void_falling")):
 		return true
-	if void_area == null:
-		void_area = get_node_or_null("Void") as Area2D
-	if void_area == null:
-		return false
-	if void_area.overlaps_body(player):
-		return true
-	return false
+	return _player_center_in_void(player)
 
 
 func on_button_unlock() -> void:
@@ -97,23 +93,13 @@ func _setup_void_area() -> void:
 	void_area.monitoring = true
 	void_area.monitorable = false
 
-	if not _void_connected:
-		# Coyote is driven from _physics_process; exiting the hole resets the grace timer.
-		void_area.body_exited.connect(_on_void_body_exited)
-		_void_connected = true
-
-
-func _on_void_body_exited(body: Node) -> void:
-	if body == null or not body.is_in_group("player"):
-		return
-	if not _void_falling:
-		_void_overlap_time = 0.0
-
 
 func _process_void_coyote(delta: float) -> void:
 	var player := _get_player_in_void()
 	if player == null:
-		_void_overlap_time = 0.0
+		# No instant reset: on tightly packed holes that would let the player
+		# launder coyote time by stepping from one strip to the next.
+		_void_overlap_time = maxf(_void_overlap_time - void_coyote_recovery * delta, 0.0)
 		return
 	if player.has_method("is_void_falling") and bool(player.call("is_void_falling")):
 		return
@@ -125,12 +111,52 @@ func _process_void_coyote(delta: float) -> void:
 
 
 func _get_player_in_void() -> Node2D:
-	if void_area == null or not void_area.monitoring:
-		return null
-	for body in void_area.get_overlapping_bodies():
-		if body != null and body.is_in_group("player"):
-			return body as Node2D
+	for player in get_tree().get_nodes_in_group("player"):
+		if player is Node2D and _player_center_in_void(player as Node2D):
+			return player as Node2D
 	return null
+
+
+## Void is checked at the player's collision center, not by body overlap. The
+## old overlap test triggered as soon as a corner of the hitbox touched a void
+## polygon, which made the narrow parkour lanes feel unfair. Center testing
+## effectively widens every lane by half the player's body.
+func _player_center_in_void(player: Node2D) -> bool:
+	if player == null:
+		return false
+	if void_area == null:
+		void_area = get_node_or_null("Void") as Area2D
+	if void_area == null:
+		return false
+	var shape := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var point := shape.global_position if shape != null else player.global_position
+	for child in void_area.get_children():
+		if child is CollisionPolygon2D:
+			var poly_col := child as CollisionPolygon2D
+			if poly_col.disabled:
+				continue
+			var poly := poly_col.polygon
+			if poly.size() >= 3 and Geometry2D.is_point_in_polygon(poly_col.to_local(point), poly):
+				return true
+		elif child is CollisionShape2D:
+			var col := child as CollisionShape2D
+			if col.disabled:
+				continue
+			if _shape_contains_point(col, point):
+				return true
+	return false
+
+
+func _shape_contains_point(col: CollisionShape2D, point: Vector2) -> bool:
+	var shape := col.shape
+	if shape == null:
+		return false
+	var local := col.to_local(point)
+	if shape is RectangleShape2D:
+		return (shape as RectangleShape2D).get_rect().has_point(local)
+	if shape is CircleShape2D:
+		return local.length() <= (shape as CircleShape2D).radius
+	return false
 
 
 func _begin_void_fall(player: Node2D) -> void:

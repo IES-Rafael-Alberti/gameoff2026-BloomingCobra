@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://de83thhisf7hd" path="res://assets/sprittesheets/enemy/definitivo/spriteenemigos5.png" id="4_1lw1n"]
 [ext_resource type="Script" uid="uid://nw5oa7tm7m76" path="res://assets/scripts/enemies/movement/elite/elite.gd" id="7_elite"]
 [ext_resource type="Script" uid="uid://dnvqeiqdbpgc" path="res://assets/scripts/enemies/movement/elite/idle.gd" id="8_idle"]
+[ext_resource type="AudioStream" uid="uid://cmwc1wu2gjoo3" path="res://assets/audio/enemies/sectionsound-shield-block-shortsword-143940.mp3" id="8_m0825"]
 [ext_resource type="Script" uid="uid://4cj3j1tnhrbs" path="res://assets/scripts/enemies/movement/elite/aggressive.gd" id="9_aggro"]
 [ext_resource type="Script" uid="uid://xqgw5j8x14os" path="res://assets/scripts/enemies/movement/elite/resting.gd" id="10_rest"]
 [ext_resource type="Script" uid="uid://bism3f18lkdtx" path="res://assets/scripts/enemies/movement/elite/charge_attack.gd" id="11_charge"]
@@ -427,6 +428,7 @@ script = ExtResource("2_1ngwm")
 [node name="SfxPlayer" type="Node2D" parent="." unique_id=1457736907]
 script = ExtResource("2_sfx")
 standard = ExtResource("11_x6lku")
+block_sfx = ExtResource("8_m0825")
 
 [node name="Elite" type="Node" parent="." unique_id=1966920871]
 script = ExtResource("7_elite")

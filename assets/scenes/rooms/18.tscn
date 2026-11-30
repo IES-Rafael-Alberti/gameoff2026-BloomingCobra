@@ -465,7 +465,7 @@ starts_open = true
 
 [node name="BarreraVigila" type="TileMapLayer" parent="Switchable/Sueño" unique_id=800746556]
 scale = Vector2(0.05, 0.05)
-tile_map_data = PackedByteArray("AAD//wEAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAD//wMAAAAAAAIAAAD//wIAAAAAAAIAAAD//wQAAAAAAAIAAAD//wUAAAAAAAMAAAAAAAUAAAABAAEAAAABAAUAAAACAAMAAAABAAMAAAAAAAIAAAABAAIAAAAAAAIAAAABAAQAAAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAD//wMAAAAAAAIAAAD//wIAAAAAAAIAAAD//wQAAAAAAAIAAAD//wUAAAAAAAMAAAABAAUAAAACAAMAAAABAAMAAAAAAAIAAAABAAIAAAAAAAIAAAABAAQAAAAAAAIAAAA=")
 tile_set = SubResource("TileSet_3fq0x")
 
 [node name="PickupAttackBoost" parent="Switchable/Sueño" unique_id=1610691848 instance=ExtResource("10_80kjk")]
@@ -625,7 +625,7 @@ script = ExtResource("7_sxj83")
 enemy_scene = ExtResource("10_atjvn")
 
 [node name="EnemySpawnpoint6" type="Marker2D" parent="." unique_id=405439041]
-position = Vector2(73, 355)
+position = Vector2(-46, 287)
 script = ExtResource("7_sxj83")
 enemy_scene = ExtResource("10_atjvn")
 

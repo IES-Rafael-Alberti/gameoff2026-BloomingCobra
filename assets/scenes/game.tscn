@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://hf5f1tea50hi" path="res://assets/audio/music/Memory_Ambient.ogg" id="6_s2rys"]
 [ext_resource type="AudioStream" uid="uid://nut44bhy45sf" path="res://assets/audio/music/Final_Boss.ogg" id="7_fc420"]
 [ext_resource type="PackedScene" path="res://assets/scenes/HUD/map_overlay.tscn" id="16_map"]
-[ext_resource type="PackedScene" path="res://assets/scenes/HUD/health_bar.tscn" id="17_hp"]
+[ext_resource type="PackedScene" uid="uid://cq8d34uxp0yaa" path="res://assets/scenes/HUD/health_bar.tscn" id="17_hp"]
 [ext_resource type="Script" uid="uid://cubeh2wh4qdcc" path="res://assets/scripts/sfx/general_sfx.gd" id="18_sfx"]
 [ext_resource type="AudioStream" uid="uid://crbieoj4wi1fq" path="res://assets/audio/general/Shift.wav" id="19_shift"]
 [ext_resource type="Script" uid="uid://c1h4s6dj62gua" path="res://assets/scripts/game/room_manager.gd" id="20_room_mgr"]
@@ -19,7 +19,7 @@
 [node name="Game" type="Node2D" unique_id=1003574173]
 script = ExtResource("1_game")
 shift_cooldown_to_vigilia = 1.0
-shift_cooldown_to_pesadilla = 4.0
+shift_cooldown_to_pesadilla = 2.5
 
 [node name="SfxGeneral" type="Node2D" parent="." unique_id=1190624796]
 script = ExtResource("18_sfx")

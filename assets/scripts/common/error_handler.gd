@@ -39,6 +39,8 @@ func _ensure_input_actions() -> void:
 	_bind_key_action(&"toggle_pause", [KEY_E])
 	_bind_joypad_axis_action(&"toggle_map", JOY_AXIS_TRIGGER_LEFT, 1.0)
 	_bind_joypad_button_action(&"toggle_pause", JOY_BUTTON_START)
+	_bind_key_action(&"camera_overview", [KEY_Q])
+	_bind_joypad_button_action(&"camera_overview", JOY_BUTTON_LEFT_SHOULDER)
 	# Menus: Xbox A confirm, B back (also covers PS Cross / Circle via SDL map).
 	_bind_joypad_button_action(&"ui_accept", JOY_BUTTON_A)
 	_bind_joypad_button_action(&"ui_select", JOY_BUTTON_A)
