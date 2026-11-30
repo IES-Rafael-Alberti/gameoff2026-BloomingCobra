@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bnjkxhgyfy8mc" path="res://assets/scripts/rooms/safe.gd" id="1_k74wi"]
 [ext_resource type="PackedScene" uid="uid://cb5rvks5i5aea" path="res://assets/scenes/props/vigilia/interactive/doorVigilia.tscn" id="2_k74wi"]
+[ext_resource type="PackedScene" uid="uid://bc44eoyiwuoun" path="res://assets/scenes/props/vigilia/static/decorative/flore_3.tscn" id="3_cigb3"]
 [ext_resource type="Shader" uid="uid://6p4fxek8qx0s" path="res://assets/shaders/celestial_pool.gdshader" id="3_p8uab"]
+[ext_resource type="PackedScene" uid="uid://wjjl17qr8ipw" path="res://assets/scenes/props/vigilia/static/decorative/piso.tscn" id="4_8bkgl"]
 [ext_resource type="Shader" uid="uid://dql88870gaqc8" path="res://assets/shaders/celestial_beam.gdshader" id="4_k74wi"]
+[ext_resource type="PackedScene" uid="uid://cagsksu4ei6np" path="res://assets/scenes/props/vigilia/static/decorative/flore_2.tscn" id="4_uc7st"]
+[ext_resource type="PackedScene" uid="uid://sijb1eac7mmg" path="res://assets/scenes/props/vigilia/static/decorative/jarron.tscn" id="5_6jfki"]
+[ext_resource type="PackedScene" uid="uid://c48puy22334gp" path="res://assets/scenes/props/vigilia/static/decorative/flore.tscn" id="5_702ev"]
 [ext_resource type="Texture2D" uid="uid://bofmusj07iwon" path="res://assets/scenary/tilesetsafezoneRed.png" id="5_o0j8m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r37uk"]
@@ -147,9 +152,182 @@ scale = Vector2(0.3, 0.3)
 tile_map_data = PackedByteArray("AAABAP7/AAABAAEAAAABAP//AAABAAEAAAABAAAAAAABAAEAAAAAAP7/AAAHAAQAAAAAAP//AAAHAAUAAAAAAAAAAAAHAAYAAAD8//3/AAAAAAAAAAD8//7/AAAAAAEAAAD8////AAAAAAEAAAD8/wAAAAAAAAEAAAD8/wEAAAAAAAIAAAD9//3/AAABAAAAAAD9//7/AAABAAEAAAD9////AAABAAEAAAD9/wAAAAABAAEAAAD9/wEAAAABAAIAAAD+//3/AAABAAAAAAD+//7/AAAFAAQAAAD+////AAAFAAUAAAD+/wAAAAAFAAYAAAD+/wEAAAABAAIAAAD///3/AAABAAAAAAD///7/AAAGAAQAAAD/////AAAGAAUAAAD//wAAAAAGAAYAAAD//wEAAAABAAIAAAAAAP3/AAABAAAAAAAAAAEAAAABAAIAAAABAP3/AAABAAAAAAABAAEAAAABAAIAAAACAP3/AAACAAAAAAACAP7/AAACAAEAAAACAP//AAACAAEAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAA=")
 tile_set = SubResource("TileSet_8bkgl")
 
+[node name="flore" type="Node2D" parent="SafeRoom" unique_id=1719363148]
+
+[node name="flore_3" parent="SafeRoom/flore" unique_id=1527449161 instance=ExtResource("3_cigb3")]
+position = Vector2(-49.999996, -54.999996)
+
+[node name="flore_4" parent="SafeRoom/flore" unique_id=1666433048 instance=ExtResource("3_cigb3")]
+position = Vector2(-65, -50.000004)
+
+[node name="flore_5" parent="SafeRoom/flore" unique_id=998447919 instance=ExtResource("3_cigb3")]
+position = Vector2(-53, -29.000002)
+
+[node name="flore_6" parent="SafeRoom/flore" unique_id=503845021 instance=ExtResource("3_cigb3")]
+position = Vector2(-10.000004, -55)
+
+[node name="flore_7" parent="SafeRoom/flore" unique_id=1981300875 instance=ExtResource("3_cigb3")]
+position = Vector2(3.999999, -36)
+
+[node name="flore_8" parent="SafeRoom/flore" unique_id=1338398661 instance=ExtResource("3_cigb3")]
+position = Vector2(54.999996, -56)
+
+[node name="flore_9" parent="SafeRoom/flore" unique_id=1842922473 instance=ExtResource("3_cigb3")]
+position = Vector2(69, -38)
+
+[node name="flore_10" parent="SafeRoom/flore" unique_id=644488188 instance=ExtResource("3_cigb3")]
+position = Vector2(60, 7.999996)
+
+[node name="flore_11" parent="SafeRoom/flore" unique_id=790458722 instance=ExtResource("3_cigb3")]
+position = Vector2(30.000002, -47.999996)
+
+[node name="flore_12" parent="SafeRoom/flore" unique_id=725102259 instance=ExtResource("3_cigb3")]
+position = Vector2(-33.999992, 5.999996)
+
+[node name="flore_13" parent="SafeRoom/flore" unique_id=1020661173 instance=ExtResource("3_cigb3")]
+position = Vector2(-33, -29.999996)
+
+[node name="flore_14" parent="SafeRoom/flore" unique_id=531977736 instance=ExtResource("3_cigb3")]
+position = Vector2(-58, -70)
+
+[node name="flore_15" parent="SafeRoom/flore" unique_id=2079438494 instance=ExtResource("3_cigb3")]
+position = Vector2(-84, -50)
+
+[node name="flore_16" parent="SafeRoom/flore" unique_id=379570842 instance=ExtResource("3_cigb3")]
+position = Vector2(-75, -76)
+
+[node name="flore_17" parent="SafeRoom/flore" unique_id=622896424 instance=ExtResource("3_cigb3")]
+position = Vector2(-67, 18.999992)
+
+[node name="flore_18" parent="SafeRoom/flore" unique_id=1645735049 instance=ExtResource("3_cigb3")]
+position = Vector2(-52, 46)
+
+[node name="flore_19" parent="SafeRoom/flore" unique_id=1351010121 instance=ExtResource("3_cigb3")]
+position = Vector2(-51, -8.999998)
+
+[node name="flore_20" parent="SafeRoom/flore" unique_id=522160371 instance=ExtResource("3_cigb3")]
+position = Vector2(6.999996, 17)
+
+[node name="flore_21" parent="SafeRoom/flore" unique_id=1466576634 instance=ExtResource("3_cigb3")]
+position = Vector2(73.999985, 26)
+
+[node name="flore_22" parent="SafeRoom/flore" unique_id=882169345 instance=ExtResource("3_cigb3")]
+position = Vector2(69, 43)
+
+[node name="flore_23" parent="SafeRoom/flore" unique_id=614384076 instance=ExtResource("3_cigb3")]
+position = Vector2(98, 16.000002)
+
+[node name="flore_24" parent="SafeRoom/flore" unique_id=92413497 instance=ExtResource("3_cigb3")]
+position = Vector2(70, -16.999994)
+
+[node name="flore_25" parent="SafeRoom/flore" unique_id=1667089920 instance=ExtResource("3_cigb3")]
+position = Vector2(100, -45)
+
+[node name="flore_26" parent="SafeRoom/flore" unique_id=1777668574 instance=ExtResource("3_cigb3")]
+position = Vector2(81, -69)
+
+[node name="flore_2" parent="SafeRoom/flore" unique_id=1455897452 instance=ExtResource("4_uc7st")]
+position = Vector2(-30.999998, -12.999999)
+
+[node name="flore_27" parent="SafeRoom/flore" unique_id=1565965241 instance=ExtResource("4_uc7st")]
+position = Vector2(-17, -40)
+
+[node name="flore_28" parent="SafeRoom/flore" unique_id=1693380402 instance=ExtResource("4_uc7st")]
+position = Vector2(-42, -45)
+
+[node name="flore_29" parent="SafeRoom/flore" unique_id=565238187 instance=ExtResource("4_uc7st")]
+position = Vector2(-42, -67)
+
+[node name="flore_30" parent="SafeRoom/flore" unique_id=1072240142 instance=ExtResource("4_uc7st")]
+position = Vector2(8.999996, -57)
+
+[node name="flore_31" parent="SafeRoom/flore" unique_id=1025705891 instance=ExtResource("4_uc7st")]
+position = Vector2(31.999998, -62)
+
+[node name="flore_32" parent="SafeRoom/flore" unique_id=500773539 instance=ExtResource("4_uc7st")]
+position = Vector2(45.999996, -36)
+
+[node name="flore_33" parent="SafeRoom/flore" unique_id=610536953 instance=ExtResource("4_uc7st")]
+position = Vector2(59, -74)
+
+[node name="flore_34" parent="SafeRoom/flore" unique_id=1369131929 instance=ExtResource("4_uc7st")]
+position = Vector2(94, -70)
+
+[node name="flore_35" parent="SafeRoom/flore" unique_id=329192000 instance=ExtResource("4_uc7st")]
+position = Vector2(108, -54)
+
+[node name="flore_36" parent="SafeRoom/flore" unique_id=327613784 instance=ExtResource("4_uc7st")]
+position = Vector2(84, -29.000002)
+
+[node name="flore_37" parent="SafeRoom/flore" unique_id=621583666 instance=ExtResource("4_uc7st")]
+position = Vector2(108, 19.999994)
+
+[node name="flore_38" parent="SafeRoom/flore" unique_id=318607970 instance=ExtResource("4_uc7st")]
+position = Vector2(96, 35)
+
+[node name="flore_39" parent="SafeRoom/flore" unique_id=1301247405 instance=ExtResource("4_uc7st")]
+position = Vector2(29.000008, 40)
+
+[node name="flore_40" parent="SafeRoom/flore" unique_id=1829154148 instance=ExtResource("4_uc7st")]
+position = Vector2(-18.999996, 19.000002)
+
+[node name="flore_41" parent="SafeRoom/flore" unique_id=1108523253 instance=ExtResource("4_uc7st")]
+position = Vector2(-48, 22)
+
+[node name="flore_42" parent="SafeRoom/flore" unique_id=1866113873 instance=ExtResource("4_uc7st")]
+position = Vector2(-66, 41)
+
+[node name="flore_43" parent="SafeRoom/flore" unique_id=231525004 instance=ExtResource("4_uc7st")]
+position = Vector2(19.999992, -29.999992)
+
+[node name="flore_44" parent="SafeRoom/flore" unique_id=1191051276 instance=ExtResource("4_uc7st")]
+position = Vector2(-7.999998, -26)
+
+[node name="flore_45" parent="SafeRoom/flore" unique_id=396362793 instance=ExtResource("4_uc7st")]
+position = Vector2(52, -15.000001)
+
+[node name="flore_46" parent="SafeRoom/flore" unique_id=695629141 instance=ExtResource("4_uc7st")]
+position = Vector2(21.000002, 6.999997)
+
+[node name="flore2" parent="SafeRoom/flore" unique_id=742019978 instance=ExtResource("5_702ev")]
+position = Vector2(-15.999999, 2.9999998)
+
+[node name="flore3" parent="SafeRoom/flore" unique_id=1779659968 instance=ExtResource("5_702ev")]
+position = Vector2(15.999999, -41.999996)
+
+[node name="flore4" parent="SafeRoom/flore" unique_id=1251879130 instance=ExtResource("5_702ev")]
+position = Vector2(-47.999996, -18.000002)
+
+[node name="flore5" parent="SafeRoom/flore" unique_id=1456424665 instance=ExtResource("5_702ev")]
+position = Vector2(57.999996, -28)
+
+[node name="flore6" parent="SafeRoom/flore" unique_id=518163989 instance=ExtResource("5_702ev")]
+position = Vector2(78.99999, -52)
+
+[node name="flore7" parent="SafeRoom/flore" unique_id=427827392 instance=ExtResource("5_702ev")]
+position = Vector2(75.00001, 7.999996)
+
+[node name="flore8" parent="SafeRoom/flore" unique_id=545378783 instance=ExtResource("5_702ev")]
+position = Vector2(94, 47)
+
+[node name="flore9" parent="SafeRoom/flore" unique_id=318170391 instance=ExtResource("5_702ev")]
+position = Vector2(-5.9999924, 46)
+
+[node name="flore10" parent="SafeRoom/flore" unique_id=876006630 instance=ExtResource("5_702ev")]
+position = Vector2(-45.999996, 33)
+
+[node name="flore11" parent="SafeRoom/flore" unique_id=1074714767 instance=ExtResource("5_702ev")]
+position = Vector2(-49, 8.000002)
+
+[node name="flore12" parent="SafeRoom/flore" unique_id=404745483 instance=ExtResource("5_702ev")]
+position = Vector2(78.99999, -7.999998)
+
+[node name="flore13" parent="SafeRoom/flore" unique_id=619227305 instance=ExtResource("5_702ev")]
+position = Vector2(-28.999985, -50.999992)
+
 [node name="DoorOeste" parent="SafeRoom" unique_id=850193153 instance=ExtResource("2_k74wi")]
 process_mode = 3
-position = Vector2(-102, -18)
+position = Vector2(-103, -12)
 disable_mode = 2
 collision_layer = 8
 door_id = &"22O"
@@ -168,6 +346,42 @@ target_room = "uid://c2ee6wvop3dtf"
 target_door_id = &"23O"
 starts_open = true
 orientation = 1
+
+[node name="static props" type="Node2D" parent="SafeRoom" unique_id=127689337]
+
+[node name="piso" parent="SafeRoom/static props" unique_id=261379991 instance=ExtResource("4_8bkgl")]
+position = Vector2(11, -13)
+rotation = -1.5707964
+
+[node name="jarrón" parent="SafeRoom/static props" unique_id=610145607 instance=ExtResource("5_6jfki")]
+position = Vector2(-76, -75)
+
+[node name="jarrón2" parent="SafeRoom/static props" unique_id=115835064 instance=ExtResource("5_6jfki")]
+position = Vector2(108, -75)
+
+[node name="jarrón3" parent="SafeRoom/static props" unique_id=1209245528 instance=ExtResource("5_6jfki")]
+position = Vector2(108, 40)
+
+[node name="jarrón4" parent="SafeRoom/static props" unique_id=425889481 instance=ExtResource("5_6jfki")]
+position = Vector2(-80, 40)
+
+[node name="jarrón5" parent="SafeRoom/static props" unique_id=1330813093 instance=ExtResource("5_6jfki")]
+position = Vector2(-19, 41)
+
+[node name="jarrón6" parent="SafeRoom/static props" unique_id=2027656730 instance=ExtResource("5_6jfki")]
+position = Vector2(14, 41)
+
+[node name="jarrón7" parent="SafeRoom/static props" unique_id=1405452999 instance=ExtResource("5_6jfki")]
+position = Vector2(47, 41)
+
+[node name="jarrón8" parent="SafeRoom/static props" unique_id=1643859343 instance=ExtResource("5_6jfki")]
+position = Vector2(-19, -76)
+
+[node name="jarrón9" parent="SafeRoom/static props" unique_id=188268930 instance=ExtResource("5_6jfki")]
+position = Vector2(14, -76)
+
+[node name="jarrón10" parent="SafeRoom/static props" unique_id=1409966047 instance=ExtResource("5_6jfki")]
+position = Vector2(47, -76)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1449812764]
 
