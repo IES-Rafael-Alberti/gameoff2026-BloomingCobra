@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://cb53rf5fgd5h5" path="res://assets/scenes/props/vigilia/static/decorative/nubes_2.tscn" id="30_8bnnt"]
 [ext_resource type="PackedScene" uid="uid://do576awdho832" path="res://assets/scenes/props/tutorials/teclado/yourlife.tscn" id="33_alhyr"]
 [ext_resource type="PackedScene" uid="uid://c7jam4ekxcxlw" path="res://assets/scenes/props/tutorials/mando/yourlife_mando.tscn" id="34_l8ems"]
+[ext_resource type="Script" uid="uid://b7k2m4p9s1t6v" path="res://assets/scripts/props/tutorial/tutorial_input_prompt.gd" id="99_tutprompt"]
 
 [node name="13" type="Node2D" unique_id=65810185]
 script = ExtResource("1_xbpoo")
@@ -182,11 +183,13 @@ position = Vector2(-138.99998, -166.99998)
 position = Vector2(149.99995, -139)
 
 [node name="tutorial teclado" type="Node2D" parent="Switchable/Pesadilla" unique_id=36940092]
+script = ExtResource("99_tutprompt")
 
 [node name="shift" parent="Switchable/Pesadilla/tutorial teclado" unique_id=486475601 instance=ExtResource("17_rhknw")]
 position = Vector2(90, -294)
 
 [node name="tutorial mando" type="Node2D" parent="Switchable/Pesadilla" unique_id=875819757]
+script = ExtResource("99_tutprompt")
 visible = false
 
 [node name="shift mando" parent="Switchable/Pesadilla/tutorial mando" unique_id=1651528646 instance=ExtResource("18_sdlu3")]
@@ -613,11 +616,13 @@ position = Vector2(-75, -292)
 position = Vector2(137, -127)
 
 [node name="tutorial teclado" type="Node2D" parent="Switchable/Sueño" unique_id=919723240]
+script = ExtResource("99_tutprompt")
 
 [node name="yourlife" parent="Switchable/Sueño/tutorial teclado" unique_id=2084057775 instance=ExtResource("33_alhyr")]
 position = Vector2(83, -294)
 
 [node name="tutorial mando" type="Node2D" parent="Switchable/Sueño" unique_id=1872962759]
+script = ExtResource("99_tutprompt")
 visible = false
 
 [node name="yourlife mando" parent="Switchable/Sueño/tutorial mando" unique_id=638264822 instance=ExtResource("34_l8ems")]

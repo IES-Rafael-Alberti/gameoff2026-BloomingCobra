@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://bb8i8h8si87dh" path="res://assets/scenes/props/vigilia/static/decorative/bubble_small.tscn" id="37_3yxcs"]
 [ext_resource type="PackedScene" uid="uid://do576awdho832" path="res://assets/scenes/props/tutorials/teclado/yourlife.tscn" id="40_bwlwj"]
 [ext_resource type="PackedScene" uid="uid://c7jam4ekxcxlw" path="res://assets/scenes/props/tutorials/mando/yourlife_mando.tscn" id="41_liyrn"]
+[ext_resource type="Script" uid="uid://b7k2m4p9s1t6v" path="res://assets/scripts/props/tutorial/tutorial_input_prompt.gd" id="99_tutprompt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6rgmr"]
 texture = ExtResource("9_miwsv")
@@ -242,15 +243,17 @@ position = Vector2(88, -270)
 position = Vector2(-45, -401)
 
 [node name="tutorial teclado" type="Node2D" parent="Switchable/Pesadilla" unique_id=1825520311]
+script = ExtResource("99_tutprompt")
 
 [node name="shift" parent="Switchable/Pesadilla/tutorial teclado" unique_id=486475601 instance=ExtResource("20_hfhek")]
 position = Vector2(-93, -445)
 
-[node name="tutprial mando" type="Node2D" parent="Switchable/Pesadilla" unique_id=745959910]
+[node name="tutorial mando" type="Node2D" parent="Switchable/Pesadilla" unique_id=745959910]
+script = ExtResource("99_tutprompt")
 visible = false
 position = Vector2(8, 0)
 
-[node name="shift mando" parent="Switchable/Pesadilla/tutprial mando" unique_id=1651528646 instance=ExtResource("21_yiagm")]
+[node name="shift mando" parent="Switchable/Pesadilla/tutorial mando" unique_id=1651528646 instance=ExtResource("21_yiagm")]
 position = Vector2(-86, -388)
 
 [node name="Sueño" type="Node2D" parent="Switchable" unique_id=1018947006]
@@ -837,11 +840,13 @@ position = Vector2(-21, -463)
 position = Vector2(90, -280)
 
 [node name="tutorial teclado" type="Node2D" parent="Switchable/Sueño" unique_id=2036069328]
+script = ExtResource("99_tutprompt")
 
 [node name="yourlife" parent="Switchable/Sueño/tutorial teclado" unique_id=2084057775 instance=ExtResource("40_bwlwj")]
 position = Vector2(-92, -445.00003)
 
 [node name="tutorial mando" type="Node2D" parent="Switchable/Sueño" unique_id=934116609]
+script = ExtResource("99_tutprompt")
 visible = false
 position = Vector2(8, 0)
 
