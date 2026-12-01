@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://760bagndcibj" path="res://assets/scenes/props/tutorials/teclado/map.tscn" id="15_y6b3f"]
 [ext_resource type="PackedScene" uid="uid://dpf3c1hbx45s5" path="res://assets/scenes/props/tutorials/mando/izq_mando.tscn" id="16_gd2sl"]
 [ext_resource type="PackedScene" uid="uid://d1vnggfy2wmxc" path="res://assets/scenes/props/tutorials/mando/dre_mando.tscn" id="17_y6b3f"]
+[ext_resource type="Script" uid="uid://b7k2m4p9s1t6v" path="res://assets/scripts/props/tutorial/tutorial_input_prompt.gd" id="99_tutprompt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_75ji7"]
 texture = ExtResource("5_n43g8")
@@ -1186,6 +1187,7 @@ position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_gate_approach")
 
 [node name="tutorial teclado" type="Node2D" parent="SafeRoom" unique_id=418873329]
+script = ExtResource("99_tutprompt")
 position = Vector2(-23, 32)
 
 [node name="move" parent="SafeRoom/tutorial teclado" unique_id=1559815434 instance=ExtResource("11_emamm")]
@@ -1204,6 +1206,7 @@ position = Vector2(-61.000004, -38)
 position = Vector2(-75, -5)
 
 [node name="tutorial mando" type="Node2D" parent="SafeRoom" unique_id=502379176]
+script = ExtResource("99_tutprompt")
 visible = false
 position = Vector2(-23, 21)
 

@@ -145,6 +145,9 @@ func handle_input(_event: InputEvent) -> bool:
 
 
 func _detect_initial_scheme() -> void:
+	if GameSettings != null and GameSettings.has_method("is_gamepad_scheme"):
+		_gamepad_scheme = bool(GameSettings.call("is_gamepad_scheme"))
+		return
 	_gamepad_scheme = not Input.get_connected_joypads().is_empty()
 	for pad in Input.get_connected_joypads():
 		if Input.is_joy_known(pad):
