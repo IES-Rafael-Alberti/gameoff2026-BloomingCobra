@@ -24,19 +24,20 @@ const studio := "A game by Blooming Cobra Studio"
 const event_line := "Made for Game Off 2026"
 const final_line := "Thank you for playing."
 
-@export var logo_texture: Texture2D = preload("res://assets/sprittesheets/HUD/definitivo/inicio_bloomingcobra.png")
+@export var logo_texture: Texture2D = preload("res://assets/sprittesheets/HUD/definitivo/blooming_cobra_logo_grande.png")
 const logo_width := 340.0
 
-const artists: PackedStringArray = ["Placeholder"]
-const programmers: PackedStringArray = ["Placeholder"]
-const producer: PackedStringArray = ["Placeholder"]
-const designer: PackedStringArray = ["Placeholder"]
-const marketing: PackedStringArray = ["Placeholder"]
-const game_testing: PackedStringArray = ["Placeholder"]
+const art: PackedStringArray = ["Lead artist: Hugo Marín 'Hirileo' \nArtist: Yon Rincón 'Perenene'\nSecondary Artist: Clares Parro 'Palizarobot'"]
+const programming: PackedStringArray = ["Lead Programmer: 'Carame05'\nProgrammer: Clares Parro 'Palizarobot'"]
+const production: PackedStringArray = ["Production lead: Clares Parro 'Palizarobot'"]
+const game_design: PackedStringArray = ["Lead Designer: Yon Rincón 'Perenne' \nDesigner: Clares Parro 'Palizarobot'"]
+const audio: PackedStringArray = ["Audio: Clares Parro 'Palizarobot'"]
+const marketing: PackedStringArray = ["Marketing: Hugo Marín 'Hirileo'"]
 const special_thanks: PackedStringArray = [
-	"Espacio en blanco",
-	"Espacio en blanco",
-	"Espabio en blanco",
+	"Nihilex (Audio packs)",
+	"Aervi (Music loops)",
+	"Dohsk (Audio packs)",
+	"Alkakrab (Music loops)"	
 ]
 
 @onready var _motes: Control = $Motes
@@ -124,12 +125,12 @@ func _build_content() -> void:
 	_add_label(event_line, BODY_FONT, 16, MUTED_COLOR)
 	_add_spacer(22.0)
 
-	_add_section("Artists", artists)
-	_add_section("Programmers", programmers)
-	_add_section("Producer", producer)
-	_add_section("Designer", designer)
+	_add_section("Art", art)
+	_add_section("Programming", programming)
+	_add_section("Production", production)
+	_add_section("Game Design", game_design)
+	_add_section("Audio", audio)
 	_add_section("Marketing", marketing)
-	_add_section("Game Testing", game_testing)
 
 	_add_spacer(18.0)
 	_add_section("Special Thanks", special_thanks)
