@@ -145,6 +145,25 @@ func _apply() -> void:
 
 
 func _set_subtree_collisions(node: Node, enabled: bool) -> void:
+	# Device-toggled tutorial prompts manage their own visibility/collisions.
+	if node.is_in_group("tutorial_device_prompt") and node is CanvasItem:
+		if not enabled:
+			if node is CollisionShape2D:
+				(node as CollisionShape2D).set_deferred("disabled", true)
+			elif node is CollisionPolygon2D:
+				(node as CollisionPolygon2D).set_deferred("disabled", true)
+			for child in node.get_children():
+				_set_subtree_collisions(child, false)
+			return
+		if not (node as CanvasItem).visible:
+			if node is CollisionShape2D:
+				(node as CollisionShape2D).set_deferred("disabled", true)
+			elif node is CollisionPolygon2D:
+				(node as CollisionPolygon2D).set_deferred("disabled", true)
+			for child in node.get_children():
+				_set_subtree_collisions(child, false)
+			return
+
 	if node is CollisionShape2D:
 		(node as CollisionShape2D).set_deferred("disabled", not enabled)
 	elif node is CollisionPolygon2D:

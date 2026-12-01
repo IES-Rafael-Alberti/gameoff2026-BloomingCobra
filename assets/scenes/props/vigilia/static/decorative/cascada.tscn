@@ -10,6 +10,50 @@ region = Rect2(3, 520, 126, 489)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ym1q"]
 size = Vector2(103, 464)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_splash"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_droplet"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_droplet"]
+gradient = SubResource("Gradient_droplet")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_splash"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(0.75, 0.93, 1, 0, 0.85, 0.97, 1, 0.9, 0.65, 0.88, 1, 0.55, 0.8, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_splash"]
+gradient = SubResource("Gradient_splash")
+
+[sub_resource type="Curve" id="Curve_splash_scale"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_splash_scale"]
+curve = SubResource("Curve_splash_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_splash"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(50, 4, 1)
+direction = Vector3(0, -1, 0)
+spread = 85.0
+initial_velocity_min = 55.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 260, 0)
+scale_min = 0.7
+scale_max = 1.8
+scale_curve = SubResource("CurveTexture_splash_scale")
+color_ramp = SubResource("GradientTexture1D_splash")
+
 [node name="cascada" type="StaticBody2D" unique_id=386451440]
 scale = Vector2(0.4, 0.4)
 script = ExtResource("1_i33u0")
@@ -21,3 +65,15 @@ texture = SubResource("AtlasTexture_ujbc3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535894380]
 position = Vector2(2.5, -3)
 shape = SubResource("RectangleShape2D_3ym1q")
+
+[node name="Splash" type="GPUParticles2D" parent="." unique_id=990012001]
+z_index = 1
+material = SubResource("CanvasItemMaterial_splash")
+position = Vector2(0, 157.50003)
+amount = 16
+texture = SubResource("GradientTexture2D_droplet")
+lifetime = 0.75
+preprocess = 0.4
+randomness = 0.35
+visibility_rect = Rect2(-90, -120, 180, 180)
+process_material = SubResource("ParticleProcessMaterial_splash")

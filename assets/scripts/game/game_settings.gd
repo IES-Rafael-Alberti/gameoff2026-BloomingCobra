@@ -74,6 +74,9 @@ var camera_mode: int = CameraMode.FOLLOW
 func _ready() -> void:
 	load_settings()
 	apply_all()
+	_detect_initial_input_scheme()
+	if not Input.joy_connection_changed.is_connected(_on_joy_connection_changed):
+		Input.joy_connection_changed.connect(_on_joy_connection_changed)
 
 
 func load_settings() -> void:
@@ -209,6 +212,56 @@ func toggle_fullscreen_shortcut() -> void:
 		set_display_mode(DisplayMode.WINDOWED)
 	else:
 		set_display_mode(DisplayMode.FULLSCREEN)
+
+
+## --- Input scheme (keyboard/gamepad auto-detect) ---------------------------
+
+signal input_scheme_changed(scheme: StringName)
+
+const INPUT_SCHEME_KEYBOARD := &"keyboard"
+const INPUT_SCHEME_GAMEPAD := &"gamepad"
+
+var input_scheme: StringName = INPUT_SCHEME_KEYBOARD
+
+
+func get_input_scheme() -> StringName:
+	return input_scheme
+
+
+func is_gamepad_scheme() -> bool:
+	return input_scheme == INPUT_SCHEME_GAMEPAD
+
+
+func _detect_initial_input_scheme() -> void:
+	var pads := Input.get_connected_joypads()
+	input_scheme = INPUT_SCHEME_GAMEPAD if not pads.is_empty() else INPUT_SCHEME_KEYBOARD
+
+
+func _set_input_scheme(next: StringName) -> void:
+	if next != INPUT_SCHEME_KEYBOARD and next != INPUT_SCHEME_GAMEPAD:
+		return
+	if next == input_scheme:
+		return
+	input_scheme = next
+	input_scheme_changed.emit(input_scheme)
+
+
+func _input(event: InputEvent) -> void:
+	if is_gamepad_event(event):
+		if event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) < 0.5:
+			return
+		_set_input_scheme(INPUT_SCHEME_GAMEPAD)
+	elif is_keyboard_event(event):
+		if event.is_pressed():
+			_set_input_scheme(INPUT_SCHEME_KEYBOARD)
+
+
+func _on_joy_connection_changed(_device: int, connected: bool) -> void:
+	if connected:
+		_set_input_scheme(INPUT_SCHEME_GAMEPAD)
+		return
+	if Input.get_connected_joypads().is_empty():
+		_set_input_scheme(INPUT_SCHEME_KEYBOARD)
 
 
 ## --- Input rebinding -------------------------------------------------------
