@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c1h4s6dj62gua" path="res://assets/scripts/game/room_manager.gd" id="20_room_mgr"]
 [ext_resource type="PackedScene" path="res://assets/scenes/HUD/pause_menu.tscn" id="21_pause"]
 [ext_resource type="Script" uid="uid://cv2v0ii8yxf88" path="res://assets/scripts/fx/mode_shift_fx.gd" id="22_fx"]
+[ext_resource type="PackedScene" path="res://assets/scenes/HUD/keys_hud.tscn" id="23_keys"]
 
 [node name="Game" type="Node2D" unique_id=1003574173]
 script = ExtResource("1_game")
@@ -36,6 +37,8 @@ script = ExtResource("20_room_mgr")
 [node name="RoomContainer" type="Node2D" parent="." unique_id=1496096741]
 
 [node name="HealthBar" parent="." unique_id=643845544 instance=ExtResource("17_hp")]
+
+[node name="KeysHud" parent="." instance=ExtResource("23_keys")]
 
 [node name="MapOverlay" parent="." unique_id=775752897 instance=ExtResource("16_map")]
 

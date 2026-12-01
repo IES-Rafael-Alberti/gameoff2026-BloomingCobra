@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dplfqcbjbqjl4" path="res://assets/scripts/hud/keys_hud.gd" id="1_keys"]
+[ext_resource type="Texture2D" uid="uid://ct3uoltxne5k4" path="res://assets/sprittesheets/HUD/definitivo/llaves_HUD.png" id="2_sheet"]
+
+[node name="KeysHud" type="CanvasLayer"]
+layer = 60
+script = ExtResource("1_keys")
+sheet = ExtResource("2_sheet")
+memory_ids = PackedStringArray("2", "6", "25")
+key_scale = 0.45
+screen_margin = Vector2(24, 20)
+key_spacing = 4
+pop_duration = 0.3
