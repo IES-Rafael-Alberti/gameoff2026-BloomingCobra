@@ -42,7 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://bb8i8h8si87dh" path="res://assets/scenes/props/vigilia/static/decorative/bubble_small.tscn" id="37_3yxcs"]
 [ext_resource type="PackedScene" uid="uid://do576awdho832" path="res://assets/scenes/props/tutorials/teclado/yourlife.tscn" id="40_bwlwj"]
 [ext_resource type="PackedScene" uid="uid://c7jam4ekxcxlw" path="res://assets/scenes/props/tutorials/mando/yourlife_mando.tscn" id="41_liyrn"]
-[ext_resource type="Script" uid="uid://b7k2m4p9s1t6v" path="res://assets/scripts/props/tutorial/tutorial_input_prompt.gd" id="99_tutprompt"]
+[ext_resource type="Script" uid="uid://b7k2m4qas1t6v" path="res://assets/scripts/props/tutorial/tutorial_input_prompt.gd" id="99_tutprompt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6rgmr"]
 texture = ExtResource("9_miwsv")
@@ -249,9 +249,9 @@ script = ExtResource("99_tutprompt")
 position = Vector2(-93, -445)
 
 [node name="tutorial mando" type="Node2D" parent="Switchable/Pesadilla" unique_id=745959910]
-script = ExtResource("99_tutprompt")
 visible = false
 position = Vector2(8, 0)
+script = ExtResource("99_tutprompt")
 
 [node name="shift mando" parent="Switchable/Pesadilla/tutorial mando" unique_id=1651528646 instance=ExtResource("21_yiagm")]
 position = Vector2(-86, -388)
@@ -281,8 +281,8 @@ position = Vector2(606.905, -419)
 disable_mode = 2
 collision_layer = 8
 door_id = &"15E"
-target_room = "uid://bwkaa8ycbdfuy"
-target_door_id = &"8O"
+target_room = "uid://fk1jgyrqkm7r"
+target_door_id = &"16O"
 starts_open = true
 orientation = 1
 
@@ -846,9 +846,9 @@ script = ExtResource("99_tutprompt")
 position = Vector2(-92, -445.00003)
 
 [node name="tutorial mando" type="Node2D" parent="Switchable/Sueño" unique_id=934116609]
-script = ExtResource("99_tutprompt")
 visible = false
 position = Vector2(8, 0)
+script = ExtResource("99_tutprompt")
 
 [node name="yourlife mando" parent="Switchable/Sueño/tutorial mando" unique_id=638264822 instance=ExtResource("41_liyrn")]
 position = Vector2(-69, -388.00003)
